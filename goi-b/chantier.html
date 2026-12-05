@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Résidence Les Cocotiers — GOI · Le monument</title>
+<style>
+@font-face{font-family:Any;src:url(f/disp.woff2) format('woff2-variations');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Gs;src:url(f/sans.woff2) format('woff2-variations');font-weight:100 900;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0A0A;--bg2:#141414;--bet:#A3A099;--ink:#EDEAE3;--gr:#77746D;--sig:#EDEAE3;--acc:#D7FF3C;--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,5vw,64px)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Gs,system-ui,sans-serif;font-variation-settings:"wght" 400,"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.w{max-width:1600px;margin:0 auto;padding:0 var(--gut)}
+.nw{max-width:760px;margin:0 auto;padding:0 var(--gut)}
+.lb{font:400 10.5px/1 Gs,sans-serif;font-variation-settings:"wght" 620,"wdth" 112;letter-spacing:.22em;text-transform:uppercase;color:var(--sig)}
+h1,h2{font-family:Any,Impact,sans-serif;font-weight:850;font-stretch:150%;line-height:.84;letter-spacing:-.035em;text-transform:uppercase}
+[data-r]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r][data-d="1"]{transition-delay:.08s}[data-r][data-d="2"]{transition-delay:.16s}
+.ln{display:block;overflow:hidden;padding-top:.34em;margin-top:-.34em}
+.ln>span{display:block;transform:translateY(104%);transition:transform 1.15s var(--ease)}
+.rdy .ln>span{transform:none}.rdy .ln:nth-of-type(2)>span{transition-delay:.1s}
+.ir{overflow:hidden}.ir img{transform:scale(1.14);transition:transform 1.6s var(--ease)}.ir.in img{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}[data-r]{opacity:1;transform:none}.ln>span{transform:none}.ir img{transform:none}}
+.note{background:var(--sig);color:#1A0A03;font:400 10px/1.5 Gs,sans-serif;font-variation-settings:"wght" 640,"wdth" 110;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 16px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(11,10,9,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{margin-right:auto;font-family:Any,sans-serif;font-weight:850;font-stretch:150%;font-size:21px;letter-spacing:-.04em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--sig)}
+.bk{font:400 11px/1 Gs,sans-serif;font-variation-settings:"wght" 600,"wdth" 112;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,239,233,.72)}
+.bk:hover{color:var(--sig)}
+.cta{background:var(--sig);color:#120600;font:400 11px/1 Gs,sans-serif;font-variation-settings:"wght" 680,"wdth" 112;letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;white-space:nowrap}
+@media(max-width:600px){.cta{padding:11px 13px;font-size:10px}.bk{font-size:10px}}
+.hero{position:relative;min-height:clamp(480px,88vh,840px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .bgi{position:absolute;inset:-10% 0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,.97) 10%,rgba(11,10,9,.72) 38%,rgba(11,10,9,.38) 72%,rgba(11,10,9,.62))}
+.hbox{position:relative;z-index:2;width:100%;padding-bottom:clamp(34px,5vw,76px)}
+.hero h1{font-size:clamp(2.4rem,9.5vw,8.5rem);margin-top:18px}
+.hero .meta{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font:400 11px/1.5 Gs,sans-serif;font-variation-settings:"wght" 540,"wdth" 110;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,239,233,.72)}
+.hero .meta em{font-style:normal;color:var(--sig)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.nums div{background:var(--bg);padding:clamp(26px,3.4vw,46px) 18px}
+.nums b{display:block;font-family:Any,sans-serif;font-weight:880;font-stretch:140%;font-size:clamp(2.2rem,5.4vw,4rem);line-height:.86;letter-spacing:-.05em}
+.nums span{display:block;margin-top:12px;font:400 10.5px/1.5 Gs,sans-serif;font-variation-settings:"wght" 560,"wdth" 110;letter-spacing:.16em;text-transform:uppercase;color:var(--gr)}
+@media(max-width:820px){.nums{grid-template-columns:1fr 1fr}}
+section{padding:clamp(50px,7.5vw,104px) 0}
+h2{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:24px}
+.nw p{color:var(--bet);margin-bottom:20px;font-size:17.5px}
+.nw p strong{color:var(--ink);font-variation-settings:"wght" 640,"wdth" 102}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12)}
+.ab figure{background:var(--bg);position:relative}
+.ab .ir{aspect-ratio:4/3}
+.ab figcaption{position:absolute;top:16px;left:16px;background:rgba(11,10,9,.82);padding:8px 13px;font:400 10px/1 Gs,sans-serif;font-variation-settings:"wght" 640,"wdth" 112;letter-spacing:.16em;text-transform:uppercase;color:var(--sig)}
+@media(max-width:700px){.ab{grid-template-columns:1fr}}
+.ph{list-style:none;border-top:1px solid rgba(255,255,255,.12)}
+.ph li{display:flex;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.ph .n{font-family:Any,sans-serif;font-weight:880;font-stretch:150%;font-size:1.6rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--sig);min-width:2.2ch}
+.ph .d{margin-left:auto;color:var(--gr);font:400 10.5px/1 Gs,sans-serif;font-variation-settings:"wght" 540,"wdth" 110;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.q{border-left:3px solid var(--sig);padding:6px 0 6px 26px;margin:34px 0}
+.q p{font-size:clamp(1.2rem,3vw,2rem);font-family:Any,sans-serif;font-weight:740;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:1.1;margin-bottom:14px}
+.q span{color:var(--gr);font:400 10.5px/1 Gs,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.end{text-align:center;border-top:1px solid rgba(255,255,255,.12)}
+.end p{color:var(--gr);max-width:46ch;margin:0 auto 26px}
+.btn{display:inline-block;padding:17px 27px;font:400 11px/1 Gs,sans-serif;font-variation-settings:"wght" 680,"wdth" 112;letter-spacing:.14em;text-transform:uppercase;background:var(--sig);color:#120600}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:30px 0;color:var(--gr);font-size:13px}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.td{color:var(--sig);font-size:13.5px;font-style:italic}
+.wa{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:var(--bg);padding:15px 20px;font:400 10.5px/1 Gs,sans-serif;font-variation-settings:"wght" 680,"wdth" 112;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.wa svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:560px){.wa span{display:none}.wa{padding:16px}}
+.cta{background:var(--acc)!important;color:#15190A!important}
+.lb{color:var(--acc)!important}
+.mqi span em{color:var(--acc)!important}
+.nums b em{color:var(--acc)!important}
+.lot .no{-webkit-text-stroke-color:var(--acc)!important}
+.row:hover .n{-webkit-text-stroke-color:var(--acc)!important}
+.ph .n{-webkit-text-stroke-color:var(--acc)!important}
+.row .meta em{color:var(--acc)!important}
+.chk i{color:var(--acc)!important}
+.jl a{color:var(--acc)!important}
+.coord b{color:var(--acc)!important}
+.nav ul a:after{background:var(--acc)!important}
+.q{border-left-color:var(--acc)!important}
+.hero .meta em{color:var(--acc)!important}
+form button{background:var(--acc)!important;color:#15190A!important}
+.wa:hover{background:var(--acc)!important;color:#15190A!important}
+.ab figcaption{color:var(--acc)!important}
+
+
+.k{background-image:linear-gradient(#D7FF3C,#D7FF3C);background-repeat:no-repeat;background-size:100% .73em;background-position:0 .055em;border-radius:.13em .3em .15em .27em;padding:0 .07em;margin:0 -.01em;color:#15190A;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+</style>
+</head>
+<body>
+<header>
+<div class="note">Maquette B « Le monument » · fiche chantier</div>
+<div class="w nav">
+ <a href="index.html" class="logo">G<i>O</i>I</a>
+ <a href="index.html" class="bk">← Chantiers</a>
+ <a href="index.html#dv" class="cta">Devis</a>
+</div></header>
+
+<div class="hero">
+ <div class="bgi"><img src="img/radier.webp" alt="Radier général ferraillé en cours de réalisation, équipes au travail"></div>
+ <div class="w hbox">
+  <span class="lb">Résidentiel · Cotonou, Littoral</span>
+  <h1><span class="ln"><span>Les</span></span><span class="ln"><span>Cocotier</span><span class="k">ers</span></span></h1>
+  <div class="meta"><span>24 logements, 3 niveaux</span><span>1 850 m³ de béton</span><span><em>14 mois — délai tenu</em></span><span><em>Réception sans réserve</em></span></div>
+ </div>
+</div>
+
+<div class="w"><div class="nums">
+ <div data-r><b>1 850</b><span>m³ de béton mis en œuvre</span></div>
+ <div data-r data-d="1"><b>14</b><span>mois — délai tenu</span></div>
+ <div data-r data-d="2"><b>24</b><span>logements, 3 niveaux</span></div>
+ <div data-r><b>00</b><span>accident déclaré</span></div>
+</div></div>
+
+<section><div class="nw">
+ <span class="lb" data-r>Le déroulé</span>
+ <h2 data-r data-d="1">Le sol a tout changé</h2>
+ <p data-r data-d="1">Le terrain se trouve à moins de deux kilomètres du littoral. Nappe haute, sol sableux peu portant : l'étude géotechnique a imposé d'abandonner les semelles filantes prévues au projet initial.</p>
+ <p data-r data-d="2"><strong>Le problème a été signalé dès la quatrième semaine</strong>, avant le premier coulage. C'est le moment où un défaut de sol coûte le moins cher : après, il faut casser.</p>
+ <p data-r data-d="2">L'arbitrage avec le bureau d'études a conduit à un radier général ferraillé, et ajouté onze jours au planning de fondations — rattrapés ensuite sur l'élévation grâce à un coffrage réutilisable commandé en amont.</p>
+ <div class="q" data-r>
+  <p>« Ils ont signalé le problème avant qu'il nous coûte cher, et ils ont tenu la date. »</p>
+  <span>Témoignage à recueillir auprès du maître d'ouvrage</span>
+ </div>
+</div></section>
+
+<div class="w"><div class="ab">
+ <figure><div class="ir" data-r><img src="img/terrassement.webp" alt="Le terrain en cours de terrassement avant les fondations"></div><figcaption>Avant</figcaption></figure>
+ <figure><div class="ir" data-r data-d="1"><img src="img/immeuble.webp" alt="L'ensemble résidentiel une fois la structure livrée"></div><figcaption>Après</figcaption></figure>
+</div></div>
+
+<section><div class="nw">
+ <span class="lb" data-r>Le planning</span>
+ <h2 data-r data-d="1">Cinq phases</h2>
+ <ul class="ph" data-r data-d="1">
+  <li><span class="n">01</span><span>Installation de chantier et terrassement</span><span class="d">6 semaines</span></li>
+  <li><span class="n">02</span><span>Radier général ferraillé</span><span class="d">9 semaines</span></li>
+  <li><span class="n">03</span><span>Structure béton armé, 3 niveaux</span><span class="d">22 semaines</span></li>
+  <li><span class="n">04</span><span>Maçonnerie et chaînages</span><span class="d">14 semaines</span></li>
+  <li><span class="n">05</span><span>Enduits et réception gros œuvre</span><span class="d">5 semaines</span></li>
+ </ul>
+ <p class="td" style="margin-top:18px">Chantier d'exemple. Données, photos et témoignage à remplacer par une référence réelle de GOI.</p>
+</div></section>
+
+<section class="end"><div class="w">
+ <h2>Un projet<br>comparable ?</h2>
+ <p>Première estimation sous 48 heures ouvrées, avec les volumes et un planning prévisionnel.</p>
+ <a href="index.html#dv" class="btn">Demander un devis</a>
+</div></section>
+
+<footer><div class="w fb">
+ <span>© 2026 Gros Œuvre International — Maquette de direction artistique</span>
+ <span><a href="index.html">Retour à l'accueil</a></span>
+</div></footer>
+<a class="wa" href="https://wa.me/?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%E2%80%A6" target="_blank" rel="noopener" title="Numero WhatsApp Business de GOI a renseigner"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.3 7.3 0 01-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4 7.6 7.6 0 001.5.5 3.6 3.6 0 001.7.1 2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span>Devis WhatsApp</span></a>
+<script>
+requestAnimationFrame(()=>document.documentElement.classList.add('rdy'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('[data-r],.ir').forEach(el=>io.observe(el));
+</script>
+</body></html>

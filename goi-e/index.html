@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GROS ŒUVRE INTERNATIONAL — E · La matière</title>
+<style>
+@font-face{font-family:Sy;src:url(f/disp.woff2) format('woff2-variations');font-weight:400 800;font-display:swap}
+@font-face{font-family:Ins;src:url(f/sans.woff2) format('woff2-variations');font-weight:400 700;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bet:#D4D0C6;--bet2:#C4BFB4;--ink:#22201C;--gr:#6F6A61;--line:#B6B0A4;--ox:#BD4526;--st:#49596B;
+--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,5vw,70px)}
+html{scroll-behavior:smooth}
+body{background:var(--bet);color:var(--ink);font:400 17px/1.65 Ins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.w{max-width:1520px;margin:0 auto;padding:0 var(--gut)}
+.lb{font:600 10px/1.4 Ins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gr)}
+.lb b{color:var(--ox);font-weight:600}
+.lb i{font-style:normal;color:var(--st)}
+h1,h2,h3{font-family:Sy,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+[data-r]{opacity:0;transform:translateY(20px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r][data-d="1"]{transition-delay:.08s}[data-r][data-d="2"]{transition-delay:.16s}[data-r][data-d="3"]{transition-delay:.24s}
+.ln{display:block;overflow:hidden;padding-top:.2em;margin-top:-.2em}
+.ln>span{display:block;transform:translateY(104%);transition:transform 1.15s var(--ease)}
+.rdy .ln>span{transform:none}.rdy .ln:nth-of-type(2)>span{transition-delay:.1s}
+.ir{overflow:hidden}.ir img{transform:scale(1.12);transition:transform 1.7s var(--ease)}.ir.in img{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}.ln>span{transform:none}.ir img{transform:none}}
+.note{background:var(--ink);color:var(--bet);font:600 10px/1.5 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 16px;position:relative;z-index:5}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bet);border-bottom:1px solid var(--line)}
+
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo{margin-right:auto;font-family:Sy;font-weight:800;font-size:19px;letter-spacing:-.01em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--ox)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{font:600 10.5px/1 Ins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gr);position:relative;padding-bottom:4px}
+.nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--ox);transition:right .45s var(--ease)}
+.nav ul a:hover{color:var(--ink)}.nav ul a:hover:after{right:0}
+.cta{background:var(--ox);color:#FBF5F2;font:700 10.5px/1 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:14px 19px;white-space:nowrap;transition:background .3s}
+.cta:hover{background:var(--ink)}
+.cta .sm{display:none}
+.bg{display:none;background:none;border:1px solid var(--ink);padding:10px 12px;font-size:15px;cursor:pointer;color:var(--ink)}
+@media(max-width:1040px){
+ .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bet);flex-direction:column;gap:0;padding:4px var(--gut) 18px;border-bottom:1px solid var(--line)}
+ .nav ul.o{display:flex}.nav ul li{border-bottom:1px solid var(--line)}.nav ul a{display:block;padding:16px 0;font-size:12px}
+ .bg{display:block}
+}
+@media(max-width:680px){.cta .lg{display:none}.cta .sm{display:inline}.cta{padding:12px 15px;font-size:10px}.nav{gap:12px;height:62px}.logo{font-size:14px}.nav ul{top:62px}}
+
+/* HERO : macro plein cadre + typo petite et precise */
+.hero{position:relative;margin-top:clamp(104px,13vw,124px);min-height:calc(100svh - 124px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .bgi{position:absolute;inset:-8% 0}
+@media(max-width:820px){.hero:after{background:linear-gradient(to top,rgba(26,24,21,.95) 8%,rgba(26,24,21,.82) 58%,rgba(26,24,21,.45))!important}}
+.hero .hlab b{color:#F08A62}
+.hero .hlab i{color:#9DB2C9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(26,24,21,.95) 5%,rgba(26,24,21,.78) 30%,rgba(26,24,21,.2) 68%,rgba(26,24,21,.4))}
+.hbox{position:relative;z-index:3;width:100%;color:var(--bet);padding-bottom:clamp(76px,8vw,96px)}
+.hero h1{font-size:clamp(2rem,6.2vw,5.2rem);color:#EDE9E0;max-width:16ch}
+.hrow{display:flex;gap:clamp(18px,3.4vw,54px);justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid rgba(237,233,224,.3)}
+.hrow p{max-width:40ch;color:rgba(237,233,224,.82);font-size:16.5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:16px 25px;font:700 10.5px/1 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#EDE9E0;color:var(--ink);transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:#EDE9E0;border:1px solid rgba(237,233,224,.45)}
+.btn.o:hover{background:var(--ox);border-color:var(--ox);color:#FBF5F2}
+.hlab{display:block;margin-bottom:18px}
+.hlab .lb{color:#EDE9E0;text-shadow:0 1px 14px rgba(20,18,15,.85)}
+.hlab .lb b{color:#E0714F}
+
+/* echantillons */
+.ech{padding:clamp(44px,6vw,82px) 0}
+.ehead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1.5px solid var(--ink);margin-bottom:clamp(20px,3vw,34px)}
+.ehead h2{font-size:clamp(1.6rem,4vw,2.9rem)}
+.ehead p{color:var(--gr);max-width:38ch;font-size:15.5px}
+.swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px)}
+.sw{position:relative;display:block}
+.sw .ir{aspect-ratio:1/1}
+.sw .meta{display:flex;justify-content:space-between;gap:10px;padding:10px 0 0;font:600 9.5px/1.4 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gr)}
+.sw .meta em{font-style:normal;color:var(--ox)}
+.sw:hover .meta em{color:var(--st)}
+@media(max-width:900px){.swatch{grid-template-columns:1fr 1fr}}
+
+/* lots : enorme contraste d'echelle */
+.lot{position:relative;min-height:clamp(380px,72vh,680px);display:flex;align-items:center;overflow:hidden;border-top:1.5px solid var(--ink)}
+.lot .bgi{position:absolute;inset:-8% 0}
+.lot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,24,21,.9),rgba(26,24,21,.45) 55%,rgba(26,24,21,.1))}
+.lot.r:after{background:linear-gradient(270deg,rgba(26,24,21,.9),rgba(26,24,21,.45) 55%,rgba(26,24,21,.1))}
+.lot .bx{position:relative;z-index:3;max-width:44ch;color:#EDE9E0}
+.lot.r .bx{margin-left:auto}
+.lot .no{font-family:Sy;font-weight:800;font-size:clamp(3.4rem,10vw,8rem);line-height:.8;color:transparent;-webkit-text-stroke:1.4px rgba(237,233,224,.45);display:block;margin-bottom:12px}
+.lot h2{font-size:clamp(1.7rem,4.4vw,3.2rem);margin-bottom:16px;color:#EDE9E0}
+.lot p{color:rgba(237,233,224,.82);font-size:16.5px}
+.lot .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.lot .tags span{border:1px solid rgba(237,233,224,.35);padding:7px 12px;font:600 9.5px/1 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,233,224,.8)}
+@media(max-width:820px){.lot:after,.lot.r:after{background:linear-gradient(to top,rgba(26,24,21,.93) 12%,rgba(26,24,21,.4))}.lot.r .bx{margin-left:0}}
+
+section{padding:clamp(50px,7vw,100px) 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1.5px solid var(--ink);margin-bottom:clamp(24px,3.4vw,44px)}
+.sh h2{font-size:clamp(1.8rem,4.6vw,3.2rem)}
+.sh p{color:var(--gr);max-width:40ch;font-size:15.5px}
+
+/* chiffres : gros, steel */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:var(--ink)}
+.nums div{background:var(--bet);padding:clamp(24px,3.2vw,42px) 16px}
+.nums b{display:block;font-family:Sy;font-weight:800;font-size:clamp(2rem,5vw,3.6rem);line-height:.9;letter-spacing:-.03em}
+.nums b em{font-style:normal;color:var(--ox)}
+.nums span{display:block;margin-top:12px;font:600 9.5px/1.5 Ins,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gr)}
+@media(max-width:820px){.nums{grid-template-columns:1fr 1fr}}
+
+/* chantiers : bande horizontale */
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filt button{background:transparent;border:1px solid var(--line);color:var(--gr);padding:10px 17px;font:600 10px/1 Ins,sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.filt button:hover{border-color:var(--ink);color:var(--ink)}
+.filt button.on{background:var(--st);border-color:var(--st);color:#EDE9E0}
+.strip{display:flex;gap:clamp(12px,1.8vw,24px);overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.strip::-webkit-scrollbar{height:3px}
+.strip::-webkit-scrollbar-thumb{background:var(--line)}
+.ch{flex:0 0 clamp(250px,30vw,380px);scroll-snap-align:start;display:block}
+.ch .ir{aspect-ratio:3/4}
+.ch .tx{padding-top:14px}
+.ch .cat{font:600 9.5px/1 Ins,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--ox);display:block;margin-bottom:9px}
+.ch h3{font-size:1.2rem;margin-bottom:8px}
+.ch p{color:var(--gr);font-size:14.5px}
+.ch .ok{display:inline-block;margin-top:10px;font:600 9.5px/1 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--st)}
+
+.qse{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.4vw,70px);align-items:center}
+.qse .ir{aspect-ratio:4/5}
+.qse h2{font-size:clamp(1.7rem,4.2vw,2.9rem);margin:14px 0 18px}
+.qse p{color:var(--gr);margin-bottom:16px}
+.chk{list-style:none;border-top:1px solid var(--line)}
+.chk li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.chk i{font-style:normal;color:var(--st);font:700 9.5px/1.7 Ins,sans-serif;letter-spacing:.1em}
+@media(max-width:880px){.qse{grid-template-columns:1fr}}
+
+.jl{display:flex;align-items:baseline;gap:18px;padding:19px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;transition:padding-left .4s var(--ease)}
+.jl:first-of-type{border-top:1.5px solid var(--ink)}
+.jl:hover{padding-left:12px}
+.jl b{font-family:Sy;font-weight:800;font-size:clamp(1.05rem,2.1vw,1.45rem);text-transform:uppercase;letter-spacing:-.015em}
+.jl span{font:600 9.5px/1 Ins,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gr)}
+.jl a{margin-left:auto;color:var(--ox);font:700 9.5px/1 Ins,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+
+.dg{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4.6vw,72px);align-items:start}
+.dg h2{font-size:clamp(1.8rem,4.4vw,3rem);margin-bottom:18px}
+.dg>div>p{color:var(--gr);margin-bottom:24px}
+.coord{list-style:none;border-top:1px solid var(--line)}
+.coord li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.coord b{display:block;font:700 9.5px/1 Ins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--st);margin-bottom:6px}
+form{background:var(--bet2);padding:clamp(22px,3vw,38px);border:1.5px solid var(--ink)}
+.f{margin-bottom:15px}
+.f label{display:block;font:700 9.5px/1 Ins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gr);margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:11px 0;font:400 16px Ins,sans-serif;color:var(--ink);transition:border-color .3s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ox)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+form button{width:100%;margin-top:16px;background:var(--ox);color:#FBF5F2;border:0;padding:17px;font:700 11px/1 Ins,sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+form button:hover{background:var(--ink)}
+@media(max-width:900px){.dg{grid-template-columns:1fr}.f2{grid-template-columns:1fr}}
+
+footer{border-top:1.5px solid var(--ink);padding:44px 0 32px;color:var(--gr);font-size:15px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
+.fg h4{color:var(--ink);font:700 9.5px/1 Ins,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.fg ul{list-style:none}.fg li{margin-bottom:8px}
+.fg a:hover{color:var(--ox)}
+.fb{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+@media(max-width:820px){.fg{grid-template-columns:1fr 1fr}}
+.td{color:var(--ox);font-size:13.5px;font-style:italic}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ink);color:var(--bet);padding:14px 19px;font:700 10px/1 Ins,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px;transition:background .3s}
+.wa:hover{background:var(--ox);color:#FBF5F2}
+.wa svg{width:16px;height:16px;fill:#4ADE80}
+@media(max-width:560px){.wa span{display:none}.wa{padding:15px}}
+
+
+.k{background-image:linear-gradient(#BD4526,#BD4526);background-repeat:no-repeat;background-size:100% .84em;background-position:0 .13em;border-radius:.13em .3em .15em .27em;padding:0 .07em;margin:0 -.01em;color:#FBF5F2;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="note">Maquette E « La matière » · Gros Œuvre International — contenus d'exemple, charte à intégrer</div>
+<div class="w nav">
+ <a href="#" class="logo">Gros <i>Œuvre</i> International</a>
+ <ul id="m">
+  <li><a href="#ech">Matières</a></li>
+  <li><a href="#lots">Savoir-faire</a></li>
+  <li><a href="#ch">Chantiers</a></li>
+  <li><a href="#cr">Carrières</a></li>
+ </ul>
+ <a href="#dv" class="cta"><span class="lg">Demander un devis</span><span class="sm">Devis</span></a>
+ <button class="bg" onclick="document.getElementById('m').classList.toggle('o')">☰</button>
+</div></header>
+
+<div class="hero">
+ <div class="bgi"><img src="img/treillis.webp" alt="Gros plan sur un treillis d'armature préparé avant coulage"></div> <div class="w hbox">
+  <div class="hlab"><span class="lb">Cotonou, Bénin — <b>depuis 2011</b> · <i>Génie civil · Énergie · Équipement</i></span></div>
+  <h1><span class="ln"><span>Acier, sable,</span></span><span class="ln"><span>eau, cim<span class="k">ent</span>.</span></span></h1>
+  <div class="hrow">
+   <p>Tout part de quatre matières. Ce que nous en faisons tient cent ans — ou ne tient pas. Nous coulons chaque fondation comme si elle devait porter un siècle.</p>
+   <div class="acts"><a href="#ch" class="btn">Voir les chantiers</a><a href="#dv" class="btn o">Demander un devis</a></div>
+  </div>
+ </div>
+</div>
+
+<div class="ech" id="ech"><div class="w">
+ <div class="ehead">
+  <h2 data-r>Échantill<span class="k">ons</span></h2>
+  <p data-r data-d="1">Chaque matière a sa tolérance, son temps de prise, son contrôle. Voilà ce que nous manipulons tous les jours.</p>
+ </div>
+ <div class="swatch">
+  <a class="sw" href="#lots"><div class="ir" data-r><img src="img/ferraillage.webp" alt="Détail d'un ferraillage d'ouvrage en béton armé"></div><div class="meta"><span>Acier — HA 500</span><em>01</em></div></a>
+  <a class="sw" href="#lots"><div class="ir" data-r data-d="1"><img src="img/coulage.webp" alt="Béton frais en cours de coulage sur chantier"></div><div class="meta"><span>Béton — C25/30</span><em>02</em></div></a>
+  <a class="sw" href="#lots"><div class="ir" data-r data-d="2"><img src="img/dalle.webp" alt="Surface de dalle talochée"></div><div class="meta"><span>Dalle — talochée</span><em>03</em></div></a>
+  <a class="sw" href="#lots"><div class="ir" data-r data-d="3"><img src="img/interieur.webp" alt="Mur en béton brut de décoffrage"></div><div class="meta"><span>Brut — décoffrage</span><em>04</em></div></a>
+ </div>
+</div></div>
+
+<div class="lot" id="lots">
+ <div class="bgi"><img src="img/terrassement.webp" alt="Engin de terrassement décapant un terrain de chantier"></div>
+ <div class="w"><div class="bx">
+  <span class="no">01</span>
+  <h2>Terrassement</h2>
+  <p>Décapage, fouilles en pleine masse, remblais compactés par couches contrôlées. L'étude de sol est reprise avant la première benne — c'est là que se jouent les mauvaises surprises.</p>
+  <div class="tags"><span>Décapage</span><span>Fouilles</span><span>Remblais</span></div>
+ </div></div>
+</div>
+
+<div class="lot r">
+ <div class="bgi"><img src="img/radier.webp" alt="Radier général ferraillé en cours de réalisation"></div>
+ <div class="w"><div class="bx">
+  <span class="no">02</span>
+  <h2>Fondations</h2>
+  <p>Semelles isolées, filantes ou radier général selon la portance réelle du terrain, et non selon ce qui était prévu au projet. Le ferraillage est contrôlé avant chaque coulage, sans exception.</p>
+  <div class="tags"><span>Semelles</span><span>Radier</span><span>Ferraillage</span></div>
+ </div></div>
+</div>
+
+<div class="lot">
+ <div class="bgi"><img src="img/poteaux.webp" alt="Poteaux en béton armé d'une structure en élévation"></div>
+ <div class="w"><div class="bx">
+  <span class="no">03</span>
+  <h2>Béton armé</h2>
+  <p>Poteaux, poutres, planchers et voiles. Éprouvettes testées à 7 et 28 jours, procès-verbaux remis au maître d'ouvrage phase par phase, pas en bloc à la fin.</p>
+  <div class="tags"><span>Coffrage</span><span>Coulage</span><span>Essais</span></div>
+ </div></div>
+</div>
+
+<div class="lot r">
+ <div class="bgi"><img src="img/brouette.webp" alt="Maçons au travail sur un chantier d'élévation"></div>
+ <div class="w"><div class="bx">
+  <span class="no">04</span>
+  <h2>Maçonnerie</h2>
+  <p>Élévation en agglos ou briques, chaînages, enduits de dressage. Réception par phase avant passation aux lots secondaires, pour que personne ne travaille sur un support non validé.</p>
+  <div class="tags"><span>Élévation</span><span>Chaînages</span><span>Enduits</span></div>
+ </div></div>
+</div>
+
+<section><div class="w"><div class="nums">
+ <div data-r><b><em>96 %</em></b><span>livrés à la date contractuelle</span></div>
+ <div data-r data-d="1"><b>120+</b><span>chantiers depuis 2011</span></div>
+ <div data-r data-d="2"><b>85</b><span>collaborateurs</span></div>
+ <div data-r data-d="3"><b>00</b><span>accident sur 24 mois</span></div>
+</div></div></section>
+
+<section id="ch" style="padding-top:0"><div class="w">
+ <div class="sh"><h2 data-r>Chanti<span class="k">ers</span></h2><p data-r data-d="1">Résidentiel, commercial, public, infrastructures. Faites défiler : volumes, délais et conformité pour chaque référence.</p></div>
+ <div class="filt" data-r><button class="on">Tous</button><button>Résidentiel</button><button>Commercial</button><button>Public</button><button>Infrastructures</button></div>
+ <div class="strip">
+  <a href="#dv" class="ch"><div class="ir" data-r><img src="img/immeuble.webp" alt="Immeuble résidentiel achevé"></div><div class="tx"><span class="cat">Résidentiel · Cotonou</span><h3>Résidence Les Cocotiers</h3><p>24 logements, trois niveaux · 1 850 m³ de béton</p><span class="ok">14 mois — délai tenu</span></div></a>
+  <a href="#dv" class="ch"><div class="ir" data-r data-d="1"><img src="img/dalle.webp" alt="Dalle industrielle coulée et talochée"></div><div class="tx"><span class="cat">Commercial · Sèmè-Podji</span><h3>Entrepôt de Sèmè</h3><p>4 200 m² de dalle industrielle</p><span class="ok">9 mois — délai tenu</span></div></a>
+  <a href="#dv" class="ch"><div class="ir" data-r data-d="2"><img src="img/structure.webp" alt="Structure en béton armé d'un bâtiment public"></div><div class="tx"><span class="cat">Public · Abomey-Calavi</span><h3>Groupe scolaire</h3><p>12 salles sur deux niveaux</p><span class="ok">11 mois — délai tenu</span></div></a>
+  <a href="#dv" class="ch"><div class="ir" data-r data-d="3"><img src="img/aerien.webp" alt="Vue aérienne d'un chantier d'infrastructure"></div><div class="tx"><span class="cat">Infrastructure · Porto-Novo</span><h3>Ouvrage de franchissement</h3><p>Portée de 24 mètres</p><span class="ok">16 mois — délai tenu</span></div></a>
+  <a href="#dv" class="ch"><div class="ir" data-r><img src="img/tour.webp" alt="Immeuble de grande hauteur en construction"></div><div class="tx"><span class="cat">Résidentiel · Ouidah</span><h3>Résidence Atlantique</h3><p>18 logements, deux bâtiments</p><span class="ok">13 mois — délai tenu</span></div></a>
+ </div>
+ <p class="td" style="padding-top:18px">Références d'exemple — à substituer par les chantiers réels de GOI, avec l'accord des maîtres d'ouvrage.</p>
+</div></section>
+
+<section id="qse" style="padding-top:0"><div class="w qse">
+ <div class="ir" data-r><img src="img/beton-ciel.webp" alt="Ouvrage en béton se découpant sur le ciel"></div>
+ <div>
+  <span class="lb" data-r>Qualité · Sécurité · Environnement</span>
+  <h2 data-r data-d="1">Zéro accident<br>sur 24 m<span class="k">ois</span></h2>
+  <p data-r data-d="1">La sécurité n'est pas une ligne de budget. C'est ce qui permet de tenir un planning : un chantier arrêté par un accident ne rattrape jamais son retard.</p>
+  <ul class="chk" data-r data-d="2">
+   <li><i>01</i>Équipements fournis, causerie sécurité hebdomadaire</li>
+   <li><i>02</i>Éprouvettes testées à 7 et 28 jours, PV archivés</li>
+   <li><i>03</i>Contrôle du ferraillage avant chaque coulage</li>
+   <li><i>04</i>Main-d'œuvre recrutée dans les communes d'intervention</li>
+  </ul>
+  <p class="td" style="margin-top:12px">Certifications à compléter par GOI.</p>
+ </div>
+</div></section>
+
+<section id="cr" style="padding-top:0"><div class="w">
+ <div class="sh"><h2 data-r>Nous rejoindre</h2><p data-r data-d="1">Nous recrutons en priorité dans les communes où nous intervenons.</p></div>
+ <div class="jl" data-r><b>Conducteur de travaux</b><span>Cotonou · CDI</span><a href="#dv">Postuler</a></div>
+ <div class="jl" data-r data-d="1"><b>Chef de chantier gros œuvre</b><span>Abomey-Calavi · CDI</span><a href="#dv">Postuler</a></div>
+ <div class="jl" data-r data-d="2"><b>Coffreur-bancheur</b><span>Porto-Novo · Chantier</span><a href="#dv">Postuler</a></div>
+</div></section>
+
+<section id="dv" style="padding-top:0"><div class="w dg">
+ <div data-r>
+  <span class="lb">Contact</span>
+  <h2>Demandez votre de<span class="k">vis</span></h2>
+  <p>Décrivez votre projet. Un conducteur de travaux vous rappelle sous 48 heures ouvrées avec une première estimation et un planning prévisionnel.</p>
+  <ul class="coord">
+   <li><b>Adresse</b>Cotonou, Bénin <span class="td">(à compléter)</span></li>
+   <li><b>Téléphone</b><span class="td">à compléter par GOI</span></li>
+   <li><b>E-mail</b>grosoeuvre@yahoo.fr</li>
+   <li><b>Zones d'intervention</b>Cotonou · Abomey-Calavi · Porto-Novo · Ouidah · Parakou</li>
+  </ul>
+ </div>
+ <form data-r data-d="1" onsubmit="event.preventDefault();this.querySelector('button').textContent='Demande envoyée (démo)'">
+  <div class="f2"><div class="f"><label>Nom</label><input required></div><div class="f"><label>Téléphone</label><input required></div></div>
+  <div class="f"><label>E-mail</label><input type="email"></div>
+  <div class="f2"><div class="f"><label>Type de projet</label><select><option>Résidentiel</option><option>Commercial</option><option>Public</option><option>Infrastructure</option></select></div><div class="f"><label>Localisation</label><input></div></div>
+  <div class="f"><label>Votre projet</label><textarea rows="4"></textarea></div>
+  <button type="submit">Envoyer ma demande</button>
+ </form>
+</div></section>
+
+<footer><div class="w">
+ <div class="fg">
+  <div><h4>Gros Œuvre International</h4><p>Génie civil · Énergie · Équipement. Entreprise de gros œuvre basée à Cotonou, intervenant sur l'ensemble du territoire béninois.</p></div>
+  <div><h4>Navigation</h4><ul><li><a href="#ech">Matières</a></li><li><a href="#lots">Savoir-faire</a></li><li><a href="#ch">Chantiers</a></li><li><a href="#cr">Carrières</a></li></ul></div>
+  <div><h4>Zones</h4><ul><li>Cotonou</li><li>Abomey-Calavi</li><li>Porto-Novo</li><li>Ouidah</li><li>Parakou</li></ul></div>
+  <div><h4>Suivre</h4><ul><li>LinkedIn</li><li>Facebook</li><li>Instagram</li><li>YouTube</li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 Gros Œuvre International — Maquette de direction artistique</span><span>Mentions légales · Confidentialité</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%E2%80%A6" target="_blank" rel="noopener" title="Numero WhatsApp Business de GOI a renseigner"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.3 7.3 0 01-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4 7.6 7.6 0 001.5.5 3.6 3.6 0 001.7.1 2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span>Devis WhatsApp</span></a>
+<script>
+requestAnimationFrame(()=>document.documentElement.classList.add('rdy'));
+addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('sc',scrollY>50),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('[data-r],.ir').forEach(el=>io.observe(el));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const px=[...document.querySelectorAll('.bgi')];let t=false;
+ const upd=()=>{px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform='translate3d(0,'+(p*-6).toFixed(2)+'%,0)'});t=false};
+ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filt button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+</script>
+</body></html>
