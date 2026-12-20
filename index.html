@@ -47,7 +47,7 @@ button{font:inherit}
 .nav.on-dark{background:rgba(14,23,34,.88);border-bottom-color:var(--line-dark)}
 .nav-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);transition:color .28s var(--ease)}
 .nav.on-dark .nav-brand{color:#fff}
-.nav-brand img{height:42px;width:auto;border:1px solid rgba(255,255,255,.18)}
+.nav-brand img{height:38px;width:auto}
 .nav-word{font-family:var(--display);font-weight:700;font-size:.92rem;letter-spacing:-.02em;line-height:1.1;text-transform:uppercase}
 .nav-word small{display:block;font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--ink-2);letter-spacing:.08em;margin-top:3px;transition:color .28s}
 .nav.on-dark .nav-word small{color:var(--on-dark-2)}
@@ -59,6 +59,7 @@ button{font:inherit}
 .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .26s var(--ease)}
 .nav.on-dark .nav-links a:not(.btn)::after{background:var(--copper-bright)}
 .nav-links a:not(.btn):hover::after,.nav-links a:not(.btn).active::after{transform:scaleX(1)}
+.burger:focus{outline:none}.burger:focus-visible{outline:2px solid var(--copper-bright)}
 .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-strong);cursor:pointer;position:relative}
 .nav.on-dark .burger{border-color:var(--line-dark)}
 .burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:transform .25s}
@@ -116,6 +117,7 @@ button{font:inherit}
 .hero-specs dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
 .hero-specs dd{font-family:var(--display);font-size:clamp(1.08rem,1.55vw,1.38rem);font-weight:700;margin-top:4px}
 @media(max-width:700px){.hero-specs{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero-grid-lines{display:none}:root{--on-dark-2:#C3CDD8;--ink-3:#4F5C6B}.kicker,.hero-specs dt,.foot-cols h4,.ring-hint,.poles-where,.foot-bottom,.hero-meta-top,.ring-cap small,.nav-word small{font-size:.74rem!important;letter-spacing:.06em}.site-foot{padding:48px var(--gx) 24px}.foot-cta{padding-bottom:32px;gap:18px}.foot-cols{padding-top:28px;gap:24px}.foot-bottom{margin-top:24px;flex-direction:column;gap:2px;padding-bottom:80px}.foot-cols a,.foot-cols p{margin-bottom:0;padding:9px 0}.foot-nav-grid a{padding:10px 0}}
 
 /* text marquee */
 .tband{background:var(--steel-2);color:var(--on-dark);border-top:1px solid var(--line-dark);padding:18px 0;overflow:hidden;white-space:nowrap}
@@ -130,7 +132,7 @@ button{font:inherit}
 .kicker::before{content:"";width:22px;height:1px;background:currentColor}
 .on-dk .kicker{color:var(--copper-bright)}
 .eng-statement{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,3.7vw,3.2rem);line-height:1.16;letter-spacing:-.03em;max-width:28ch}
-.eng-statement .w{display:inline-block;margin-right:.22em;opacity:.28;transition:opacity .35s var(--ease),color .35s var(--ease)}
+.eng-statement{text-align:left;word-spacing:normal}.eng-statement .w{display:inline-block;margin-right:0;opacity:.28;transition:opacity .35s var(--ease),color .35s var(--ease)}
 .eng-statement .w.lit{opacity:1}
 .eng-statement .w.hl.lit{color:var(--copper)}
 .eng-pillars{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong)}
@@ -210,6 +212,7 @@ button{font:inherit}
 
 /* footer */
 .site-foot{background:var(--steel);color:#fff;padding:clamp(64px,8vw,108px) var(--gx) 36px}
+body[data-view=contact] .foot-cta,body[data-view=carrieres] .foot-cta{display:none}body[data-view=contact] .foot-cols,body[data-view=carrieres] .foot-cols{padding-top:0}
 .foot-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;padding-bottom:48px;border-bottom:1px solid var(--line-dark)}
 .foot-cta h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,3.4rem);line-height:1.06;letter-spacing:-.03em;max-width:20ch}
 .foot-cta h2 span{color:var(--copper-bright)}
@@ -221,7 +224,7 @@ button{font:inherit}
 .foot-cols a,.foot-cols p{display:block;font-size:.88rem;color:rgba(244,245,246,.84);text-decoration:none;margin-bottom:7px;line-height:1.5}
 .foot-cols a:hover{color:var(--copper-bright)}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.foot-brand img{height:40px}
+.foot-brand img{height:36px;width:auto}
 .foot-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}.foot-bottom a:hover{color:var(--copper-bright)}
 .foot-bottom{padding-bottom:64px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.68rem;color:var(--on-dark-2)}
 @media(max-width:760px){.foot-cols{grid-template-columns:1fr}}
@@ -237,6 +240,11 @@ button{font:inherit}
 @media(max-width:860px){.page-head-grid{grid-template-columns:1fr}}
 .section-wrap{padding:clamp(52px,7vw,92px) var(--gx)}
 .sf-blocks{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+.sf-row{scroll-margin-top:150px}
+.sf-tog{all:unset;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;cursor:default}.sf-tog i{display:none}
+.sf-toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px var(--gx);margin:0 calc(var(--gx)*-1);position:sticky;top:var(--nav-h);z-index:20;background:var(--beton);border-bottom:1px solid var(--line)}.sf-toc::-webkit-scrollbar{display:none}
+.sf-toc a{flex:none;padding:9px 14px;border:1px solid var(--line-strong);background:var(--surface);font-size:.84rem;font-weight:600;text-decoration:none;white-space:nowrap}.sf-toc a:hover{border-color:var(--copper);color:var(--copper)}
+@media(max-width:860px){.sf-blocks .sf-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}.sf-blocks .sf-row .sf-img{order:2;margin-top:6px}.sf-tog{cursor:pointer;padding:20px 0;min-height:44px}.sf-tog i{display:block;flex:none;width:12px;height:12px;border-right:2px solid var(--copper);border-bottom:2px solid var(--copper);transform:rotate(45deg) translateY(-4px);transition:transform .3s}.sf-row.open .sf-tog i{transform:rotate(225deg)}.sf-row:not(.open) .sf-img,.sf-row:not(.open) .sf-copy>:not(h2){display:none}.sf-blocks .sf-row.open{padding-bottom:28px}.sf-copy h2{margin-bottom:0!important}}
 .sf-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,64px);padding:clamp(38px,5vw,64px) 0;border-bottom:1px solid var(--line);align-items:center}
 .sf-row:nth-child(even) .sf-img{order:2}
 .sf-img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-strong);background:var(--steel)}
@@ -283,6 +291,8 @@ button{font:inherit}
 .ring-cap{text-align:center;padding:0 var(--gx);min-height:4.4em}
 .ring-cap small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-bright);margin-bottom:8px}
 .ring-cap b{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.02em;font-weight:700}
+.ring-hint i{display:inline-block;font-style:normal;color:var(--copper-bright);animation:nudge 1.6s ease-in-out infinite}.ring-hint i:last-child{animation-direction:reverse}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+@media(max-width:700px){.ring-view{height:calc(var(--cwv,170px)*1.32 + 70px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.ring-sec{padding-top:20px}.ring-hint{font-size:.76rem;margin-top:6px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gx)*-1) 24px;padding:0 var(--gx)}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;white-space:nowrap}.logo-item{height:72px}.logo-item img,.logo-item img.wide{height:40px;max-width:150px}.logo-item img.emb{height:40px}.logo-item .lt{font-size:.9rem}}
 .ring-hint{display:block;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);margin-top:14px}
 /* colonnes défilantes */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(620px,78vh);overflow:hidden;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
@@ -343,8 +353,9 @@ label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}
 input,select,textarea{width:100%;font:16px var(--body);padding:12px 14px;border:1px solid var(--line-strong);background:var(--beton);color:var(--ink);min-height:48px;border-radius:0}
 input:focus,select:focus,textarea:focus{border-color:var(--copper);outline:none;background:#fff}
 textarea{min-height:120px;resize:vertical}
+.file-in{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--line-strong);padding:10px 12px;background:var(--beton)}.file-in input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.file-btn{background:var(--steel);color:#fff;font-weight:600;font-size:.86rem;padding:9px 14px}.file-name{font-size:.86rem;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.file-in:focus-within{outline:2px solid var(--copper-bright);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:400}
-.chk input{width:20px;min-height:20px;margin-top:2px}
+.chk input{appearance:auto;-webkit-appearance:checkbox;flex:none;width:22px;height:22px;min-height:22px;margin:1px 0 0;padding:0;accent-color:var(--copper)}.chk span{flex:1;line-height:1.5}.chk{font-size:.9rem}
 .hp{position:absolute;left:-9999px}
 .form-feedback{display:none;grid-column:1/-1;background:var(--beton-2);border-left:3px solid var(--copper);padding:12px 14px;font-size:.88rem}
 .form-feedback.on{display:block}
@@ -379,10 +390,10 @@ textarea{min-height:120px;resize:vertical}
 .sheet-body p{color:var(--ink-2)}
 .sheet-foot{position:sticky;bottom:0;z-index:3;background:var(--beton);padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:.7rem;color:var(--ink-2)}
 
-#wa{position:fixed;right:18px;bottom:18px;z-index:300;display:flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;padding:13px 18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-#wa svg{width:20px;height:20px}
+#wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:300;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:12px 20px 12px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+#wa svg{width:26px;height:26px}
 #wa{transition:opacity .3s,transform .3s var(--ease)}#wa.off{opacity:0;transform:translateY(16px);pointer-events:none}
-@media(max-width:600px){#wa span{display:none}}
+@media(max-width:600px){#wa span{display:none}#wa{width:56px;height:56px;padding:0;justify-content:center;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#wa svg{width:30px;height:30px}}
 
 .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -394,7 +405,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="wipe" id="wipe"><span class="wipe-code" id="wipeCode">GOI</span><span class="wipe-label" id="wipeLabel"></span></div>
 
 <header class="nav on-dark" id="siteNav">
-  <a class="nav-brand" href="#accueil"><img src="img/emblem-240.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
+  <a class="nav-brand" href="#accueil"><img src="img/logo-goi.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
   <nav class="nav-links">
     <a href="#savoir-faire">Savoir-faire</a>
     <a href="#realisations">Réalisations</a>
@@ -403,12 +414,11 @@ textarea{min-height:120px;resize:vertical}
     <a href="#contact">Contact</a>
     <a class="btn btn-copper btn-sm" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </nav>
-  <a class="nav-call" href="tel:+22997827747" aria-label="Appeler GOI au +229 97 82 77 47"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#accueil">Accueil</a><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#entreprise">L'entreprise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a>
-  <div class="mm-btns"><a class="btn btn-call" href="tel:+22997827747"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Appeler</span></a><a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a></div>
+  <a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a>
 </div>
 
 <main>
@@ -475,7 +485,7 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= SAVOIR-FAIRE ================= -->
 <section class="view" id="view-savoir-faire" data-label="Savoir-faire">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Savoir-faire</p><h2 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h2><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics et de réseaux électriques BT et MT, plus la fourniture d'équipements.</p></div>
+    <div><p class="kicker">Savoir-faire</p><h2 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h2><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics et de réseaux électriques HTA/BT, plus la fourniture d'équipements.</p></div>
     <div class="ph-img"><img loading="lazy" decoding="async" src="img/p33.webp" alt="Levage de poteaux électriques par camion-grue GOI"></div>
   </div></div>
   <div class="section-wrap">
@@ -502,7 +512,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="ring-sec">
     <div class="ring-view" id="ringView"><div class="ring" id="ring"></div></div>
     <div class="ring-cap" id="ringCap"></div>
-    <span class="ring-hint">Glissez pour faire tourner</span>
+    <span class="ring-hint"><i aria-hidden="true">←</i> Glissez pour faire tourner <i aria-hidden="true">→</i></span>
   </div>
   <div class="section-wrap">
     <div class="chips" id="chips" role="group" aria-label="Filtrer les chantiers"></div>
@@ -559,9 +569,9 @@ textarea{min-height:120px;resize:vertical}
         <div><label for="cEmail">E-mail</label><input id="cEmail" name="email" type="email" autocomplete="email"></div>
         <div><label for="cRole">Poste visé</label><input id="cRole" name="poste" placeholder="Ex. technicien réseaux HTA/BT"></div>
         <div class="full"><label for="cMsg">Votre parcours en quelques lignes</label><textarea id="cMsg" name="message"></textarea></div>
-        <div class="full"><label for="cCv">CV (PDF)</label><input id="cCv" name="cv" type="file" accept=".pdf"></div>
+        <div class="full"><label for="cCv">CV (PDF)</label><div class="file-in"><input id="cCv" name="cv" type="file" accept=".pdf,application/pdf"><span class="file-btn">Choisir un fichier</span><span class="file-name" id="cvName">Aucun fichier choisi</span></div></div>
         <input class="hp" id="cHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" name="consentement" value="oui" required> J'accepte que GOI conserve ces informations pour étudier ma candidature (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></label>
+        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" name="consentement" value="oui" required><span>J'accepte que GOI conserve ces informations pour étudier ma candidature (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></span></label>
         <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma candidature</span></button></div>
         <p class="form-feedback" role="status"></p>
       </form>
@@ -588,13 +598,13 @@ textarea{min-height:120px;resize:vertical}
           <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" name="lieu" placeholder="Ville, quartier, pays"></div>
           <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" name="message" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
           <input class="hp" id="qHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" name="consentement" value="oui" required> J'accepte que GOI utilise ces informations pour répondre à ma demande (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></label>
+          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" name="consentement" value="oui" required><span>J'accepte que GOI utilise ces informations pour répondre à ma demande (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></span></label>
           <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
           <p class="form-feedback" role="status"></p>
         </form>
       </div>
       <div class="contact-side">
-        <a class="wa-card" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b>Écrire sur WhatsApp</b><small>+229 97 82 77 47</small></span></a>
+        <a class="wa-card" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></svg><span><b>Écrire sur WhatsApp</b><small>+229 97 82 77 47</small></span></a>
         <dl class="info-card">
           <dt>Adresse postale</dt><dd>02 BP 1475 Cotonou, République du Bénin</dd>
           <dt>Téléphone</dt><dd><a href="tel:+22997827747">+229 97 82 77 47</a><br><a href="tel:+22994008070">+229 94 00 80 70</a></dd>
@@ -613,14 +623,14 @@ textarea{min-height:120px;resize:vertical}
     <div class="foot-cta-btns"><a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
   <div class="foot-cols">
-    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/emblem-240.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
+    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/logo-goi.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
     <div><h4>Navigation</h4><div class="foot-nav-grid"><a href="#accueil">Accueil</a><a href="#entreprise">L'entreprise</a><a href="#savoir-faire">Savoir-faire</a><a href="#carrieres">Carrières</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></div></div>
     <div><h4>Contact</h4><a href="tel:+22997827747">+229 97 82 77 47</a><a href="tel:+22994008070">+229 94 00 80 70</a><a href="mailto:grosoeuvre@yahoo.fr">grosoeuvre@yahoo.fr</a></div>
   </div>
   <div class="foot-bottom"><span>© 2002–<span id="yr">2026</span> Gros Œuvre International</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></span></div>
 </footer>
 
-<a id="wa" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Devis sur WhatsApp</span></a>
+<a id="wa" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></svg><span>Devis sur WhatsApp</span></a>
 
 <div class="sheet-modal" id="sheetModal" aria-hidden="true">
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sTitle">
@@ -645,16 +655,16 @@ const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-w
 
 const DOM={bat:'Bâtiment',route:'Routes et assainissement',elec:'Réseaux électriques',eau:'Forages',etan:'Étanchéité'};
 const P=[
- {t:'Alimentation électrique, route des Pêches phase II',d:'elec',c:'SOBELEC SAS (Bouygues E&S)',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Alimentation en énergie électrique et acquisition de kits de branchement : réseau aérien et souterrain HTA et BT, génie civil, tirage de câbles, pose de lampadaires et accessoires.',img:['p7','p9','p12','p6']},
- {t:'Entretien pluriannuel des routes nationales revêtues',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Dapaong – Borgou · Dapaong – Ponio',an:'2024–2026',st:'En cours',x:'Gabionnage, grosses réparations, point-à-temps, bitume et assainissement.',img:['p49','p46','p47','p48']},
+ {t:'Alimentation électrique, route des Pêches phase II',d:'elec',c:'SOBELEC SAS (Bouygues E&S)',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Alimentation en énergie électrique et acquisition de kits de branchement : réseau aérien et souterrain HTA et BT, génie civil, tirage de câbles, pose de lampadaires et accessoires.',img:['p12','p9','p6','p7']},
+ {t:'Entretien pluriannuel des routes nationales revêtues',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Dapaong – Borgou · Dapaong – Ponio',an:'2024–2026',st:'En cours',x:'Gabionnage, grosses réparations, point-à-temps, bitume et assainissement.',img:['p47','p49','p46','p48']},
  {t:'Centre clientèle SBEE de Tokpota Zèbè',d:'bat',c:'SBEE',lieu:'Porto-Novo',an:'2025',st:'Achevé',x:'Lot 3 du programme de deux centres techniques et trois centres clientèle : bâtiment administratif de plain-pied pour la DROP.',img:['p24','p23','p25','p26']},
  {t:'Forages à pompe solaire et réparation de puits',d:'eau',c:'WAPCO Bénin',lieu:'Adja-Ouèrè · Ifangni · Savè · Tchaourou',an:'2024–2026',st:'Achevé',x:'Construction et fourniture d\'un service de forage de puits à pompe solaire, réparation de puits à Adja-Ouèrè, Ifangni, Savè, N\'Dali, Tchaourou et Ouèssè.',img:['p21','p20','p19']},
  {t:'Réseaux HTA/BT, projet PEDER lot 3',d:'elec',c:'AMINE',lieu:'Kandi · Djougou · Malanville',an:'2025',st:'Achevé',x:'Fourniture de matériel électrique et construction de réseaux de distribution HTA et BT en zone nord : génie civil, tirage de câbles, lampadaires, postes maçonnés.',img:['p33','p34','p31','p30']},
  {t:'Étanchéité du SPA',d:'etan',c:'Sofitel Hotel',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Installation du chantier, dépose des membranes, primaire d\'accrochage sur la chape, pose des couches de membranes, nettoyage et repli.',img:['p3','p2','p5','p1']},
  {t:'Immeuble commercial R+3',d:'bat',c:'Promoteur privé',lieu:'Cotonou',an:'2024',st:'Achevé',x:'Conception et construction d\'un immeuble commercial de type R+3.',img:['p38','p37','p36','p35']},
- {t:'Construction de réseaux électriques HTA/BT',d:'elec',c:'VINCI Energies',lieu:'Ouémé · Plateau · Zou · Collines · Atlantique',an:'2024',st:'Achevé',x:'Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.',img:['p42','p41','p43','p44','p45','p40']},
+ {t:'Construction de réseaux électriques HTA/BT',d:'elec',c:'VINCI Energies',lieu:'Ouémé · Plateau · Zou · Collines · Atlantique',an:'2024',st:'Achevé',x:'Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.',img:['p43','p41','p45','p40','p42','p44']},
  {t:'Ouvrages d\'assainissement',d:'route',c:'FADIL',lieu:'Aplahoué · Azovè · Glo',an:'2026',st:'Achevé',x:'Construction de caniveaux de 150×150, 120×150 et 150×100.',img:['p16','p17','p13','p14','p18']},
- {t:'Entretien des routes nationales transversales',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Kabou – Diwandé – Kara – Natchamba',an:'2023',st:'Achevé',x:'Grosses réparations, resurfaçage et point-à-temps bitume dans la région de la Kara.',img:['p50','p51','p52']}
+ {t:'Entretien des routes nationales transversales',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Kabou – Diwandé – Kara – Natchamba',an:'2023',st:'Achevé',x:'Grosses réparations, resurfaçage et point-à-temps bitume dans la région de la Kara.',img:['p51','p52','p50']}
 ];
 const POLES=[
  {h:'Génie civil',p:'Bâtiments administratifs, agences et sièges de banques, logements et immeubles, de la conception à la livraison.',img:'p36',cap:'Immeuble R+3',where:'Cotonou'},
@@ -665,8 +675,8 @@ const POLES=[
 const MET=[
  {h:'Bâtiment et génie civil',p:'Bâtiments administratifs, agences et sièges de banques, logements, immeubles et promotion immobilière.',li:['Études et conception','Structures en béton armé et maçonnerie','Bâtiments administratifs et commerciaux'],img:'p37',d:'bat'},
  {h:'Routes et voirie',p:'Construction et entretien de routes revêtues, aménagement de pistes de desserte rurale et pavage.',li:['Grosses réparations et resurfaçage','Point-à-temps et bitume','Gabionnage et pavage'],img:'p52',d:'route'},
- {h:'Assainissement',p:'Ouvrages de drainage des eaux pluviales en zone urbaine et rurale.',li:['Caniveaux en béton armé de toutes sections','Dalots et ouvrages de franchissement','Assainissement routier'],img:'p17'},
- {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p42',d:'elec'},
+ {h:'Assainissement',p:'Ouvrages de drainage des eaux pluviales en zone urbaine et rurale.',li:['Caniveaux en béton armé de toutes sections','Dalots et ouvrages de franchissement','Assainissement routier'],img:'p16'},
+ {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p34',d:'elec'},
  {h:'Forages et hydraulique',p:'Réalisation de forages équipés de pompes solaires et réparation de puits.',li:['Forages à pompe solaire','Réparation de puits','Châteaux d\'eau et aménagement des sites'],img:'p20',d:'eau'},
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'}
 ];
@@ -689,10 +699,13 @@ const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map
 $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;
 const EQ=['Groupes électrogènes','Climatisation','Véhicules et engins','Pneus et batteries','Mobilier de bureau','Matériel informatique'];
 const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerHTML=eqb+eqb;
-const TEAM=['p39','p1','p33','p44','p46','p20','p9','p31','p48','p16'];
+const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
 const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
-$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv"><div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2>${esc(m.h)}</h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}" id="metier-${i}"><div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>`<a href="#savoir-faire" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
+document.querySelector('.sf-toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$('metier-'+a.dataset.m);r.classList.add('open');r.querySelector('.sf-tog').setAttribute('aria-expanded','true');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+$('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>860)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
 let flt='all';
 const drawGrid=()=>{$('chips').innerHTML=[['all','Tous'],...Object.entries(DOM),['tg','Au Togo']].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===flt}">${esc(v)}</button>`).join('');
@@ -724,8 +737,9 @@ const wide=()=>innerWidth>860;
 let lastPole=-1;
 const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${dh>0?st/dh:0})`;
  const onHome=$('view-accueil').classList.contains('active');
- if(!onHome){nav.classList.remove('on-dark');$('wa').classList.remove('off');sub();return}
- nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);$('wa').classList.toggle('off',hero.getBoundingClientRect().bottom>innerHeight*.85);
+ const ft=document.querySelector('.site-foot').getBoundingClientRect().top<innerHeight-40;
+ if(!onHome){nav.classList.remove('on-dark');$('wa').classList.toggle('off',cur==='contact'||ft);sub();return}
+ nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);$('wa').classList.toggle('off',ft||hero.getBoundingClientRect().bottom>innerHeight*.85);
  if(!reduce)$('heroBg').style.transform=`translateY(${Math.min(st,innerHeight)*.18}px)`;
  const r=eng.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
  if(wide()){
@@ -751,7 +765,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{th
 /* ---------- manège ---------- */
 {const ring=$('ring'),view=$('ringView'),N=P.length;ring.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="img/${p.img[0]}.webp" alt="" loading="lazy" draggable="false"></button>`).join('');
  const bs=[...ring.children];let R=0,ang=0,vel=0,drag=false,x0=0,moved=0,front=-1,hov=false,downEl=null;
- const size=()=>{const cw=Math.max(150,Math.min(250,innerWidth*.19));R=cw*1.62;ring.style.setProperty('--cw',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
+ const size=()=>{const mob=innerWidth<=700;const cw=mob?Math.min(190,innerWidth*.46):Math.max(150,Math.min(250,innerWidth*.19));R=cw*(mob?1.5:1.62);ring.style.setProperty('--cw',cw+'px');view.style.setProperty('--cwv',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
  const cap=i=>{const p=P[i];$('ringCap').innerHTML=`<small>${esc(DOM[p.d])} · ${esc(city(p))}</small><b>${esc(p.t)}</b>`};
  size();addEventListener('resize',size);
  (function loop(){requestAnimationFrame(loop);if(cur!=='realisations')return;if(!drag){ang+=vel;vel+=((reduce||hov?0:-.16)-vel)*.08}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
@@ -773,13 +787,14 @@ watch=()=>{io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.
 const V=['accueil','savoir-faire','realisations','entreprise','carrieres','contact'];
 
 const show=v=>{V.forEach(x=>$('view-'+x).classList.toggle('active',x===v));document.querySelectorAll('.nav-links a:not(.btn)').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+v));
- $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;lastPole=-1;document.title=v==='accueil'?'Gros Œuvre International · Génie civil, énergie, équipement au Bénin':$('view-'+v).dataset.label+' · Gros Œuvre International';fx();watch()};
+ $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;document.body.dataset.view=v;lastPole=-1;document.title=v==='accueil'?'Gros Œuvre International · Génie civil, énergie, équipement au Bénin':$('view-'+v).dataset.label+' · Gros Œuvre International';fx();watch()};
 const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';if(v===cur)return;
  if(cur===null||reduce){show(v);return}
  const w=$('wipe');$('wipeLabel').textContent=$('view-'+v).dataset.label;w.className='wipe run-in';
  setTimeout(()=>{show(v);w.className='wipe run-out';setTimeout(()=>w.className='wipe',450)},340)};
 addEventListener('hashchange',route);
-$('burger').addEventListener('click',()=>{const o=$('mobileMenu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('cCv').addEventListener('change',e=>{const f=e.target.files[0];$('cvName').textContent=f?f.name:'Aucun fichier choisi'});
+$('burger').addEventListener('click',e=>{e.currentTarget.blur();const o=$('mobileMenu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
 
 /* ---------- forms ---------- */
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const fb=f.querySelector('.form-feedback'),btn=f.querySelector('button[type=submit]');fb.classList.add('on');
