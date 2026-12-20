@@ -403,49 +403,62 @@ textarea{min-height:120px;resize:vertical}
 .m-only{display:none}
 @media(max-width:860px){
  .m-only{display:revert}.d-only{display:none!important}
- /* centrage général */
- .hero-body,.hero-meta-top,.engagement,.poles-top,.logo-band-head,.page-head,.stats,.timeline,.team,.foot-cta,.foot-cols,.foot-bottom,.sf-copy,.eng-col,.cs-cap,.ring-cap{text-align:center}
- .kicker{justify-content:center}.kicker::after{content:"";width:22px;height:1px;background:currentColor}
- .hero-body,.eng-statement,.page-head p,.logo-band-head p,.sf-copy p,.team p,.foot-cta p,.eng-col p{margin-left:auto;margin-right:auto}
- .hero-actions,.foot-cta-btns,.poles-top .row{justify-content:center}
- .hero-meta-top,.poles-top,.logo-band-head,.foot-cta,.foot-bottom{justify-content:center;align-items:center;flex-direction:column}
- .hero-specs{text-align:center}
- .hero{gap:28px;padding-top:36px}
+ /* barre de navigation visible en permanence (plus de menu caché) */
+ :root{--nav-h:60px}
+ body{padding-top:calc(var(--nav-h) + 44px)}
+ html{scroll-padding-top:120px}
+ .burger,.mobile-menu,.mobile-menu.open{display:none!important}
+ .nav-brand img{height:30px}
+ .m-tabs{position:fixed;top:var(--nav-h);left:0;right:0;height:44px;z-index:349;display:flex;justify-content:space-between;align-items:stretch;padding:0 var(--gx);background:var(--steel);border-bottom:1px solid var(--line-dark);overflow-x:auto;scrollbar-width:none}
+ .m-tabs::-webkit-scrollbar{display:none}
+ .m-tabs a{flex:none;display:flex;align-items:center;padding:0 2px;font-size:.78rem;font-weight:600;color:rgba(244,245,246,.78);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+ .m-tabs a:first-child{padding-left:0}.m-tabs a:last-child{padding-right:0}
+ .m-tabs a.active{color:#fff;border-bottom-color:var(--copper-bright)}
+ /* contenu centré, textes alignés normalement */
+ .section-wrap,.page-head,.engagement,.poles-sticky{padding-left:20px;padding-right:20px}
+ .hero{gap:28px;padding:32px 20px 28px}
  .hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}
- .hero-actions{margin-top:26px}
+ .hero-actions{margin-top:24px}
  /* accueil plus court */
- .engagement{padding:56px var(--gx)}.eng-statement{text-align:center}
+ .engagement{padding-top:48px;padding-bottom:48px}
  .eng-statement{font-size:clamp(1.45rem,6.4vw,1.9rem)}
- .eng-pillars{margin-top:32px}.eng-col,.eng-col:not(:first-child){padding:18px 0}
+ .eng-pillars{margin-top:28px}.eng-col,.eng-col:not(:first-child){padding:16px 0}
  /* Nos domaines : liste simple, sans image */
- .poles-sticky{padding:56px var(--gx);gap:24px}
+ .poles-sticky{padding-top:48px;padding-bottom:48px;gap:20px}
  .poles-vwrap,.poles-vrail{display:none}
  .poles-list-wrap{padding-left:0}
  .poles-stage{padding:0}
- .pole{padding:18px 0}.pole-h{justify-content:center}
- .pole p{margin:8px auto 0;opacity:1;max-height:none}
- /* Chantiers récents retiré sur mobile */
+ .pole{padding:16px 0}
+ .pole p{margin:8px 0 0;opacity:1;max-height:none}
+ /* Chantiers récents retiré */
  .rail-wrap{display:none}
- /* Ils nous font confiance : défilement plus rapide */
- .logo-band{padding:48px 0}
- .marquee-track{gap:44px;padding-right:44px;animation-duration:14s}
- .marquee.rev .marquee-track{animation-duration:16s}
- .marquee+.marquee{margin-top:16px}
+ /* Ils nous font confiance : une seule ligne, petite, rapide */
+ .logo-band{padding:40px 0}
+ .logo-band-head{margin-bottom:20px}.logo-band-head p{display:none}
+ .marquee{display:none}.marquee.m-only{display:flex}
+ .marquee-track{gap:36px;padding-right:36px;animation-duration:22s}
+ .logo-item{height:48px}.logo-item img,.logo-item img.wide,.logo-item img.emb{height:30px;max-width:110px}
+ .logo-item .lt{font-size:.78rem;margin-left:8px}.logo-item .lt small{display:none}
+ .logo-badge{font-size:.9rem;padding:8px 12px}
  #view-entreprise .logo-band{display:none}
  /* en-têtes de pages plus courts */
- .page-head{padding:40px var(--gx) 36px}
+ .page-head{padding-top:36px;padding-bottom:32px}
  .page-head .ph-img{display:none}
- .page-head p{margin-top:14px!important}
- .page-head .h1 .ln>span{display:inline-block}
- .section-wrap{padding:44px var(--gx)}
- /* Savoir-faire : plus de menu en haut, plus de bloc « Nous fournissons aussi » */
+ .page-head p{margin-top:12px!important}
+ .section-wrap{padding-top:40px;padding-bottom:40px}
+ /* Nos métiers : tout est déplié, toujours image puis texte */
  .sf-toc,.eq-box,.eq-band{display:none!important}
- .sf-tog{justify-content:center;gap:12px}
- .sf-lots li{justify-content:center}
- .sf-copy h2{transform:none;opacity:1}
- /* Réalisations : pas de manège, grille centrée sur 2 colonnes */
+ .sf-blocks .sf-row,.sf-blocks .sf-row.open{display:flex;flex-direction:column;gap:14px;padding:24px 0}
+ .sf-blocks .sf-row .sf-img,.sf-blocks .sf-row:nth-child(even) .sf-img{order:0;margin:0;display:block;aspect-ratio:16/9}
+ .sf-row:not(.open) .sf-copy>:not(h2){display:block}
+ .sf-row:not(.open) .sf-lots{display:block}
+ .sf-tog{cursor:default;padding:0;min-height:0}.sf-tog i{display:none!important}
+ .sf-copy h2{font-size:1.4rem;margin-bottom:8px!important;transform:none;opacity:1}
+ .sf-copy p{margin-bottom:12px}
+ .sf-lots li{padding:7px 0;font-size:.88rem}
+ .sf-refs{display:none!important}
+ /* Réalisations : pas de manège, grille de 2 */
  .ring-sec{display:none}
- .chips{justify-content:flex-start}
  .chantiers-grid{grid-template-columns:1fr 1fr;gap:14px}
  .chantiers-grid .cs-media{aspect-ratio:1/1}
  .chantiers-grid .cs-cap{display:block;min-height:0}
@@ -454,14 +467,22 @@ textarea{min-height:120px;resize:vertical}
  .chantier-slide{gap:8px}
  .cs-media::after{display:none}
  /* L'entreprise */
- .stats div{padding:24px 12px;text-align:center}
- .timeline div,.timeline div:not(:first-child){padding:18px 8px 6px}
- .cols{height:340px}
- /* pied de page : la navigation est déjà dans le menu */
- .foot-cols>div:nth-child(2){display:none}
- .foot-brand{justify-content:center}
+ .stats div{padding:22px 16px}
+ .timeline div,.timeline div:not(:first-child){padding:18px 12px 6px 0}
+ .cols{height:320px}
+ /* pied de page réduit */
+ .site-foot{padding:32px 20px 0}
+ .foot-cta{padding-bottom:24px;gap:14px}
+ .foot-cta h2{font-size:1.6rem}.foot-cta p{display:none}
+ .foot-cols{padding-top:20px;gap:10px}
+ .foot-cols>div:nth-child(2),.foot-cols>div:first-child>p,.foot-cols h4:not(.foot-brand h4){display:none}
+ .foot-brand{margin-bottom:0}.foot-brand img{height:28px}
+ .foot-cols>div:last-child{display:flex;flex-wrap:wrap;gap:4px 18px}
+ .foot-cols>div:last-child a{padding:6px 0;font-size:.86rem}
+ .foot-bottom{margin-top:16px;padding:12px 0 84px;flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:.66rem!important}
+ .foot-bottom a{padding:4px 0}
 }
-@media(max-width:380px){.chantiers-grid{grid-template-columns:1fr}.chantiers-grid .cs-media{aspect-ratio:4/3}}
+@media(max-width:380px){.chantiers-grid{grid-template-columns:1fr}.chantiers-grid .cs-media{aspect-ratio:4/3}.m-tabs a{font-size:.7rem;padding:0 1px}}
 </style>
 </head>
 <body>
@@ -480,6 +501,7 @@ textarea{min-height:120px;resize:vertical}
   </nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
+<nav class="m-tabs m-only" id="mTabs" aria-label="Navigation"><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#entreprise">Entreprise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a></nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#accueil">Accueil</a><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#entreprise">L'entreprise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a>
   <a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a>
@@ -543,6 +565,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="logo-band-head"><div><p class="kicker">Partenaires publics et privés</p><h2 class="sec-h2">Ils nous font confiance</h2></div><p>Sociétés d'énergie, ministères, groupes internationaux, banques et hôtels nous confient leurs ouvrages.</p></div>
     <div class="marquee"><div class="marquee-track" id="logoTrack1"></div></div>
     <div class="marquee rev"><div class="marquee-track" id="logoTrack2"></div></div>
+    <div class="marquee m-only"><div class="marquee-track" id="logoTrackAll"></div></div>
   </section>
 </section>
 
@@ -743,7 +766,7 @@ const MET=[
  {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p34',d:'elec'},
  {h:'Forages et hydraulique',p:'Réalisation de forages équipés de pompes solaires et réparation de puits.',li:['Forages à pompe solaire','Réparation de puits','Châteaux d\'eau et aménagement des sites'],img:'p20',d:'eau'},
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'},
- {h:'Fourniture d\'équipements',p:'En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.',li:['Groupes électrogènes industriels et domestiques','Véhicules, engins, pneus et batteries','Climatisation, mobilier et matériel informatique'],mob:true}
+ {h:'Fourniture d\'équipements',p:'En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.',li:['Groupes électrogènes industriels et domestiques','Véhicules, engins, pneus et batteries','Climatisation, mobilier et matériel informatique'],img:'p31',mob:true}
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
 const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank'},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
@@ -761,7 +784,7 @@ $('railTrack').innerHTML=P.map((p,i)=>slide(p,i)).join('');
 const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="" class="emb"><span class="lt">${esc(l.t)}<small>${esc(l.ts)}</small></span></div>`:l.f?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
-$('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;
+$('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;$('logoTrackAll').innerHTML=row1+row2+row1+row2;
 const EQ=['Groupes électrogènes','Climatisation','Véhicules et engins','Pneus et batteries','Mobilier de bureau','Matériel informatique'];
 const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerHTML=eqb+eqb;
 const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
@@ -770,7 +793,7 @@ const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.web
 $('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
 $('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>m.mob?'':`<a href="#savoir-faire" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
 document.querySelector('.sf-toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$('metier-'+a.dataset.m);r.classList.add('open');r.querySelector('.sf-tog').setAttribute('aria-expanded','true');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
-$('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>860)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>0)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
 let flt='all';
 const drawGrid=()=>{$('chips').innerHTML=[['all','Tous'],...Object.entries(DOM),['tg','Au Togo']].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===flt}">${esc(v)}</button>`).join('');
@@ -851,7 +874,7 @@ watch=()=>{io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.
 /* ---------- router + wipe ---------- */
 const V=['accueil','savoir-faire','realisations','entreprise','carrieres','contact'];
 
-const show=v=>{V.forEach(x=>$('view-'+x).classList.toggle('active',x===v));document.querySelectorAll('.nav-links a:not(.btn)').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+v));
+const show=v=>{V.forEach(x=>$('view-'+x).classList.toggle('active',x===v));document.querySelectorAll('.nav-links a:not(.btn),#mTabs a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+v));
  $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;document.body.dataset.view=v;lastPole=-1;document.title=v==='accueil'?'Gros Œuvre International · Génie civil, énergie, équipement au Bénin':$('view-'+v).dataset.label+' · Gros Œuvre International';fx();watch()};
 const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';if(v===cur)return;
  if(cur===null||reduce){show(v);return}
