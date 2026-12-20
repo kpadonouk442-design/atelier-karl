@@ -1,679 +1,759 @@
 <!DOCTYPE html>
-<html lang="fr" data-site="goi">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GOI Maquette Site Vitrine</title>
-<link rel="icon" href="data:,">
-<meta name="description" content="GROS ŒUVRE INTERNATIONAL, entreprise de gros œuvre à Cotonou, Bénin : fondations, béton armé, maçonnerie, terrassement. Demandez votre devis.">
+<title>Gros Œuvre International</title>
+<meta name="claude:search" content="Maquette de site vitrine d'une entreprise de génie civil, travaux publics, réseaux électriques et équipement. Accueil sombre avec grand titre, bande défilante des métiers, engagement, domaines en défilement collant, chantiers récents en rail horizontal, logos clients qui défilent, puis pages savoir-faire, réalisations avec fiches, entreprise, carrières et contact. Acier sombre, béton clair et cuivre, photos réelles de chantiers.">
+<meta name="description" content="Gros Œuvre International : génie civil, travaux publics, réseaux électriques et équipements au Bénin et dans la sous-région depuis 2002.">
+<link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Palette architecturale : Calcaire clair, Acier nocturne & Ambre technique */
-:root{
-  --beton:#f5f5f2; --beton2:#e7e8e4; --ink:#101923; --ink2:#4b5563; --dark:#0e1620;
-  --line:rgba(16,25,35,.14); --accent:#d97706; --paper:#ffffff;
-  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gut:clamp(16px,4vw,56px);
-  color-scheme:light;
-}
-*{box-sizing:border-box;margin:0}
-html{overflow-x:clip;scroll-behavior:auto;-webkit-text-size-adjust:100%}
-body{background:var(--beton);color:var(--ink);font:400 1rem/1.55 var(--body)}
-img{display:block;max-width:100%}
+:root{--beton:#F4F5F6;--beton-2:#E7EBEF;--surface:#fff;--steel:#0E1722;--steel-2:#162333;--steel-3:#1F2F42;--ink:#0E1722;--ink-2:#445160;--ink-3:#667587;--on-dark:#F4F5F6;--on-dark-2:#A5B2C2;--copper:#C4510E;--copper-hover:#A34109;--copper-bright:#EA7B30;--line:rgba(14,23,34,.13);--line-strong:rgba(14,23,34,.26);--line-dark:rgba(244,245,246,.14);
+--display:"Inter Tight",system-ui,-apple-system,sans-serif;--body:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1);--nav-h:74px;--gx:clamp(18px,3.8vw,52px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:90px}
+body{background:var(--beton);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;padding-top:var(--nav-h)}
+img{max-width:100%;display:block}
 a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.005em;text-wrap:balance}
-.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);display:flex;gap:.7em;align-items:center}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:.7em;padding:1em 1.5em;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
-.btn::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.btn:hover::after,.btn:focus-visible::after{transform:none}
-.btn svg{width:18px;height:18px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.btn:hover svg{transform:translateX(5px)}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn.ghost::after{background:var(--accent)}
-.btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 1.5px var(--accent)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--copper-bright);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 
-/* Bandeau maquette */
-.proto{background:var(--dark);color:#cfd3d1;font-size:.78rem;padding:.5em var(--gut);text-align:center}
-.proto b{color:#fff;font-weight:600}
+/* progress + wipe */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:450;background:var(--copper-bright);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.wipe{position:fixed;inset:0;z-index:500;background:var(--steel);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:translateY(100%);pointer-events:none;border-top:3px solid var(--copper-bright)}
+.wipe.run-in{animation:wipeIn .34s var(--ease) forwards}.wipe.run-out{animation:wipeOut .42s var(--ease) forwards}
+@keyframes wipeIn{from{transform:translateY(100%)}to{transform:translateY(0)}}@keyframes wipeOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+.wipe-code{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-bright)}
+.wipe-label{font-family:var(--display);font-size:clamp(2rem,4.5vw,3.6rem);font-weight:700;letter-spacing:-.03em}
 
-/* Nav */
-.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--gut);border-bottom:1px solid var(--line)}
-.nav::before{content:"";position:absolute;inset:0;background:rgba(233,231,226,.88);backdrop-filter:blur(10px);z-index:-2}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo i{display:grid;place-items:center;width:42px;height:42px;background:var(--ink);color:var(--beton);font:800 1.25rem/1 var(--display);font-style:normal;position:relative}
-.logo i::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;background:var(--accent)}
-.logo span{font:800 1.12rem/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
-.logo small{display:block;font:500 .64rem/1.3 var(--body);letter-spacing:.12em;color:var(--ink2);margin-top:3px}
-.nav ul{display:flex;gap:clamp(14px,2vw,30px);list-style:none;padding:0}
-.nav ul a{text-decoration:none;font-weight:500;font-size:.93rem;position:relative;padding:6px 0}
-.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
-.nav ul a:hover::after,.nav ul a[aria-current]::after{transform:scaleX(1);transform-origin:left}
-.nav .btn{padding:.75em 1.1em;font-size:.9rem}
-.burger{display:none;width:44px;height:44px;background:none;border:1.5px solid var(--ink);cursor:pointer;position:relative}
-.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .3s}
-.burger::before{top:16px}.burger::after{bottom:16px}
-.open .burger::before{transform:translateY(4px) rotate(45deg)}.open .burger::after{transform:translateY(-4px) rotate(-45deg)}
-@media(max-width:980px){
-  .burger{display:block;z-index:3}
-  .nav .btn{display:none}
-  .logo{position:relative;z-index:3}
-  .open .logo span{color:#fff}.open .logo small{color:#c8d2de}
-  .nav ul{position:fixed;inset:0 0 0 auto;width:min(100%,420px);flex-direction:column;justify-content:center;gap:6px;background:var(--dark);padding:var(--gut);transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:2}
-  .nav ul a{color:#fff;font:800 clamp(2rem,9vw,3rem)/1.1 var(--display);text-transform:uppercase}
-  .open .nav ul{transform:none}
-  .open .burger{border-color:#fff}.open .burger::before,.open .burger::after{background:#fff}
-}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:350;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gx);background:rgba(244,245,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .28s var(--ease),border-color .28s var(--ease)}
+.nav.on-dark{background:rgba(14,23,34,.88);border-bottom-color:var(--line-dark)}
+.nav-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);transition:color .28s var(--ease)}
+.nav.on-dark .nav-brand{color:#fff}
+.nav-brand img{height:42px;width:auto;border:1px solid rgba(255,255,255,.18)}
+.nav-word{font-family:var(--display);font-weight:700;font-size:.92rem;letter-spacing:-.02em;line-height:1.1;text-transform:uppercase}
+.nav-word small{display:block;font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--ink-2);letter-spacing:.08em;margin-top:3px;transition:color .28s}
+.nav.on-dark .nav-word small{color:var(--on-dark-2)}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
+.nav-links a:not(.btn){font-size:.88rem;font-weight:600;color:var(--ink-2);text-decoration:none;position:relative;padding:6px 0;transition:color .2s}
+.nav.on-dark .nav-links a:not(.btn){color:rgba(244,245,246,.82)}
+.nav-links a:not(.btn):hover,.nav-links a:not(.btn).active{color:var(--ink)}
+.nav.on-dark .nav-links a:not(.btn):hover,.nav.on-dark .nav-links a:not(.btn).active{color:#fff}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .26s var(--ease)}
+.nav.on-dark .nav-links a:not(.btn)::after{background:var(--copper-bright)}
+.nav-links a:not(.btn):hover::after,.nav-links a:not(.btn).active::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-strong);cursor:pointer;position:relative}
+.nav.on-dark .burger{border-color:var(--line-dark)}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:transform .25s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:25px}
+.nav.on-dark .burger span{background:#fff}
+.mobile-menu{position:fixed;inset:var(--nav-h) 0 0;z-index:340;background:var(--steel);color:#fff;padding:32px var(--gx);display:none;flex-direction:column;gap:6px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--display);font-size:2rem;font-weight:700;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line-dark)}
+.mobile-menu .btn{margin-top:20px;align-self:flex-start;font-size:.9rem}
+@media(max-width:960px){.nav-links{display:none}.burger{display:block}}
 
-/* Vues + barre de progression */
-.view{display:none}.view.on{display:block}
-.readbar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:80;pointer-events:none}
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-family:var(--body);font-size:.88rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:46px;transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+.btn span,.btn svg{position:relative;z-index:2}
+.btn svg{width:14px;height:14px;transition:transform .25s var(--ease);flex-shrink:0}
+.btn:hover svg{transform:translateX(4px)}
+.btn-copper{background:var(--copper);border-color:var(--copper);color:#fff!important}
+.btn-copper::before,.btn-steel::before{content:"";position:absolute;inset:0;background:var(--copper-hover);transform:translateX(-101%);transition:transform .34s var(--ease);z-index:1}
+.btn-copper:hover::before,.btn-steel:hover::before{transform:translateX(0)}
+.btn-steel{background:var(--steel);border-color:var(--steel);color:#fff!important}
+.btn-steel::before{background:var(--copper)}
+.btn-ghost-light{background:rgba(14,23,34,.35);border-color:rgba(244,245,246,.36);color:#fff!important}
+.btn-ghost-light:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.btn-ghost-dark{background:var(--surface);border-color:var(--line-strong);color:var(--ink)!important}
+.btn-ghost-dark:hover{border-color:var(--steel);background:var(--beton-2)}
+.btn-sm{padding:10px 18px;font-size:.82rem;min-height:42px}
 
-/* Révélations rapides */
-.mask{overflow:hidden;position:relative;background:var(--beton2)}
-.mask img{width:100%;height:100%;object-fit:cover}
-.js .mask.rv{background:none}
-.js .mask.rv img{clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path .65s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
-.js .mask.rv.left img{clip-path:inset(0 100% 0 0)}
-.js .mask.rv.in img{clip-path:inset(0);transform:scale(1)}
-.js .up{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .55s cubic-bezier(.16,1,.3,1)}
-.js .up.in{opacity:1;transform:none}
-.lines span{display:block;overflow:hidden;padding-top:.12em;padding-bottom:.12em;margin-top:-.12em}
-.js .lines span i{display:block;font-style:normal;transform:translateY(104%);transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.js .lines.in span i{transform:none}
-.lines span:nth-child(2) i{transition-delay:.06s}.lines span:nth-child(3) i{transition-delay:.12s}.lines span:nth-child(4) i{transition-delay:.18s}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - var(--nav-h));background:var(--steel);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(48px,7vw,88px) var(--gx) clamp(36px,4vw,52px)}
+.hero-bg{position:absolute;inset:-6% 0;z-index:0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.82) brightness(.74)}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(96deg,rgba(14,23,34,.94) 0%,rgba(14,23,34,.74) 52%,rgba(14,23,34,.3) 100%),linear-gradient(rgba(14,23,34,.45) 0%,transparent 35%,rgba(14,23,34,.92) 100%)}
+.hero-grid-lines{position:absolute;inset:20px;z-index:2;pointer-events:none;border:1px solid rgba(244,245,246,.1)}
+.hero-grid-lines::before,.hero-grid-lines::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--copper-bright)}
+.hero-grid-lines::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.hero-grid-lines::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.hero-meta-top{position:relative;z-index:3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:rgba(244,245,246,.76);text-transform:uppercase}
+.hero-body{position:relative;z-index:3;max-width:820px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.5rem,5.8vw,5.1rem);line-height:1.03;letter-spacing:-.035em;text-wrap:balance}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:4px}
+.hero h1 .ln>span{display:inline-block;animation:riseLine .8s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.1s}
+@keyframes riseLine{from{transform:translateY(105%)}to{transform:none}}
+.hero h1 .accent{color:var(--copper-bright)}
+.hero-lead{margin-top:22px;max-width:60ch;font-size:clamp(1rem,1.22vw,1.14rem);line-height:1.64;color:rgba(244,245,246,.88);animation:fadeUp .8s .25s var(--ease) both}
+.hero-actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;animation:fadeUp .8s .35s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-specs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:22px;border-top:1px solid var(--line-dark)}
+.hero-specs dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
+.hero-specs dd{font-family:var(--display);font-size:clamp(1.08rem,1.55vw,1.38rem);font-weight:700;margin-top:4px}
+@media(max-width:700px){.hero-specs{grid-template-columns:1fr 1fr}}
 
-/* HERO */
-.hero{position:relative;min-height:calc(100svh - 96px);display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--dark)}
-.hero-img{position:absolute;inset:0;will-change:transform}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,20,.25) 0%,rgba(13,18,20,0) 35%,rgba(13,18,20,.82) 100%);z-index:1}
-.hero-frame{position:absolute;inset:clamp(10px,2vw,22px);border:1px solid rgba(255,255,255,.35);z-index:2;pointer-events:none}
-.hero-frame::before,.hero-frame::after{content:"";position:absolute;width:14px;height:14px;background:var(--accent)}
-.hero-frame::before{left:-1px;top:-1px}.hero-frame::after{right:-1px;bottom:-1px}
-.hero-in{position:relative;z-index:3;padding:clamp(28px,5vw,64px) calc(var(--gut) + 12px);display:grid;gap:clamp(18px,3vw,34px)}
-.hero h1{font-size:clamp(3.3rem,11.5vw,10.5rem)}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
-.hero-row p{max-width:44ch;font-size:clamp(1rem,1.3vw,1.15rem);color:#e6e8e6}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{position:absolute;z-index:3;top:clamp(26px,4vw,48px);right:calc(var(--gut) + 14px);text-align:right;font:500 .74rem/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase}
-.hero-meta b{display:block;font:800 1.5rem/1 var(--display);letter-spacing:.02em}
+/* text marquee */
+.tband{background:var(--steel-2);color:var(--on-dark);border-top:1px solid var(--line-dark);padding:18px 0;overflow:hidden;white-space:nowrap}
+.tband-track{display:inline-flex;align-items:center;animation:mq 40s linear infinite}
+.tband span{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;padding:0 26px}
+.tband i{width:10px;height:10px;background:var(--copper-bright);display:inline-block;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-@media(max-width:640px){.hero{min-height:calc(100svh - 110px)}.hero h1{font-size:clamp(2.55rem,10.5vw,3.8rem)}.hero-in{padding:22px var(--gut) 28px;gap:14px}}
-/* Bande défilante */
-.band{background:var(--dark);color:#f5f5f2;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);overflow:hidden;padding:14px 0;white-space:nowrap}
-.band div{display:inline-flex;gap:38px;font:800 clamp(1.25rem,2.4vw,1.95rem)/1 var(--display);text-transform:uppercase;will-change:transform}
-.band span::after{content:"/";margin-left:38px;color:var(--accent)}
+/* engagement */
+.engagement{padding:clamp(72px,9vw,128px) var(--gx);background:var(--beton);border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:22px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor}
+.on-dk .kicker{color:var(--copper-bright)}
+.eng-statement{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,3.7vw,3.2rem);line-height:1.16;letter-spacing:-.03em;max-width:28ch}
+.eng-statement .w{display:inline-block;margin-right:.22em;opacity:.28;transition:opacity .35s var(--ease),color .35s var(--ease)}
+.eng-statement .w.lit{opacity:1}
+.eng-statement .w.hl.lit{color:var(--copper)}
+.eng-pillars{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong)}
+.eng-col{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
+.eng-col:not(:first-child){padding-left:28px}
+.eng-col:last-child{border-right:0;padding-right:0}
+.eng-col .code{font-family:var(--mono);font-size:.72rem;color:var(--copper);letter-spacing:.06em;display:block;margin-bottom:10px}
+.eng-col h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.eng-col p{font-size:.93rem;color:var(--ink-2);max-width:38ch}
+@media(max-width:760px){.eng-pillars{grid-template-columns:1fr}.eng-col,.eng-col:not(:first-child){padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}}
 
-/* Manifeste mot à mot */
-.manifest{padding:clamp(70px,12vw,170px) var(--gut);display:grid;gap:34px;max-width:1500px;margin:auto}
-.manifest>p[data-words]{font:800 clamp(2rem,5.4vw,5rem)/1 var(--display);text-transform:uppercase;max-width:20ch}
-.manifest>p[data-words] span{opacity:.14;transition:opacity .25s}
-.manifest>p[data-words] span.on{opacity:1}
-.manifest>p[data-words] span.hot.on{color:var(--accent)}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-.vals div{padding:22px 22px 0 0;border-right:1px solid var(--line)}
-.vals div+div{padding-left:22px}.vals div:last-child{border:0}
-.vals b{font:800 1.5rem/1 var(--display);text-transform:uppercase;display:block;margin-bottom:8px}
-.vals p{color:var(--ink2);font-size:.95rem;max-width:34ch}
-@media(max-width:700px){.vals{grid-template-columns:1fr}.vals div{border-right:0;border-bottom:1px solid var(--line);padding:18px 0!important}}
+/* domaines */
+.poles{position:relative;height:340vh;background:var(--steel);color:#fff}
+.poles-sticky{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3.5vw,44px) var(--gx);overflow:hidden}
+.poles-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.poles-top h2,.rail-head h2,.sec-h2{font-family:var(--display);font-size:clamp(1.75rem,3.3vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.poles-counter{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--copper-bright)}
+.poles-stage{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,4.5vw,64px);align-items:center;flex:1;min-height:0;padding:18px 0}
+.poles-list-wrap{position:relative;padding-left:22px}
+.poles-vrail{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line-dark)}
+.poles-vrail i{display:block;width:100%;height:100%;background:var(--copper-bright);transform-origin:50% 0;transform:scaleY(.25);transition:transform .4s var(--ease)}
+.pole{border-bottom:1px solid var(--line-dark);padding:16px 0}
+.pole:first-child{border-top:1px solid var(--line-dark)}
+.pole-h{display:flex;align-items:baseline;gap:14px}
+.pole-h small{font-family:var(--mono);font-size:.7rem;color:var(--copper-bright);opacity:.6}
+.pole h3{font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:700;letter-spacing:-.025em;color:rgba(244,245,246,.4);transition:color .35s}
+.pole p{font-size:.92rem;color:var(--on-dark-2);max-width:44ch;margin-left:30px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.pole.active h3{color:#fff}.pole.active small{opacity:1}
+.pole.active p{max-height:120px;opacity:1;margin-top:10px}
+.poles-visual{position:relative;width:100%;height:min(54vh,460px);background:var(--steel-2);border:1px solid var(--line-dark);overflow:hidden}
+.poles-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .65s var(--ease),transform .9s var(--ease);filter:contrast(1.04) saturate(.86)}
+.poles-visual img.active{opacity:1;transform:scale(1)}
+.poles-vwrap{display:flex;flex-direction:column;gap:12px}
+.poles-where{align-self:flex-end;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);display:flex;align-items:center;gap:8px;transition:opacity .4s}
+.poles-where::before{content:"";width:6px;height:6px;background:var(--copper-bright);transform:rotate(45deg)}
+@media(max-width:860px){.poles{height:auto}.poles-sticky{position:static;height:auto;gap:28px}.poles-stage{grid-template-columns:1fr}.poles-visual{height:280px}.pole p{max-height:none;opacity:1;margin-top:8px}.pole h3{color:#fff}}
 
-/* Chapitres épinglés */
-.chap{height:420vh;position:relative;background:var(--dark);color:#fff}
-.chap-sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(280px,5fr) 7fr;overflow:hidden}
-.chap-rail{padding:clamp(80px,9vw,120px) var(--gut) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;z-index:2}
-.chap-rail .eyebrow{color:#aab1ae}
-.chap-rail ol{list-style:none;padding:0;display:grid;gap:4px}
-.chap-rail li{display:grid;grid-template-columns:3ch 1fr;gap:10px;align-items:baseline;opacity:.28;transition:opacity .5s;padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}
-.chap-rail li small{font:500 .78rem var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
-.chap-rail li h3{font-size:clamp(1.9rem,4.2vw,4rem)}
-.chap-rail li p{grid-column:2;max-height:0;overflow:hidden;color:#c5cbc8;font-size:.95rem;max-width:40ch;transition:max-height .6s cubic-bezier(.7,0,.2,1),margin .6s}
-.chap-rail li.on{opacity:1}.chap-rail li.on p{max-height:9em;margin:8px 0 10px}
-.chap-bar{height:2px;background:rgba(255,255,255,.18)}.chap-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-.chap-media{position:relative;margin:clamp(70px,7vw,96px) var(--gut) 34px 0}
-.chap-media figure{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
-.chap-media img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.chap-media figcaption{position:absolute;left:14px;bottom:12px;font:500 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--dark);padding:5px 9px}
-@media(max-width:820px){
-  .chap-sticky{grid-template-columns:1fr;grid-template-rows:42svh 1fr}
-  .chap-media{order:-1;margin:0}
-  .chap-rail{padding:18px var(--gut) 22px;justify-content:flex-start}
-  .chap-rail li h3{font-size:1.9rem}.chap-rail li p{font-size:.88rem}
-}
+/* rail */
+.rail-wrap{position:relative;height:280vh;background:var(--beton);border-bottom:1px solid var(--line)}
+.rail-sticky{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(26px,3.8vw,48px) 0;overflow:hidden}
+.rail-head{padding:0 var(--gx);display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px}
+.rail-track{display:flex;gap:22px;padding:0 var(--gx);will-change:transform}
+.chantier-slide{flex:0 0 clamp(300px,34vw,470px);background:none;border:0;padding:0;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.cs-media{aspect-ratio:4/4.6;width:100%;flex:none;position:relative;overflow:hidden;background:var(--steel)}
+.rail-track{align-items:flex-start;flex:none}
+.rail-track .cs-media{aspect-ratio:auto;height:min(52vh,470px)}
+.cs-media img{position:absolute;left:-6%;top:0;width:112%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.9);transition:transform 1s var(--ease),filter .5s;will-change:transform}
+.chantier-slide:hover .cs-media img{transform:scale(1.07);filter:contrast(1.06) saturate(1)}
+.cs-media::after{content:"Voir le chantier";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);background:var(--copper);color:#fff;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .3s,transform .4s var(--ease)}
+.chantier-slide:hover .cs-media::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cs-cap{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.cs-cap h3{font-family:var(--display);font-size:1.02rem;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.cs-cap span{font-size:.8rem;color:var(--ink-3);white-space:nowrap}
+.rail-foot{padding:0 var(--gx);display:flex;align-items:center;gap:20px}
+.rail-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.rail-bar i{position:absolute;inset:0;background:var(--copper);transform-origin:0 50%;transform:scaleX(0)}
+.rail-foot span{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);white-space:nowrap}
+@media(max-width:860px){.rail-wrap{height:auto}.rail-sticky{position:static;height:auto;padding:64px 0}.rail-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.chantier-slide{flex-basis:82vw;scroll-snap-align:start}.rail-foot{display:none}}
 
-/* Galerie horizontale */
-.hz{position:relative;background:var(--beton)}
-.hz-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding-top:60px}
-.hz-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--gut);flex-wrap:wrap}
-.hz-head .eyebrow{margin-bottom:14px}
-.hz-head h2{font-size:clamp(2.6rem,7vw,6.4rem)}
-.hz-track{display:flex;gap:clamp(16px,2.4vw,34px);padding:0 var(--gut);will-change:transform;width:max-content}
-.card{width:clamp(270px,36vw,560px);flex:none;text-decoration:none;display:grid;gap:14px;cursor:pointer;background:none;border:0;text-align:left;padding:0}
-.card .ph{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--beton2)}
-.card .ph img{width:124%;max-width:none;height:100%;object-fit:cover;will-change:transform;transition:filter .5s}
-.card .ph::after{content:"Voir la fiche";position:absolute;right:0;bottom:0;background:var(--accent);color:#fff;font-weight:600;font-size:.82rem;padding:.7em 1em;transform:translateY(101%);transition:transform .4s cubic-bezier(.7,0,.2,1)}
-.card:hover .ph::after,.card:focus-visible .ph::after{transform:none}
-.card .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:10px}
-.card h3{font-size:clamp(1.4rem,2.2vw,2rem)}
-.card small{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-.card.end{place-content:center;justify-items:start;background:var(--ink);color:#fff;padding:clamp(22px,3vw,44px);aspect-ratio:auto}
-.card.end h3{font-size:clamp(2rem,3.6vw,3.4rem)}
-@media(max-height:560px){.hz-head h2{font-size:2.4rem}.card{width:300px}}
+/* logos */
+.logo-band{background:var(--surface);border-bottom:1px solid var(--line);padding:clamp(56px,7vw,96px) 0}
+.logo-band-head{padding:0 var(--gx);margin-bottom:clamp(32px,4vw,52px);display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px}
+.logo-band-head p{color:var(--ink-2);max-width:48ch}
+.marquee{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee+.marquee{margin-top:28px}
+.marquee-track{display:flex;align-items:center;gap:80px;padding-right:80px;width:max-content;animation:mq 46s linear infinite}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:52s}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.logo-item{height:96px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.9;filter:grayscale(.2);transition:opacity .25s,filter .25s,transform .25s var(--ease)}
+.logo-item:hover{opacity:1;filter:none;transform:scale(1.06)}
+.logo-item img{height:72px;width:auto;max-width:240px;object-fit:contain}
+.logo-item img.wide{height:52px;max-width:260px}
+.logo-badge{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;color:var(--steel);text-transform:uppercase;white-space:nowrap;text-align:center;border:1.5px solid var(--line-strong);padding:14px 22px}
+.logo-badge small{display:block;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;color:var(--ink-3);margin-top:4px}
 
-/* Chiffres */
-.nums{background:var(--dark);color:#fff;padding:clamp(60px,9vw,120px) var(--gut);display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
-.nums div{padding:0 20px 0 0;border-left:1px solid rgba(255,255,255,.18);padding-left:20px}
-.nums b{font:800 clamp(3.2rem,8vw,7.5rem)/.9 var(--display);font-variant-numeric:tabular-nums;display:block}
-.nums b sup{font-size:.35em;color:var(--accent);margin-left:.1em;vertical-align:top}
-.nums span{color:#c8d2de;font-size:.93rem;display:block;margin-top:10px;max-width:22ch}
-.nums p{grid-column:1/-1;margin-top:34px;font-size:.78rem;color:#9ba8b8}
-@media(max-width:760px){.nums{grid-template-columns:1fr 1fr;row-gap:36px}}
+/* footer */
+.site-foot{background:var(--steel);color:#fff;padding:clamp(64px,8vw,108px) var(--gx) 36px}
+.foot-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;padding-bottom:48px;border-bottom:1px solid var(--line-dark)}
+.foot-cta h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,3.4rem);line-height:1.06;letter-spacing:-.03em;max-width:20ch}
+.foot-cta h2 span{color:var(--copper-bright)}
+.foot-cta p{color:var(--on-dark-2);margin-top:12px;max-width:52ch;font-size:.96rem}
+.foot-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.foot-cols{padding-top:40px;display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:36px;align-items:start}
+.foot-nav-grid{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:0 20px}
+.foot-cols h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:14px;font-weight:500}
+.foot-cols a,.foot-cols p{display:block;font-size:.88rem;color:rgba(244,245,246,.84);text-decoration:none;margin-bottom:7px;line-height:1.5}
+.foot-cols a:hover{color:var(--copper-bright)}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.foot-brand img{height:40px}
+.foot-bottom{margin-top:44px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.68rem;color:var(--on-dark-2)}
+@media(max-width:760px){.foot-cols{grid-template-columns:1fr}}
 
-/* Grille architecturale d'engagements (remplace l'accordéon étroit) */
-.acc{padding:clamp(70px,10vw,130px) var(--gut);display:grid;gap:34px}
-.acc h2{font-size:clamp(2.6rem,7vw,6.2rem);max-width:14ch}
-.acc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px)}
-.acc-row article{display:grid;grid-template-rows:auto 1fr;border-top:1.5px solid var(--ink);padding-top:14px;gap:14px;background:transparent;color:var(--ink)}
-.acc-row .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--beton2)}
-.acc-row img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.acc-row article:hover img{transform:scale(1.06)}
-.acc-row .n{position:absolute;top:12px;left:12px;font:800 1.05rem var(--display);background:var(--dark);color:var(--accent);padding:4px 10px;border:1px solid rgba(255,255,255,.15)}
-.acc-row .txt{display:grid;gap:6px;align-content:start}
-.acc-row h3{font-size:clamp(1.6rem,2.5vw,2.2rem)}
-.acc-row p{font-size:.94rem;color:var(--ink2);max-width:38ch}
-@media(max-width:820px){.acc-row{grid-template-columns:1fr;gap:28px}}
+/* inner pages */
+.view{display:none}.view.active{display:block}
+.page-head{background:var(--steel);color:#fff;padding:clamp(52px,7vw,96px) var(--gx) clamp(40px,5vw,68px);border-bottom:1px solid var(--line-dark)}
+.page-head-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
+.page-head h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.04;letter-spacing:-.035em}
+.page-head p{color:var(--on-dark-2);font-size:1.02rem;max-width:54ch}
+.page-head .ph-img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-dark)}
+.page-head .ph-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.86)}
+@media(max-width:860px){.page-head-grid{grid-template-columns:1fr}}
+.section-wrap{padding:clamp(52px,7vw,92px) var(--gx)}
+.sf-blocks{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+.sf-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,64px);padding:clamp(38px,5vw,64px) 0;border-bottom:1px solid var(--line);align-items:center}
+.sf-row:nth-child(even) .sf-img{order:2}
+.sf-img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-strong);background:var(--steel)}
+.sf-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.86);transition:transform .7s var(--ease)}
 
-/* CTA */
-.cta{position:relative;overflow:hidden;color:#fff;background:var(--dark);padding:clamp(80px,13vw,190px) var(--gut);display:grid;gap:26px;justify-items:start}
-.cta>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;opacity:.42;will-change:transform}
-.cta>*:not(img){position:relative}
-.cta h2{font-size:clamp(3rem,10vw,9.5rem);max-width:11ch}
-.cta p{max-width:46ch;color:#dfe2e0;font-size:1.08rem}
+.sf-img{position:relative}.sf-img img{position:absolute;left:0;top:-8%;height:116%!important;will-change:transform}
+.sf-copy h2{transform:translateX(-24px);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1) .2s,opacity .9s .2s}.sf-row.in .sf-copy h2{transform:none;opacity:1}
+.sf-lots li{opacity:0;transform:translateX(18px);transition:opacity .6s,transform .6s var(--ease)}.sf-row.in .sf-lots li{opacity:1;transform:none}.sf-row.in .sf-lots li:nth-child(2){transition-delay:.12s}.sf-row.in .sf-lots li:nth-child(3){transition-delay:.24s}
+.sf-copy h2{font-family:var(--display);font-size:clamp(1.65rem,2.7vw,2.3rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:14px}
+.sf-copy p{color:var(--ink-2);margin-bottom:20px;max-width:54ch}
+.sf-lots{list-style:none;border-top:1px solid var(--line)}
+.sf-lots li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;display:flex;align-items:center;gap:11px}
+.sf-lots li::before{content:"";width:6px;height:6px;background:var(--copper);flex-shrink:0}
+.sf-refs{font-size:.84rem;color:var(--ink-3);margin-top:16px}
+@media(max-width:860px){.sf-row{grid-template-columns:1fr}.sf-row:nth-child(even) .sf-img{order:0}}
+.eq-box{background:var(--steel);color:#fff;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:clamp(40px,5vw,72px)}
+.eq-box h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.03em}
+.eq-box>div>p{color:var(--on-dark-2);margin-top:14px}
+.eq-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
+.eq-list div{background:var(--steel-2);padding:18px}
+.eq-list b{display:block;font-family:var(--display);font-size:1.05rem}
+.eq-list span{font-size:.86rem;color:var(--on-dark-2)}
+@media(max-width:860px){.eq-box{grid-template-columns:1fr}.eq-list{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{min-height:42px;padding:8px 16px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:#fff}
+.chantiers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.chantiers-grid .chantier-slide{flex:none}
+.chantiers-grid .cs-media{aspect-ratio:4/3.4}
+.chantiers-grid .cs-media img{left:0;width:100%}
+/* clip reveal */
+.shot{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.18,1)}
+.shot img{transform:scale(1.18)!important;transition:transform 1.4s cubic-bezier(.16,1,.3,1)!important}
+.shot.in{clip-path:inset(0)}.shot.in img{transform:scale(1)!important}
+/* manège 3D */
+.ring-sec{background:var(--steel);color:#fff;padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px);overflow:hidden;position:relative}
+.ring-sec::before{content:"";position:absolute;left:50%;top:58%;width:70vw;height:40vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(234,123,48,.22),transparent);pointer-events:none}
+.ring-view{width:100%;height:clamp(380px,46vw,560px);perspective:1300px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;position:relative}
+.ring-view.drag{cursor:grabbing}
+.ring{position:relative;width:var(--cw,220px);height:calc(var(--cw,220px)*1.32);transform-style:preserve-3d}
+.ring button{position:absolute;inset:0;border:0;padding:0;background:var(--steel-2);cursor:pointer;overflow:hidden;backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transition:outline-color .3s;outline:2px solid transparent;outline-offset:4px}
+.ring button img{width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(.95)}
+.ring button.front{outline-color:var(--copper-bright)}
+.ring-cap{text-align:center;padding:0 var(--gx);min-height:4.4em}
+.ring-cap small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-bright);margin-bottom:8px}
+.ring-cap b{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.02em;font-weight:700}
+.ring-hint{display:block;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);margin-top:14px}
+/* colonnes défilantes */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(620px,78vh);overflow:hidden;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.mcol{display:flex;flex-direction:column;gap:14px}
+.mcol img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.04) saturate(.9)}
+.mcol.up{animation:colUp 36s linear infinite}.mcol.dn{animation:colDn 40s linear infinite}
+.cols:hover .mcol{animation-play-state:paused}
+@keyframes colUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes colDn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+/* chiffres */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--steel);color:#fff}
+.stats div{padding:clamp(28px,4vw,52px) var(--gx);border-right:1px solid var(--line-dark)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--display);font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--copper-bright)}
+.stats span{display:block;margin-top:10px;font-size:.9rem;color:var(--on-dark-2)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line-dark)}}
+/* titre de page animé */
+.page-head h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.page-head h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.view.active .page-head h1 .ln>span{transform:none}
+.page-head h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.page-head .ph-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.76,0,.18,1) .15s}
+.view.active .page-head .ph-img{clip-path:inset(0)}
+.page-head .ph-img img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+/* équipements */
+.eq-band{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:18px 0;margin:0 calc(var(--gx)*-1);background:var(--steel-2)}
+.eq-band{margin-top:clamp(40px,5vw,64px)}.eq-band span{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;padding:0 26px;color:#fff}.eq-band i{width:10px;height:10px;background:var(--copper-bright);display:inline-block;transform:rotate(45deg)}
+.eq-list div{transition:background .3s,transform .4s var(--ease)}
+.eq-list div:hover{background:var(--copper);transform:translateY(-3px)}
+.eq-list div:hover span{color:#fff}
+@media(max-width:960px){.chantiers-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.chantiers-grid{grid-template-columns:1fr}}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);position:relative}
+.timeline::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--copper);transform-origin:0 50%;transform:scaleX(var(--tl,0));transition:transform .2s linear}
+.timeline div{transition-delay:calc(var(--i,0)*.12s)}
+.timeline div{padding:24px 24px 8px 0;border-right:1px solid var(--line)}
+.timeline div:not(:first-child){padding-left:24px}
+.timeline div:last-child{border-right:0}
+.timeline b{display:block;font-family:var(--display);font-size:2.2rem;letter-spacing:-.03em;color:var(--copper);margin-bottom:6px}
+.timeline p{font-size:.92rem;color:var(--ink-2)}
+@media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}.timeline div,.timeline div:not(:first-child){padding:20px 12px 8px 0;border-right:0}}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.team img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line-strong)}
+.team p{color:var(--ink-2);max-width:54ch;margin-bottom:14px}
+@media(max-width:860px){.team{grid-template-columns:1fr}}
+.logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.logo-grid div{background:var(--surface);height:130px;display:flex;align-items:center;justify-content:center;padding:18px}
+.logo-grid img{max-height:64px;max-width:80%;object-fit:contain}
+.logo-grid .logo-badge{border:0;font-size:1.1rem;white-space:normal}
+@media(max-width:760px){.logo-grid{grid-template-columns:1fr 1fr}}
 
-/* Pages internes */
-.phead{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--gut);padding:clamp(40px,6vw,90px) var(--gut) clamp(40px,6vw,80px);align-items:end}
-.phead h1{font-size:clamp(3rem,9vw,8.5rem)}
-.phead p.lead{font-size:clamp(1.02rem,1.4vw,1.2rem);color:var(--ink2);max-width:52ch;margin-top:22px}
-.phead .mask{aspect-ratio:5/4}
-@media(max-width:820px){.phead{grid-template-columns:1fr}}
-.wrap{padding:0 var(--gut) clamp(60px,9vw,120px);display:grid;gap:clamp(50px,8vw,110px)}
-.metier{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:center}
-.metier:nth-child(even) .mask{order:2}
-.metier .mask{aspect-ratio:3/2}
-.metier h2{font-size:clamp(2.2rem,5vw,4.6rem);margin:14px 0 16px}
-.metier p{color:var(--ink2);max-width:50ch}
-.metier ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:0}
-.metier li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px;font-size:.95rem}
-.metier li::before{content:"";width:8px;height:8px;background:var(--accent);margin-top:.5em;flex:none}
-@media(max-width:820px){.metier{grid-template-columns:1fr}.metier:nth-child(even) .mask{order:0}}
-.hse{background:var(--ink);color:#fff;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,70px)}
-.hse h2{font-size:clamp(2.2rem,5vw,4.4rem)}
-.hse dl{display:grid;gap:0}.hse dt{font:800 1.35rem var(--display);text-transform:uppercase;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
-.hse dd{color:#c5cbc8;font-size:.95rem;padding:4px 0 14px;max-width:56ch}
-@media(max-width:820px){.hse{grid-template-columns:1fr}}
-.todo{font-size:.8rem;color:var(--ink2);border:1px dashed var(--ink2);padding:.5em .8em;display:inline-block}
-.hse .todo{color:#aab1ae;border-color:#6b7370;margin-top:16px}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{padding:.6em 1.1em;background:none;border:1.5px solid var(--ink);cursor:pointer;font-weight:500;font-size:.92rem;transition:background .3s,color .3s}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--beton)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(18px,2.6vw,36px)}
-.grid .card{width:auto;transition:opacity .4s,transform .5s}
-.grid .card .ph img{width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.grid .card:hover .ph img{transform:scale(1.08)}
-.grid .card.hide{display:none}
-
-.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,2.6vw,36px)}
-.post{display:grid;gap:14px;align-content:start}
-.post .mask{aspect-ratio:16/10}
-.post .mask img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.post:hover .mask img{transform:scale(1.08)}
-.post h3{font-size:1.75rem}.post p{color:var(--ink2);font-size:.95rem}
-.post small{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
-
-.jobs{display:grid;gap:0;border-bottom:1.5px solid var(--ink)}
-.job{display:grid;grid-template-columns:1fr auto auto;gap:14px 28px;align-items:center;padding:20px 0;border-top:1.5px solid var(--ink);transition:padding .4s,background .4s}
-.job:hover{padding-left:16px;padding-right:16px;background:var(--paper)}
-.job h3{font-size:clamp(1.5rem,2.8vw,2.3rem)}.job span{color:var(--ink2);font-size:.9rem}
-@media(max-width:640px){.job{grid-template-columns:1fr}}
-
-.two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,80px);align-items:start}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--paper);padding:clamp(18px,3vw,36px);border-top:5px solid var(--accent)}
-form h2{grid-column:1/-1;font-size:clamp(1.9rem,3.4vw,2.8rem)}
-label{display:grid;gap:6px;font-size:.84rem;font-weight:600}
-label.full,form .full{grid-column:1/-1}
-input,select,textarea{padding:.85em .9em;border:1.5px solid var(--line);background:#fff;width:100%;border-radius:0;font-weight:400}
-input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0}
+/* forms */
+.form-panel{background:var(--surface);border:1px solid var(--line-strong);padding:clamp(24px,4vw,40px)}
+.form-panel h2{font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:700;letter-spacing:-.025em;margin-bottom:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px var(--body);padding:12px 14px;border:1px solid var(--line-strong);background:var(--beton);color:var(--ink);min-height:48px;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--copper);outline:none;background:#fff}
 textarea{min-height:120px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink2);font-size:.84rem}
-.check input{width:18px;height:18px;margin-top:2px;flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:400}
+.chk input{width:20px;min-height:20px;margin-top:2px}
 .hp{position:absolute;left:-9999px}
-.ok{grid-column:1/-1;background:var(--ink);color:#fff;padding:14px 16px;font-size:.92rem;display:none}
-.ok.on{display:block}
-@media(max-width:560px){form{grid-template-columns:1fr}}
-.side{display:grid;gap:22px}
-.wa{display:flex;align-items:center;gap:14px;background:#1fa855;color:#fff;padding:18px 20px;text-decoration:none;font-weight:600}
-.wa svg{width:30px;height:30px;flex:none}
-.wa small{display:block;font-weight:400;opacity:.9}
-.map{position:relative;aspect-ratio:4/3;border:1px solid var(--line);background:var(--beton2);overflow:hidden}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85) contrast(1.04)}
-.coord{display:grid;gap:10px;font-size:.95rem}.coord b{font-weight:600}
-.soc{display:flex;flex-wrap:wrap;gap:8px}.soc a{padding:.5em .9em;border:1.5px solid var(--ink);text-decoration:none;font-size:.86rem;font-weight:500;transition:background .3s,color .3s}.soc a:hover{background:var(--ink);color:var(--beton)}
+.form-feedback{display:none;grid-column:1/-1;background:var(--beton-2);border-left:3px solid var(--copper);padding:12px 14px;font-size:.88rem}
+.form-feedback.on{display:block}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.contact-side{display:flex;flex-direction:column;gap:16px}
+.wa-card{display:flex;gap:14px;align-items:center;background:#1f9d55;color:#fff;text-decoration:none;padding:20px 22px}
+.wa-card svg{width:28px;height:28px;flex:none}
+.wa-card b{display:block}.wa-card small{opacity:.9}
+.info-card{background:var(--steel);color:#fff;padding:24px}
+.info-card dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2);margin-top:16px}
+.info-card dt:first-child{margin-top:0}
+.info-card dd{font-weight:600;margin-top:4px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
 
-/* Fiche chantier */
-dialog{border:0;padding:0;max-width:min(1040px,94vw);width:100%;max-height:92vh;background:var(--paper);color:var(--ink);margin:auto}
-dialog::backdrop{background:rgba(13,18,20,.72);backdrop-filter:blur(4px)}
-dialog[open]{animation:pop .6s cubic-bezier(.2,.7,.2,1)}
-@keyframes pop{from{clip-path:inset(50% 0 50% 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
-.fiche{display:grid;grid-template-columns:1.15fr 1fr}
-.fiche-pic{position:relative;min-height:320px;background:var(--dark);overflow:hidden}
-.fiche-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fiche-txt{padding:clamp(22px,3.2vw,38px);display:grid;gap:14px;align-content:center}
-.fiche h2{font-size:clamp(1.9rem,3.6vw,3rem)}
-.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:0}
-.fiche dt,.fiche dd{padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
-.fiche dt{color:var(--ink2);padding-right:18px}.fiche dd{font-weight:600}
-.x{position:absolute;right:10px;top:10px;z-index:5;width:42px;height:42px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-size:1.3rem}
-@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche-pic{min-height:240px}}
+/* sheet */
+.sheet-modal{position:fixed;inset:0;z-index:600;background:rgba(14,23,34,.76);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
+.sheet-modal.open{opacity:1;pointer-events:auto}
+.sheet-card{width:min(820px,100%);max-height:90vh;overflow-y:auto;background:var(--surface);color:var(--ink);border:1px solid var(--steel);transform:translateY(18px) scale(.985);transition:transform .34s var(--ease)}
+.sheet-modal.open .sheet-card{transform:none}
+.sheet-head{position:sticky;top:0;z-index:3;background:var(--surface);padding:15px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--copper)}
+.sheet-close{width:40px;height:40px;background:var(--beton);border:1px solid var(--line-strong);color:var(--ink);cursor:pointer;font-size:1rem}
+.sheet-close:hover{background:var(--steel);color:#fff}
+.sheet-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--steel)}
+.sheet-gal img{flex:0 0 100%;width:100%;aspect-ratio:16/8.5;object-fit:cover;scroll-snap-align:start;filter:contrast(1.04) saturate(.86)}
+.sheet-body{padding:26px 28px}
+.sheet-body h2{font-family:var(--display);font-size:clamp(1.4rem,2.5vw,1.95rem);font-weight:700;letter-spacing:-.025em;line-height:1.18;margin-bottom:10px}
+.sheet-body .hint{font-family:var(--mono);font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px}
+.sheet-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sheet-specs dt{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;color:var(--ink-3)}
+.sheet-specs dd{font-size:.93rem;font-weight:700;margin-top:2px}
+.sheet-body p{color:var(--ink-2)}
+.sheet-foot{position:sticky;bottom:0;z-index:3;background:var(--beton);padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:.7rem;color:var(--ink-2)}
 
-/* Footer */
-footer{background:var(--dark);color:#c8d2de;padding:clamp(40px,6vw,80px) var(--gut) clamp(82px,9vw,108px);display:grid;gap:36px}
-footer .big{font:800 clamp(2.6rem,11vw,11rem)/.85 var(--display);text-transform:uppercase;color:#fff;letter-spacing:-.005em}
-footer .big em{font-style:normal;color:var(--accent)}
-.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.16);padding-top:26px}
-.fcols b{display:block;color:#fff;margin-bottom:8px;font-weight:600}
-.fcols a{display:block;text-decoration:none;padding:2px 0}.fcols a:hover{color:#fff}
-.legal{font-size:.76rem;color:#9ba8b8}
+#wa{position:fixed;right:18px;bottom:18px;z-index:300;display:flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;padding:13px 18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+#wa svg{width:20px;height:20px}
+@media(max-width:600px){#wa span{display:none}}
 
-/* WhatsApp flottant (masqué sur le hero, visible au scroll) */
-.wfab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#1fa855;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:12px 16px 12px 12px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s}
-.wfab.on{opacity:1;pointer-events:auto;transform:none}
-.wfab svg{width:28px;height:28px}
-.wfab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1fa855;animation:ping 2.6s infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.25,1.6);opacity:0}}
-@media(max-width:560px){.wfab span{display:none}.wfab{padding:12px}}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .mask.rv img{clip-path:none!important;transform:none}.js .up{opacity:1;transform:none}.js .lines span i{transform:none}
-  .manifest>p[data-words] span{opacity:1}
-}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.eng-statement .w{opacity:1}.shot,.page-head .ph-img{clip-path:none}.page-head h1 .ln>span,.sf-copy h2,.sf-lots li{transform:none;opacity:1}}
 </style>
-<link rel="stylesheet" href="mobile-compact.css"><script src="mobile-compact.js" defer></script>
 </head>
 <body>
-<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="prog" id="prog"></div>
+<div class="wipe" id="wipe"><span class="wipe-code" id="wipeCode">GOI</span><span class="wipe-label" id="wipeLabel"></span></div>
 
-<header class="nav" id="nav">
-  <a class="logo" href="#accueil" aria-label="GROS ŒUVRE INTERNATIONAL, accueil"><i>GOI</i><div><span>Gros Œuvre International</span><small>GÉNIE CIVIL · ÉNERGIE · ÉQUIPEMENT</small></div></a>
-  <nav aria-label="Navigation principale"><ul>
-    <li><a href="#savoir-faire">Savoir-faire</a></li>
-    <li><a href="#realisations">Réalisations</a></li>
-    <li><a href="#expertise">Expertise</a></li>
-    <li><a href="#carrieres">Carrières</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul></nav>
-  <a class="btn" href="#contact">Demandez votre devis</a>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"></button>
+<header class="nav on-dark" id="siteNav">
+  <a class="nav-brand" href="#accueil"><img src="img/emblem.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
+  <nav class="nav-links">
+    <a href="#savoir-faire">Savoir-faire</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#entreprise">L'entreprise</a>
+    <a href="#carrieres">Carrières</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-copper btn-sm" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#accueil">Accueil</a><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#entreprise">L'entreprise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a>
+  <a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a>
+</div>
 
 <main>
-<!-- ============ ACCUEIL ============ -->
-<div class="view on" data-view="accueil">
-  <section class="hero">
-    <div class="hero-img" data-zoom><img src="img/hero.webp" alt="Grues à tour sur un chantier au coucher du soleil" fetchpriority="high"></div>
-    <div class="hero-frame"></div>
-    <div class="hero-meta"><b>6°22′N 2°25′E</b>Cotonou, Bénin</div>
-    <div class="hero-in">
-      <p class="eyebrow up" style="color:#fff">Entreprise de gros œuvre à Cotonou</p>
-      <h1 class="lines"><span><i>Bâtir solide,</i></span><span><i>livrer dans</i></span><span><i>les <em>délais.</em></i></span></h1>
-      <div class="hero-row">
-        <p class="up">GROS ŒUVRE INTERNATIONAL, la fondation de vos projets. Fondations, structures en béton armé, maçonnerie et terrassement partout au Bénin.</p>
-        <div class="hero-cta up"><a class="btn" href="#contact">Demandez votre devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#realisations">Voir nos chantiers</a></div>
+<!-- ================= ACCUEIL ================= -->
+<section class="view" id="view-accueil" data-label="Accueil">
+  <div class="hero" id="heroSection">
+    <div class="hero-bg" id="heroBg"><img src="img/p49.jpg" alt="Compacteur sur une route nationale en réparation, Togo"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-meta-top"><span>Cotonou · Bénin</span><span>Depuis 2002</span></div>
+    <div class="hero-body">
+      <h1><span class="ln"><span>Bâtir solide,</span></span><span class="ln"><span>livrer dans les <span class="accent">délais.</span></span></span></h1>
+      <p class="hero-lead">Génie civil, travaux publics, réseaux électriques et équipements. Gros Œuvre International accompagne vos chantiers au Bénin et dans la sous-région.</p>
+      <div class="hero-actions">
+        <a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-ghost-light" href="#realisations"><span>Voir nos réalisations</span></a>
       </div>
     </div>
-  </section>
-
-  <div class="band" aria-hidden="true"><div data-band><span>Fondations</span><span>Béton armé</span><span>Maçonnerie</span><span>Terrassement</span><span>Génie civil</span><span>Fondations</span><span>Béton armé</span><span>Maçonnerie</span><span>Terrassement</span><span>Génie civil</span><span>Fondations</span><span>Béton armé</span><span>Maçonnerie</span><span>Terrassement</span><span>Génie civil</span></div></div>
-
-  <section class="manifest">
-    <p class="eyebrow">Notre engagement</p>
-    <p data-words>Un bâtiment tient par ce qu'on ne voit plus une fois livré. Nous coulons chaque fondation comme si elle devait porter |cent ans.|</p>
-    <div class="vals">
-      <div class="up"><b>Qualité</b><p>Bétons contrôlés, ferraillage vérifié avant chaque coulage, plans d'exécution respectés.</p></div>
-      <div class="up"><b>Sécurité</b><p>Équipements portés par tous, chantier balisé, accueil sécurité pour chaque nouvel arrivant.</p></div>
-      <div class="up"><b>Respect des délais</b><p>Planning partagé avec le maître d'ouvrage et point d'avancement chaque semaine.</p></div>
-    </div>
-  </section>
-
-  <section class="chap" id="chap" aria-label="Nos métiers, du sol à la structure">
-    <div class="chap-sticky">
-      <div class="chap-rail">
-        <p class="eyebrow">Du sol à la structure</p>
-        <ol>
-          <li class="on"><small>01</small><h3>Terrassement</h3><p>Décapage, fouilles, remblais et plateformes. Le terrain est préparé et réceptionné avant toute fondation.</p></li>
-          <li><small>02</small><h3>Fondations</h3><p>Semelles, radiers et longrines dimensionnés selon l'étude de sol, ferraillés et coulés sous contrôle.</p></li>
-          <li><small>03</small><h3>Béton armé</h3><p>Poteaux, poutres, voiles et dalles. Coffrage soigné, vibration et cure du béton suivies jour après jour.</p></li>
-          <li><small>04</small><h3>Maçonnerie</h3><p>Élévation des murs, chaînages et finitions du clos couvert, prêts pour le second œuvre.</p></li>
-        </ol>
-        <div class="chap-bar"><i></i></div>
-      </div>
-      <div class="chap-media">
-        <figure><img src="img/terrassement.webp" alt="Pelleteuses sur un chantier en phase de terrassement"><figcaption>01 · Terrassement</figcaption></figure>
-        <figure><img src="img/radier.webp" alt="Radier ferraillé avec une équipe au travail" loading="lazy"><figcaption>02 · Fondations</figcaption></figure>
-        <figure><img src="img/coulage.webp" alt="Équipe coulant une dalle en béton" loading="lazy"><figcaption>03 · Béton armé</figcaption></figure>
-        <figure><img src="img/brouette.webp" alt="Ouvriers et murs en parpaings en élévation" loading="lazy"><figcaption>04 · Maçonnerie</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="hz" id="hz" aria-label="Réalisations récentes">
-    <div class="hz-sticky">
-      <div class="hz-head"><div><p class="eyebrow">Chantiers récents</p><h2>Réalisations</h2></div><a class="btn ghost" href="#realisations">Toute la galerie</a></div>
-      <div class="hz-track" id="hzTrack"></div>
-    </div>
-  </section>
-
-  <section class="nums" id="nums">
-    <div><b data-count="120">120<sup>+</sup></b><span>chantiers livrés</span></div>
-    <div><b data-count="15">15</b><span>années d'activité</span></div>
-    <div><b data-count="85">85</b><span>collaborateurs sur site</span></div>
-    <div><b data-count="96">96<sup>%</sup></b><span>de chantiers livrés à la date prévue</span></div>
-    
-  </section>
-
-  <section class="acc">
-    <p class="eyebrow">Pourquoi GOI</p>
-    <h2>Trois engagements sur chaque chantier</h2>
-    <div class="acc-row" id="acc">
-      <article><div class="pic"><img src="img/treillis.webp" alt="Contrôle d'un ferraillage de dalle" loading="lazy"><span class="n">01</span></div><div class="txt"><h3>Qualité</h3><p>Chaque ferraillage est contrôlé avant coulage et chaque béton est tracé, de la centrale jusqu'à l'ouvrage.</p></div></article>
-      <article><div class="pic"><img src="img/ferraillage.webp" alt="Ouvrier casqué attachant des armatures" loading="lazy"><span class="n">02</span></div><div class="txt"><h3>Sécurité</h3><p>Casque, chaussures et gilet pour tous. Les règles HSE sont rappelées chaque matin avant la prise de poste.</p></div></article>
-      <article><div class="pic"><img src="img/poteaux.webp" alt="Chantier avec poteaux en béton en cours d'élévation" loading="lazy"><span class="n">03</span></div><div class="txt"><h3>Délais</h3><p>Un planning d'exécution clair et un compte rendu hebdomadaire envoyé au maître d'ouvrage.</p></div></article>
-    </div>
-  </section>
-
-  <section class="cta">
-    <img src="img/brume.webp" alt="" data-par loading="lazy">
-    <p class="eyebrow" style="color:#fff">Un projet à lancer</p>
-    <h2 class="lines"><span><i>Parlons de</i></span><span><i>votre chantier</i></span></h2>
-    <p>Décrivez votre projet en deux minutes. Notre équipe vous rappelle avec une première estimation.</p>
-    <a class="btn" href="#contact">Demandez votre devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-  </section>
-</div>
-
-<!-- ============ SAVOIR-FAIRE ============ -->
-<div class="view" data-view="savoir-faire">
-  <section class="phead">
-    <div><p class="eyebrow">Savoir-faire</p><h1 class="lines"><span><i>Les métiers</i></span><span><i>du gros œuvre</i></span></h1><p class="lead up">De la première fouille au clos couvert, nos équipes réalisent tous les lots qui font tenir un ouvrage.</p></div>
-    <div class="mask rv"><img src="img/structure.webp" alt="Structure en béton armé d'un immeuble en construction"></div>
-  </section>
-  <div class="wrap">
-    <article class="metier"><div class="mask rv left"><img src="img/terrassement.webp" alt="Engins de terrassement sur un chantier" loading="lazy"></div><div><p class="eyebrow">01</p><h2>Terrassement</h2><p>Nous préparons le terrain pour qu'il porte l'ouvrage sans tasser : décapage, fouilles en pleine masse ou en rigoles, remblais compactés.</p><ul><li>Implantation et piquetage par géomètre</li><li>Fouilles, évacuation et remblais compactés</li><li>Plateformes et voiries de chantier</li></ul></div></article>
-    <article class="metier"><div class="mask rv left"><img src="img/radier.webp" alt="Radier général ferraillé" loading="lazy"></div><div><p class="eyebrow">02</p><h2>Fondations</h2><p>Le type de fondation suit l'étude de sol : semelles isolées ou filantes, radier général, longrines.</p><ul><li>Béton de propreté et ferraillage selon plans</li><li>Contrôle des armatures avant coulage</li><li>Étanchéité et drainage en pied d'ouvrage</li></ul></div></article>
-    <article class="metier"><div class="mask rv left"><img src="img/attentes.webp" alt="Armatures en attente de poteaux en béton armé" loading="lazy"></div><div><p class="eyebrow">03</p><h2>Structures en béton armé</h2><p>Poteaux, poutres, voiles, dalles pleines ou à corps creux, escaliers. Chaque élément est coffré, vibré et curé dans les règles.</p><ul><li>Coffrages métalliques et bois</li><li>Essais d'affaissement et éprouvettes à chaque coulage</li><li>Suivi de la cure du béton sous climat chaud</li></ul></div></article>
-    <article class="metier"><div class="mask rv left"><img src="img/brouette.webp" alt="Maçons sur un chantier avec murs en parpaings" loading="lazy"></div><div><p class="eyebrow">04</p><h2>Maçonnerie</h2><p>Murs en agglos, chaînages, linteaux et enduits. Le bâtiment est livré clos, d'aplomb et prêt pour le second œuvre.</p><ul><li>Élévation des murs porteurs et cloisons</li><li>Chaînages horizontaux et verticaux</li><li>Enduits et réservations pour les réseaux</li></ul></div></article>
-    <span class="todo">Périmètre exact des lots à valider avec GOI</span>
-    <section class="hse">
-      <div><p class="eyebrow" style="color:#aab1ae">QSE</p><h2>Hygiène, sécurité, environnement</h2><span class="todo">Certifications et distinctions à compléter par GOI</span></div>
-      <dl>
-        <dt>Sécurité des équipes</dt><dd>Accueil sécurité, équipements de protection fournis et contrôlés, quart d'heure sécurité chaque semaine.</dd>
-        <dt>Normes respectées</dt><dd>Exécution selon les plans visés par le bureau de contrôle et les règles de calcul du béton armé en vigueur.</dd>
-        <dt>Communautés locales</dt><dd>Recrutement de la main-d'œuvre dans les quartiers voisins du chantier et approvisionnement local dès que possible.</dd>
-        <dt>Environnement</dt><dd>Tri des déchets de chantier, maîtrise des poussières et de l'eau, remise en état des abords à la livraison.</dd>
-      </dl>
-    </section>
+    <dl class="hero-specs">
+      <div><dt>Création</dt><dd>2002</dd></div>
+      <div><dt>Pays d'intervention</dt><dd>Bénin · Togo · Côte d'Ivoire</dd></div>
+      <div><dt>Métiers</dt><dd>Génie civil · Énergie</dd></div>
+      <div><dt>Service après-vente</dt><dd>24 h/24</dd></div>
+    </dl>
   </div>
-</div>
 
-<!-- ============ REALISATIONS ============ -->
-<div class="view" data-view="realisations">
-  <section class="phead" style="grid-template-columns:1fr">
-    <div><p class="eyebrow">Réalisations</p><h1 class="lines"><span><i>Nos chantiers,</i></span><span><i>type par type</i></span></h1><p class="lead up">Cliquez sur un chantier pour ouvrir sa fiche : localisation, volumes, délais, conformité et comparaison avant / après.</p></div>
-  </section>
-  <div class="wrap" style="gap:28px">
-    <div class="chips" id="chips" role="group" aria-label="Filtrer par type de chantier">
-      <button aria-pressed="true" data-f="tous">Tous</button><button aria-pressed="false" data-f="résidentiel">Résidentiel</button><button aria-pressed="false" data-f="commercial">Commercial</button><button aria-pressed="false" data-f="public">Public</button><button aria-pressed="false" data-f="infrastructures">Infrastructures</button>
+  <div class="tband" aria-hidden="true"><div class="tband-track" id="tband"></div></div>
+
+  <section class="engagement">
+    <p class="kicker">Notre engagement</p>
+    <p class="eng-statement" id="engText">Un bâtiment tient par ce qu'on ne voit plus une fois livré. Chaque ouvrage est exécuté <span class="hl">avec rigueur, sécurité et respect du planning convenu.</span></p>
+    <div class="eng-pillars">
+      <div class="eng-col rv"><span class="code">01</span><h3>Qualité</h3><p>Bétons contrôlés, ferraillage vérifié avant chaque coulage, plans d'exécution respectés.</p></div>
+      <div class="eng-col rv"><span class="code">02</span><h3>Sécurité</h3><p>Équipements portés par tous, chantier balisé, accueil sécurité pour chaque nouvel arrivant.</p></div>
+      <div class="eng-col rv"><span class="code">03</span><h3>Respect des délais</h3><p>Planning partagé avec le maître d'ouvrage et point d'avancement chaque semaine.</p></div>
     </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</div>
-
-<!-- ============ EXPERTISE ============ -->
-<div class="view" data-view="expertise">
-  <section class="phead" style="grid-template-columns:1fr">
-    <div><p class="eyebrow">Expertise / Blog</p><h1 class="lines"><span><i>Le chantier</i></span><span><i>expliqué simplement</i></span></h1><p class="lead up">Un article par mois, écrit par nos conducteurs de travaux, pour comprendre comment on construit.</p></div>
   </section>
-  <div class="wrap"><div class="posts">
-    <article class="post"><div class="mask rv"><img src="img/coulage.webp" alt="Coulage d'une dalle béton" loading="lazy"></div><small>Technique · 5 min</small><h3>Pourquoi arroser un béton qui vient d'être coulé</h3><p>Sous le soleil de Cotonou, un béton sèche trop vite et se fissure. La cure, c'est le geste simple qui l'en empêche.</p></article>
-    <article class="post"><div class="mask rv"><img src="img/attentes.webp" alt="Armatures de poteaux" loading="lazy"></div><small>Bonnes pratiques · 4 min</small><h3>Ces fers qui dépassent : à quoi servent les attentes</h3><p>Ces barres d'acier visibles en haut des poteaux relient un étage au suivant. Voici comment elles travaillent.</p></article>
-    <article class="post"><div class="mask rv"><img src="img/interieur.webp" alt="Intérieur d'un bâtiment en béton brut" loading="lazy"></div><small>Grand public · 6 min</small><h3>Semelle ou radier : quelle fondation pour votre terrain</h3><p>Le choix dépend du sol et du poids du bâtiment. On vous explique ce que dit une étude de sol.</p></article>
-  </div><span class="todo">Articles d'exemple. Dans le site livré, l'équipe GOI publie elle-même depuis le back-office.</span></div>
-</div>
 
-<!-- ============ CARRIERES ============ -->
-<div class="view" data-view="carrieres">
-  <section class="phead">
-    <div><p class="eyebrow">Carrières</p><h1 class="lines"><span><i>Construisez</i></span><span><i>avec nous</i></span></h1><p class="lead up">Nous recrutons des femmes et des hommes de chantier qui aiment le travail bien fait.</p></div>
-    <div class="mask rv"><img src="img/dalle.webp" alt="Équipe au travail sur une dalle"></div>
-  </section>
-  <div class="wrap">
-    <div><p class="eyebrow" style="margin-bottom:18px">Postes ouverts (exemples)</p>
-      <div class="jobs">
-        <div class="job"><h3>Conducteur de travaux gros œuvre</h3><span>Cotonou · CDI</span><a class="btn ghost" href="#candidature" data-job="Conducteur de travaux gros œuvre">Postuler</a></div>
-        <div class="job"><h3>Chef d'équipe coffreur</h3><span>Abomey-Calavi · CDD chantier</span><a class="btn ghost" href="#candidature" data-job="Chef d'équipe coffreur">Postuler</a></div>
-        <div class="job"><h3>Technicien HSE</h3><span>Cotonou · CDI</span><a class="btn ghost" href="#candidature" data-job="Technicien HSE">Postuler</a></div>
+  <section class="poles" id="poles">
+    <div class="poles-sticky">
+      <div class="poles-top"><div><p class="kicker">Ce que nous faisons</p><h2>Nos domaines</h2></div><div class="row" style="display:flex;gap:16px;align-items:center"><a class="btn btn-ghost-light btn-sm" href="#savoir-faire"><span>Voir le savoir-faire</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
+      <div class="poles-stage">
+        <div class="poles-list-wrap"><div class="poles-vrail"><i id="polesFill"></i></div><div id="polesList"></div></div>
+        <div class="poles-vwrap"><div class="poles-visual" id="polesVisual"></div><span class="poles-where" id="polesWhere"></span></div>
       </div>
     </div>
-    <form id="fJob" novalidate>
-      <h2>Candidature spontanée</h2>
-      <label>Nom et prénom<input id="j-nom" name="nom" required autocomplete="name"></label>
-      <label>Téléphone<input id="j-tel" name="tel" type="tel" required autocomplete="tel"></label>
-      <label>E-mail<input id="j-mail" name="mail" type="email" required autocomplete="email"></label>
-      <label>Poste visé<input id="j-poste" name="poste" placeholder="Ex. chef de chantier"></label>
-      <label class="full">Votre parcours en quelques lignes<textarea id="j-msg" name="msg"></textarea></label>
-      <label class="full">CV (PDF)<input id="j-cv" name="cv" type="file" accept=".pdf"></label>
-      <input class="hp" id="j-hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check full"><input id="j-ok" type="checkbox" required>J'accepte que GOI conserve ces informations pour étudier ma candidature.</label>
-      <div class="full"><button class="btn" type="submit">Envoyer ma candidature</button></div>
-      <p class="ok" role="status"></p>
-    </form>
-  </div>
-</div>
-
-<!-- ============ CONTACT ============ -->
-<div class="view" data-view="contact">
-  <section class="phead" style="grid-template-columns:1fr">
-    <div><p class="eyebrow">Contact</p><h1 class="lines"><span><i>Demandez</i></span><span><i>votre devis</i></span></h1><p class="lead up">Réponse sous 48 h ouvrées. Pour aller plus vite, écrivez-nous sur WhatsApp.</p></div>
   </section>
-  <div class="wrap"><div class="two">
-    <form id="fDevis" novalidate>
-      <h2>Votre projet</h2>
-      <label>Nom<input id="d-nom" name="nom" required autocomplete="name"></label>
-      <label>Téléphone<input id="d-tel" name="tel" type="tel" required autocomplete="tel"></label>
-      <label>E-mail<input id="d-mail" name="mail" type="email" required autocomplete="email"></label>
-      <label>Type de projet<select id="d-type" name="type" required><option value="">Choisir</option><option>Résidentiel</option><option>Commercial</option><option>Bâtiment public</option><option>Infrastructures</option><option>Autre</option></select></label>
-      <label class="full">Localisation du chantier<input id="d-lieu" name="lieu" required placeholder="Ville, quartier"></label>
-      <label class="full">Message<textarea id="d-msg" name="msg" placeholder="Surface, nombre de niveaux, date de démarrage souhaitée"></textarea></label>
-      <input class="hp" id="d-hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check full"><input id="d-ok" type="checkbox" required>J'accepte que GOI utilise ces informations pour répondre à ma demande. Elles ne sont ni revendues ni conservées au-delà du traitement du devis.</label>
-      <div class="full"><button class="btn" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
-      <p class="ok" role="status"></p>
-    </form>
-    <aside class="side">
-      <a class="wa" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.700-1.700-.800-.2-.1-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.500.100-1.500-.700-2.500-1.400-3.400-3-.300-.400.300-.400.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.300 1.500 2.400 3.100 3.800 5.600 4.700 1.300.500 2.200.300 2.900-.300.500-.400.700-1 .800-1.300 0-.100 0-.200-.100-.200Z"/></svg><div>Écrire sur WhatsApp Business<small>Message pré-rempli : « Bonjour, je souhaite un devis pour… »</small></div></a>
-      <div class="map"><iframe title="Localisation GOI Cotonou" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cotonou,Benin&output=embed"></iframe></div>
-      <div class="coord"><div><b>Adresse</b><br>À compléter par GOI, Cotonou, Bénin</div><div><b>Téléphone</b><br>+229 01 00 00 00 00 (exemple)</div><div><b>E-mail</b><br>contact@gros-oeuvre-international.com (exemple)</div></div>
-      <div class="soc" aria-label="Réseaux sociaux"><a href="#contact">LinkedIn</a><a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">YouTube</a></div>
-    </aside>
+
+  <section class="rail-wrap" id="railWrap">
+    <div class="rail-sticky">
+      <div class="rail-head"><div><p class="kicker">Références</p><h2>Chantiers récents</h2></div><a class="btn btn-ghost-dark btn-sm" href="#realisations"><span>Toutes nos réalisations</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div class="rail-track" id="railTrack"></div>
+      <div class="rail-foot"><div class="rail-bar"><i id="railBar"></i></div><span>Faites défiler</span></div>
+    </div>
+  </section>
+
+  <section class="logo-band">
+    <div class="logo-band-head"><div><p class="kicker">Partenaires publics et privés</p><h2 class="sec-h2">Ils nous font confiance</h2></div><p>Sociétés d'énergie, ministères, groupes internationaux, banques et hôtels nous confient leurs ouvrages.</p></div>
+    <div class="marquee"><div class="marquee-track" id="logoTrack1"></div></div>
+    <div class="marquee rev"><div class="marquee-track" id="logoTrack2"></div></div>
+  </section>
+</section>
+
+<!-- ================= SAVOIR-FAIRE ================= -->
+<section class="view" id="view-savoir-faire" data-label="Savoir-faire">
+  <div class="page-head"><div class="page-head-grid">
+    <div><p class="kicker">Savoir-faire</p><h1><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h1><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics et de réseaux électriques BT et MT, plus la fourniture d'équipements.</p></div>
+    <div class="ph-img"><img src="img/p33.jpg" alt="Levage de poteaux électriques par camion-grue GOI"></div>
   </div></div>
-</div>
+  <div class="section-wrap">
+    <div class="sf-blocks" id="sfBlocks"></div>
+    <div class="eq-box">
+      <div><p class="kicker">Nous fournissons aussi</p><h2>Du matériel, livré et installé</h2><p>En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.</p></div>
+      <div class="eq-list">
+        <div><b>Groupes électrogènes</b><span>Industriels et domestiques, fourniture et installation</span></div>
+        <div><b>Matériel roulant et lourd</b><span>Véhicules, engins, pneus et batteries</span></div>
+        <div><b>Climatisation</b><span>Fourniture de climatiseurs</span></div>
+        <div><b>Bureau et informatique</b><span>Mobilier, fournitures, consommables, matériel informatique</span></div>
+      </div>
+    </div>
+    <div class="eq-band"><div class="tband-track" id="eqBand"></div></div>
+  </div>
+</section>
+
+<!-- ================= REALISATIONS ================= -->
+<section class="view" id="view-realisations" data-label="Réalisations">
+  <div class="page-head"><div class="page-head-grid">
+    <div><p class="kicker">Réalisations</p><h1><span class="ln"><span>Quelques</span></span><span class="ln"><span>chantiers</span></span></h1></div>
+    <p>Faites tourner le manège, puis touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</p>
+  </div></div>
+  <div class="ring-sec">
+    <div class="ring-view" id="ringView"><div class="ring" id="ring"></div></div>
+    <div class="ring-cap" id="ringCap"></div>
+    <span class="ring-hint">Glissez pour faire tourner</span>
+  </div>
+  <div class="section-wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filtrer les chantiers"></div>
+    <div class="chantiers-grid" id="chantiersGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ENTREPRISE ================= -->
+<section class="view" id="view-entreprise" data-label="L'entreprise">
+  <div class="page-head"><div class="page-head-grid">
+    <div><p class="kicker">L'entreprise</p><h1><span class="ln"><span>Depuis 2002</span></span><span class="ln"><span>sur le terrain</span></span></h1><p style="margin-top:18px">Créée en 2002 sous le nom Ets Gros Œuvre Design, devenue Gros Œuvre International, l'entreprise a pour promoteur un ingénieur en génie civil, Boniface KPADONOU, son Directeur général.</p></div>
+    <div class="ph-img"><img src="img/p1.jpg" alt="Équipe GOI sur le chantier du Sofitel de Cotonou"></div>
+  </div></div>
+  <div class="stats" id="stats">
+    <div><b data-n="24">0</b><span>ans d'expérience</span></div>
+    <div><b data-n="3">0</b><span>pays d'intervention</span></div>
+    <div><b data-n="10" data-s="+">0</b><span>chantiers récents livrés ou en cours</span></div>
+    <div><b data-n="24" data-s="h/24">0</b><span>service après-vente</span></div>
+  </div>
+  <div class="section-wrap">
+    <p class="kicker">Notre parcours</p>
+    <div class="timeline">
+      <div class="rv" style="--i:0"><b>2002</b><p>Création des Ets Gros Œuvre Design à Cotonou.</p></div>
+      <div class="rv" style="--i:1"><b>2018</b><p>L'entreprise devient Gros Œuvre International.</p></div>
+      <div class="rv" style="--i:2"><b>2023</b><p>Routes nationales de la région de la Kara, au Togo.</p></div>
+      <div class="rv" style="--i:3"><b>2026</b><p>Réseaux HTA/BT, forages WAPCO, centre SBEE, étanchéité du Sofitel.</p></div>
+    </div>
+  </div>
+  <div class="section-wrap" style="padding-top:0">
+    <div class="team">
+      <div class="cols" aria-label="Nos équipes sur le terrain"><div class="mcol up" id="colA"></div><div class="mcol dn" id="colB"></div></div>
+      <div><p class="kicker">Notre équipe</p><h2 class="sec-h2" style="margin-bottom:18px">Des experts de terrain</h2><p>Ingénieurs génie civil, génie électrique et électromécanique, architectes-urbanistes, géomètres et techniciens très expérimentés. Leur expertise et notre matériel nous ont permis très tôt de nous positionner sur le marché béninois et sous-régional.</p><p>Notre autonomie financière est attestée par nos partenaires publics, privés et bancaires. Notre service après-vente, disponible 24 h/24, assure l'entretien de vos ouvrages et équipements.</p></div>
+    </div>
+  </div>
+  <section class="logo-band" style="border-top:1px solid var(--line)">
+    <div class="logo-band-head"><div><p class="kicker">Partenaires publics et privés</p><h2 class="sec-h2">Ils nous font confiance</h2></div></div>
+    <div class="marquee"><div class="marquee-track" id="logoTrack3"></div></div>
+    <div class="marquee rev"><div class="marquee-track" id="logoTrack4"></div></div>
+  </section>
+</section>
+
+<!-- ================= CARRIERES ================= -->
+<section class="view" id="view-carrieres" data-label="Carrières">
+  <div class="page-head"><div class="page-head-grid">
+    <div><p class="kicker">Carrières</p><h1>Construisez avec nous</h1><p style="margin-top:18px">Ingénieurs, techniciens réseaux, conducteurs de travaux, chefs d'équipe : envoyez-nous votre candidature, nous la gardons pour nos prochains chantiers.</p></div>
+    <div class="ph-img"><img src="img/p32.jpg" alt="Technicien GOI travaillant sur un poteau électrique"></div>
+  </div></div>
+  <div class="section-wrap" style="max-width:1100px">
+    <div class="form-panel">
+      <h2>Candidature spontanée</h2>
+      <form id="careerForm" novalidate>
+        <div><label for="cName">Nom et prénom</label><input id="cName" required autocomplete="name"></div>
+        <div><label for="cPhone">Téléphone</label><input id="cPhone" type="tel" required autocomplete="tel"></div>
+        <div><label for="cEmail">E-mail</label><input id="cEmail" type="email" autocomplete="email"></div>
+        <div><label for="cRole">Poste visé</label><input id="cRole" placeholder="Ex. technicien réseaux HTA/BT"></div>
+        <div class="full"><label for="cMsg">Votre parcours en quelques lignes</label><textarea id="cMsg"></textarea></div>
+        <div class="full"><label for="cCv">CV (PDF)</label><input id="cCv" type="file" accept=".pdf"></div>
+        <input class="hp" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" required> J'accepte que GOI conserve ces informations pour étudier ma candidature.</label>
+        <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma candidature</span></button></div>
+        <p class="form-feedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" id="view-contact" data-label="Contact">
+  <div class="page-head"><div class="page-head-grid">
+    <div><p class="kicker">Contact</p><h1>Demandez votre devis</h1></div>
+    <p>Un projet, un appel d'offres, une demande de matériel : écrivez-nous. Pour aller plus vite, appelez-nous ou écrivez sur WhatsApp.</p>
+  </div></div>
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="form-panel">
+        <h2>Votre projet</h2>
+        <form id="contactForm" novalidate>
+          <div><label for="qName">Nom</label><input id="qName" required autocomplete="name"></div>
+          <div><label for="qOrg">Organisme / entreprise</label><input id="qOrg" autocomplete="organization"></div>
+          <div><label for="qPhone">Téléphone</label><input id="qPhone" type="tel" required autocomplete="tel"></div>
+          <div><label for="qEmail">E-mail</label><input id="qEmail" type="email" autocomplete="email"></div>
+          <div><label for="qType">Type de projet</label><select id="qType"><option value="">Choisir</option><option>Bâtiment et génie civil</option><option>Routes et assainissement</option><option>Réseaux électriques HTA/BT</option><option>Forages et hydraulique</option><option>Étanchéité</option><option>Équipement</option><option>Autre</option></select></div>
+          <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" placeholder="Ville, quartier, pays"></div>
+          <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
+          <input class="hp" id="qHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" required> J'accepte que GOI utilise ces informations pour répondre à ma demande.</label>
+          <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+          <p class="form-feedback" role="status"></p>
+        </form>
+      </div>
+      <div class="contact-side">
+        <a class="wa-card" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b>Écrire sur WhatsApp</b><small>+229 97 82 77 47</small></span></a>
+        <dl class="info-card">
+          <dt>Adresse postale</dt><dd>02 BP 1475 Cotonou, République du Bénin</dd>
+          <dt>Téléphone</dt><dd>+229 97 82 77 47<br>+229 94 00 80 70</dd>
+          <dt>E-mail</dt><dd>grosoeuvre@yahoo.fr</dd>
+          <dt>Zones d'intervention</dt><dd>Bénin · Togo · Côte d'Ivoire</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="big">Bâtir <em>solide.</em></div>
-  <div class="fcols">
-    <div><b>GROS ŒUVRE INTERNATIONAL</b>Génie civil · Énergie · Équipement<br>Cotonou, Bénin</div>
-    <div><b>Le site</b><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#expertise">Expertise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a></div>
-    <div><b>Zones d'intervention</b>Cotonou · Abomey-Calavi · Porto-Novo · Ouidah · Parakou</div>
-    <div><b>Devis</b><a href="#contact">Formulaire en ligne</a><a data-wa href="#">WhatsApp Business</a></div>
+<footer class="site-foot">
+  <div class="foot-cta">
+    <div><h2>Parlons de votre <span>projet.</span></h2><p>Notre équipe est à votre écoute pour étudier vos besoins et vous accompagner.</p></div>
+    <div class="foot-cta-btns"><a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
-  <p class="legal">© Gros Œuvre International · Mentions légales · Politique de confidentialité</p>
+  <div class="foot-cols">
+    <div><div class="foot-brand"><img src="img/emblem.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
+    <div><h4>Navigation</h4><div class="foot-nav-grid"><a href="#accueil">Accueil</a><a href="#entreprise">L'entreprise</a><a href="#savoir-faire">Savoir-faire</a><a href="#carrieres">Carrières</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></div></div>
+    <div><h4>Contact</h4><a href="tel:+22997827747">+229 97 82 77 47</a><a href="tel:+22994008070">+229 94 00 80 70</a><a href="mailto:grosoeuvre@yahoo.fr">grosoeuvre@yahoo.fr</a></div>
+  </div>
+  <div class="foot-bottom"><span>© Gros Œuvre International</span><span>Mentions légales · Politique de confidentialité</span></div>
 </footer>
 
-<a class="wfab" data-wa href="#" aria-label="Demander un devis sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm4.500 12.100c-.200-.100-1.500-.700-1.700-.800-.200-.100-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.500.100-1.500-.700-2.500-1.400-3.400-3-.300-.400.300-.400.700-1.300.100-.200 0-.300 0-.500l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1 2.100-.300 3.300 1.500 2.400 3.100 3.800 5.600 4.700 1.300.500 2.200.300 2.900-.300.500-.400.700-1 .800-1.300 0-.100 0-.200-.100-.200Z"/></svg><span>Devis sur WhatsApp</span></a>
+<a id="wa" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Devis sur WhatsApp</span></a>
 
-<dialog id="dlg" aria-labelledby="fTitle">
-  <button class="x" id="dlgX" aria-label="Fermer la fiche">×</button>
-  <div class="fiche">
-    <div class="fiche-pic"><img id="fImg" src="" alt=""></div>
-    <div class="fiche-txt"><p class="eyebrow" id="fType"></p><h2 id="fTitle"></h2><p id="fDesc" style="color:var(--ink2)"></p><dl id="fDl"></dl><button class="btn" id="dlgQuote" type="button">Demander un devis similaire →</button></div>
+<div class="sheet-modal" id="sheetModal" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <div class="sheet-head"><span id="sType"></span><button class="sheet-close" id="sClose" aria-label="Fermer">✕</button></div>
+    <div class="sheet-gal" id="sGal"></div>
+    <div class="sheet-body">
+      <h2 id="sTitle"></h2>
+      <p class="hint" id="sHint"></p>
+      <dl class="sheet-specs" id="sSpecs"></dl>
+      <p id="sDesc"></p>
+    </div>
+    <div class="sheet-foot"><span id="sClient"></span><a class="btn btn-copper btn-sm" href="#contact" id="sQuote"><span>Demander un devis similaire</span></a></div>
   </div>
-</dialog>
+</div>
 
 <script>
-(function(){
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.add('js');
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let io,cur=null,watch=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
 
-/* Données d'exemple */
+const DOM={bat:'Bâtiment',route:'Routes et assainissement',elec:'Réseaux électriques',eau:'Forages',etan:'Étanchéité'};
 const P=[
- {t:"Résidence R+6",l:"Cotonou, Fidjrossè",type:"résidentiel",img:"immeuble",v:"4 200 m³ de béton · 310 t d'acier",d:"11 mois, livré à la date prévue",c:"Plans visés par le bureau de contrôle",x:"Fondations sur radier général, structure poteaux-poutres et planchers à corps creux."},
- {t:"Centre commercial",l:"Abomey-Calavi",type:"commercial",img:"structure",v:"6 800 m² de planchers",d:"14 mois",c:"Réception sans réserve majeure",x:"Grandes portées en béton armé pour libérer les surfaces de vente."},
- {t:"Groupe scolaire",l:"Porto-Novo",type:"public",img:"beton-ciel",v:"18 salles de classe · 2 niveaux",d:"8 mois, livré avant la rentrée",c:"Conforme au cahier des charges du maître d'ouvrage public",x:"Chantier mené par phases pour une livraison avant la rentrée scolaire."},
- {t:"Ouvrage hydraulique",l:"Parakou",type:"infrastructures",img:"aerien",v:"1 900 m³ de béton",d:"6 mois",c:"Essais d'étanchéité validés",x:"Dalot et ouvrages de tête en béton armé sur un axe routier."},
- {t:"Immeuble de bureaux",l:"Cotonou, Ganhi",type:"commercial",img:"tour",v:"R+9 · 5 100 m³ de béton",d:"16 mois",c:"Suivi par un bureau de contrôle agréé",x:"Noyau en voiles béton et planchers dalles pleines en centre-ville."},
- {t:"Logements collectifs",l:"Ouidah",type:"résidentiel",img:"poteaux",v:"48 logements · 3 bâtiments",d:"12 mois",c:"Livré conforme aux plans d'exécution",x:"Trois bâtiments R+3 réalisés en rotation de coffrages."}
+ {t:'Alimentation électrique, route des Pêches phase II',d:'elec',c:'SOBELEC SAS (Bouygues E&S)',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Alimentation en énergie électrique et acquisition de kits de branchement : réseau aérien et souterrain HTA et BT, génie civil, tirage de câbles, pose de lampadaires et accessoires.',img:['p7','p9','p12','p6']},
+ {t:'Entretien pluriannuel des routes nationales revêtues',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Dapaong – Borgou · Dapaong – Ponio',an:'2024–2026',st:'En cours',x:'Gabionnage, grosses réparations, point-à-temps, bitume et assainissement.',img:['p49','p46','p47','p48']},
+ {t:'Centre clientèle SBEE de Tokpota Zèbè',d:'bat',c:'SBEE',lieu:'Porto-Novo',an:'2025',st:'Achevé',x:'Lot 3 du programme de deux centres techniques et trois centres clientèle : bâtiment administratif de plain-pied pour la DROP.',img:['p24','p23','p25','p26']},
+ {t:'Forages à pompe solaire et réparation de puits',d:'eau',c:'WAPCO Bénin',lieu:'Adja-Ouèrè · Ifangni · Savè · Tchaourou',an:'2024–2026',st:'Achevé',x:'Construction et fourniture d\'un service de forage de puits à pompe solaire, réparation de puits à Adja-Ouèrè, Ifangni, Savè, N\'Dali, Tchaourou et Ouèssè.',img:['p21','p20','p19']},
+ {t:'Réseaux HTA/BT, projet PEDER lot 3',d:'elec',c:'AMINE',lieu:'Kandi · Djougou · Malanville',an:'2025',st:'Achevé',x:'Fourniture de matériel électrique et construction de réseaux de distribution HTA et BT en zone nord : génie civil, tirage de câbles, lampadaires, postes maçonnés.',img:['p33','p34','p31','p30']},
+ {t:'Étanchéité du SPA',d:'etan',c:'Sofitel Hotel',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Installation du chantier, dépose des membranes, primaire d\'accrochage sur la chape, pose des couches de membranes, nettoyage et repli.',img:['p3','p2','p5','p1']},
+ {t:'Immeuble commercial R+3',d:'bat',c:'Promoteur privé',lieu:'Cotonou',an:'2024',st:'Achevé',x:'Conception et construction d\'un immeuble commercial de type R+3.',img:['p38','p37','p36','p35']},
+ {t:'Construction de réseaux électriques MT/BT',d:'elec',c:'VINCI Energies',lieu:'Ouémé · Plateau · Zou · Collines · Atlantique',an:'2024',st:'Achevé',x:'Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.',img:['p42','p41','p43','p44','p45','p40']},
+ {t:'Ouvrages d\'assainissement',d:'route',c:'FADIL',lieu:'Aplahoué · Azovè · Glo',an:'2026',st:'Achevé',x:'Construction de caniveaux de 150×150, 120×150 et 150×100.',img:['p16','p17','p13','p14','p18']},
+ {t:'Entretien des routes nationales transversales',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Kabou – Diwandé – Kara – Natchamba',an:'2023',st:'Achevé',x:'Grosses réparations, resurfaçage et point-à-temps bitume dans la région de la Kara.',img:['p50','p51','p52']}
 ];
-const cardHTML=(p,i)=>`<button class="card" data-i="${i}" data-type="${p.type}"><div class="ph"><img src="img/${p.img}.webp" alt="${p.t}, ${p.l}" loading="lazy"></div><div class="meta"><h3>${p.t}</h3><small>${p.type}</small></div><span style="color:var(--ink2);font-size:.92rem">${p.l}</span></button>`;
-$('#hzTrack').innerHTML=P.slice(0,5).map(cardHTML).join('')+`<a class="card end" href="#realisations"><h3>Voir tous les chantiers</h3><span class="btn" style="margin-top:18px">Ouvrir la galerie</span></a>`;
-$('#grid').innerHTML=P.map(cardHTML).join('');
+const POLES=[
+ {h:'Génie civil',p:'Bâtiments administratifs, agences et sièges de banques, logements et immeubles, de la conception à la livraison.',img:'p36',cap:'Immeuble R+3',where:'Cotonou'},
+ {h:'Travaux publics',p:'Construction et entretien de routes revêtues, pistes rurales, pavage, caniveaux et ouvrages d\'assainissement.',img:'p49',cap:'Routes nationales',where:'Togo'},
+ {h:'Énergie',p:'Réseaux aériens et souterrains HTA et BT, postes maçonnés, éclairage public et branchements.',img:'p43',cap:'Réseau MT/BT · VINCI Energies',where:'Bénin'},
+ {h:'Forages',p:'Forages de puits à pompe solaire, réparation de puits et équipement des points d\'eau.',img:'p21',cap:'Forages solaires · WAPCO',where:'Bénin'}
+];
+const MET=[
+ {h:'Bâtiment et génie civil',p:'Bâtiments administratifs, agences et sièges de banques, logements, immeubles et promotion immobilière.',li:['Études et conception','Structures en béton armé et maçonnerie','Bâtiments administratifs et commerciaux'],img:'p37',d:'bat'},
+ {h:'Routes et voirie',p:'Construction et entretien de routes revêtues, aménagement de pistes de desserte rurale et pavage.',li:['Grosses réparations et resurfaçage','Point-à-temps et bitume','Gabionnage et pavage'],img:'p52',d:'route'},
+ {h:'Assainissement',p:'Ouvrages de drainage des eaux pluviales en zone urbaine et rurale.',li:['Caniveaux en béton armé de toutes sections','Dalots et ouvrages de franchissement','Assainissement routier'],img:'p17'},
+ {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p42',d:'elec'},
+ {h:'Forages et hydraulique',p:'Réalisation de forages équipés de pompes solaires et réparation de puits.',li:['Forages à pompe solaire','Réparation de puits','Châteaux d\'eau et aménagement des sites'],img:'p20',d:'eau'},
+ {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'}
+];
+/* logos: f = fichier dans logos/, sinon badge texte */
+const LOGOS=[{n:'SBEE',s:'Énergie électrique du Bénin'},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCO'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des TP',s:'Togo'},{n:'Ecobank'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank'},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors'},{n:'CIM Bénin'},{n:'Sonibank'},{n:'Bénin-Équipement'}];
+const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Équipement'];
 
-/* Fiche chantier */
-const dlg=$('#dlg');
-let curProj=null;
-document.addEventListener('click',e=>{
-  const c=e.target.closest('button.card'); if(!c) return;
-  const p=P[c.dataset.i]; curProj=p;
-  $('#fType').textContent=p.type; $('#fTitle').textContent=p.t; $('#fDesc').textContent=p.x;
-  $('#fDl').innerHTML=`<dt>Localisation</dt><dd>${p.l}</dd><dt>Volumes réalisés</dt><dd>${p.v}</dd><dt>Délais</dt><dd>${p.d}</dd><dt>Conformité</dt><dd>${p.c}</dd>`;
-  $('#fImg').src=`img/${p.img}.webp`; $('#fImg').alt=`${p.t}, ${p.l}`;
-  dlg.showModal();
-});
-$('#dlgX').onclick=()=>dlg.close();
-dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
-$('#dlgQuote').onclick=()=>{
-  dlg.close();
-  if(curProj){
-    const map={'résidentiel':'Résidentiel','commercial':'Commercial','public':'Bâtiment public','infrastructures':'Infrastructures'};
-    $('#d-type').value=map[curProj.type]||'';
-    $('#d-msg').value=`Projet similaire à : ${curProj.t} (${curProj.l})`;
-  }
-  location.hash='contact';
-};
+/* ---------- render ---------- */
+const band=BAND.map(b=>`<span>${esc(b)}</span><i></i>`).join('');
+$('tband').innerHTML=band+band;
+const pad=n=>String(n).padStart(2,'0');
+$('polesList').innerHTML=POLES.map((p,i)=>`<div class="pole${i?'':' active'}"><div class="pole-h"><h3>${esc(p.h)}</h3></div><p>${esc(p.p)}</p></div>`).join('');
+$('polesVisual').innerHTML=POLES.map((p,i)=>`<img src="img/${p.img}.jpg" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
+const city=p=>p.lieu.split(/ · | – /)[0];
+const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img src="img/${p.img[0]}.jpg" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
+$('railTrack').innerHTML=P.map(slide).join('');
+const logoHTML=l=>l.f?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
+const half=Math.ceil(LOGOS.length/2);
+const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
+$('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;
+const EQ=['Groupes électrogènes','Climatisation','Véhicules et engins','Pneus et batteries','Mobilier de bureau','Matériel informatique'];
+const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerHTML=eqb+eqb;
+const TEAM=['p39','p1','p33','p44','p46','p20','p9','p31','p48','p16'];
+const colImg=a=>a.map(s=>`<img src="img/${s}.jpg" alt="Équipe GOI sur chantier">`).join('');
+{const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv"><div class="sf-img shot"><img src="img/${m.img}.jpg" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2>${esc(m.h)}</h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
 
-/* Filtres */
-$('#chips').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  $$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $$('#grid .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='tous'&&c.dataset.type!==b.dataset.f));
-});
+let flt='all';
+const drawGrid=()=>{$('chips').innerHTML=[['all','Tous'],...Object.entries(DOM),['tg','Au Togo']].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===flt}">${esc(v)}</button>`).join('');
+ $('chantiersGrid').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>flt==='all'||p.d===flt||(flt==='tg'&&/Togo/.test(p.c))).map(([p,i])=>slide(p,i,' shot')).join('');requestAnimationFrame(()=>watch&&watch())};
+drawGrid();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.k;drawGrid()}});
 
-/* WhatsApp : numéro d'exemple */
-const WA='https://wa.me/2290100000000?text='+encodeURIComponent('Bonjour, je souhaite un devis pour…');
-$$('[data-wa]').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener';});
+/* ---------- sheet ---------- */
+const sm=$('sheetModal');
+const openSheet=i=>{const p=P[i];$('sType').textContent=DOM[p.d];$('sTitle').textContent=p.t;$('sDesc').textContent=p.x;$('sClient').textContent=p.c;
+ $('sGal').innerHTML=p.img.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}">`).join('');$('sGal').scrollLeft=0;$('sHint').textContent=p.img.length+' photos · faites défiler';
+ $('sSpecs').innerHTML=[['Maître d\'ouvrage',p.c],['Localisation',p.lieu],['Année',p.an]].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+ sm.classList.add('open');sm.setAttribute('aria-hidden','false');$('sClose').focus()};
+const closeSheet=()=>{sm.classList.remove('open');sm.setAttribute('aria-hidden','true')};
+document.addEventListener('click',e=>{const b=e.target.closest('.chantier-slide');if(b)openSheet(+b.dataset.i)});
+$('sClose').addEventListener('click',closeSheet);
+sm.addEventListener('click',e=>{if(e.target===sm)closeSheet()});
+$('sQuote').addEventListener('click',closeSheet);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
-/* Formulaires (maquette : rien n'est envoyé) */
-$$('form').forEach(f=>f.addEventListener('submit',e=>{
-  e.preventDefault(); const ok=$('.ok',f);
-  if($('.hp',f).value) return;
-  if(!f.checkValidity()){ ok.textContent='Merci de remplir les champs obligatoires et de cocher la case de consentement.'; ok.classList.add('on'); f.reportValidity&&f.reportValidity(); return; }
-  ok.textContent='Maquette : rien n\'a été envoyé. Dans le site livré, cette demande arrive par e-mail à l\'équipe GOI et compte comme conversion dans Google Analytics 4.';
-  ok.classList.add('on');
-}));
-$$('[data-job]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('#j-poste').value=a.dataset.job;$('#fJob').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});$('#j-nom').focus({preventScroll:true});}));
+/* ---------- engagement words ---------- */
+const eng=$('engText');
+{const out=[];eng.childNodes.forEach(n=>{const hl=n.nodeType!==3;n.textContent.split(/\s+/).filter(Boolean).forEach(w=>out.push(`<span class="w${hl?' hl':''}">${esc(w)}</span>`))});eng.innerHTML=out.join(' ')}
+const words=[...eng.querySelectorAll('.w')];
 
-/* Manifeste mot à mot */
-$$('[data-words]').forEach(p=>{
-  let hot=false;
-  p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>{
-    if(w.startsWith('|')){hot=true;w=w.slice(1);} let h=hot; if(w.endsWith('|')){w=w.slice(0,-1);hot=false;}
-    return `<span class="${h?'hot':''}">${w}</span>`;}).join(' ');
-});
+/* ---------- scroll fx ---------- */
+const nav=$('siteNav'),hero=$('heroSection'),poles=$('poles'),rail=$('railWrap'),track=$('railTrack');
+const wide=()=>innerWidth>860;
+let lastPole=-1;
+const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${dh>0?st/dh:0})`;
+ const onHome=$('view-accueil').classList.contains('active');
+ if(!onHome){nav.classList.remove('on-dark');sub();return}
+ nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);
+ if(!reduce)$('heroBg').style.transform=`translateY(${Math.min(st,innerHeight)*.18}px)`;
+ const r=eng.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
+ if(wide()){
+  const c=poles.getBoundingClientRect();const pr=Math.min(1,Math.max(0,-c.top/(poles.offsetHeight-innerHeight)));const idx=Math.min(POLES.length-1,Math.floor(pr*POLES.length));
+  $('polesFill').style.transform=`scaleY(${(idx+1)/POLES.length})`;
+  if(idx!==lastPole){lastPole=idx;[...$('polesList').children].forEach((el,i)=>el.classList.toggle('active',i===idx));[...$('polesVisual').querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('active',i===idx));$('polesWhere').textContent=POLES[idx].where;}
+  const h=rail.getBoundingClientRect();const ex=rail.offsetHeight-innerHeight;const hp=ex>0?Math.min(1,Math.max(0,-h.top/ex)):0;const dist=Math.max(0,track.scrollWidth-innerWidth);
+  track.style.transform=`translateX(${-hp*dist}px)`;if(!reduce)track.querySelectorAll('.cs-media img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const c=(b.left+b.width/2-innerWidth/2)/innerWidth;im.style.transform=`translateX(${-c*6}%)`});$('railBar').style.transform=`scaleX(${hp})`;0}};
+function sub(){if(reduce)return;
+ if(cur==='savoir-faire')document.querySelectorAll('#view-savoir-faire .sf-img img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-9}%)`});
+ if(cur==='entreprise'){const t=document.querySelector('.timeline');const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
+let stDone=false;
+const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
+/* ---------- manège ---------- */
+{const ring=$('ring'),view=$('ringView'),N=P.length;ring.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy" draggable="false"></button>`).join('');
+ const bs=[...ring.children];let R=0,ang=0,vel=0,drag=false,x0=0,moved=0,front=-1;
+ const size=()=>{const cw=Math.max(150,Math.min(250,innerWidth*.19));R=cw*1.62;ring.style.setProperty('--cw',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
+ const cap=i=>{const p=P[i];$('ringCap').innerHTML=`<small>${esc(DOM[p.d])} · ${esc(city(p))}</small><b>${esc(p.t)}</b>`};
+ size();addEventListener('resize',size);
+ (function loop(){requestAnimationFrame(loop);if(cur!=='realisations')return;if(!drag){ang+=vel;vel+=((reduce?0:-.16)-vel)*.04}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
+  const f=((Math.round(-ang/(360/N))%N)+N)%N;if(f!==front){front=f;bs.forEach((b,i)=>b.classList.toggle('front',i===f));cap(f)}})();
+ view.addEventListener('pointerdown',e=>{drag=true;moved=0;x0=e.clientX;view.classList.add('drag');view.setPointerCapture(e.pointerId)});
+ view.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-x0;x0=e.clientX;moved+=Math.abs(dx);ang+=dx*.25;vel=dx*.25});
+ const up=e=>{if(!drag)return;drag=false;view.classList.remove('drag');if(moved<6){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#ring button');if(el)openSheet(+el.dataset.i)}};
+ view.addEventListener('pointerup',up);view.addEventListener('pointercancel',()=>{drag=false;view.classList.remove('drag')});
+ view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#ring button'))openSheet(+e.target.dataset.i)})}
+addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);
 
-/* Apparitions */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-const watch=()=>$$('.rv,.up,.lines').forEach(el=>{if(!el.classList.contains('in'))io.observe(el);});
+/* ---------- reveal ---------- */
+watch=()=>{io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.shot').forEach(x=>x.classList.add('in'));io.unobserve(e.target)}}),{threshold:.12});const set=new Set(document.querySelectorAll('.view.active .rv:not(.in)'));document.querySelectorAll('.view.active .shot:not(.in)').forEach(el=>set.add(el.parentElement));set.forEach(el=>io.observe(el))};
 
-/* Compteurs */
-let counted=false;
-function count(){ if(counted)return; counted=true;
-  $$('[data-count]').forEach(b=>{const n=+b.dataset.count,sup=b.querySelector('sup'),t0=performance.now();
-    (function tick(t){const k=clamp((t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,4)));b.firstChild.nodeValue=v;if(k<1)requestAnimationFrame(tick);})(t0);});
+/* ---------- router + wipe ---------- */
+const V=['accueil','savoir-faire','realisations','entreprise','carrieres','contact'];
+
+const show=v=>{V.forEach(x=>$('view-'+x).classList.toggle('active',x===v));document.querySelectorAll('.nav-links a:not(.btn)').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+v));
+ $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;lastPole=-1;fx();watch()};
+const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';if(v===cur)return;
+ if(cur===null||reduce){show(v);return}
+ const w=$('wipe');$('wipeLabel').textContent=$('view-'+v).dataset.label;w.className='wipe run-in';
+ setTimeout(()=>{show(v);w.className='wipe run-out';setTimeout(()=>w.className='wipe',450)},340)};
+addEventListener('hashchange',route);
+$('burger').addEventListener('click',()=>{const o=$('mobileMenu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+
+/* ---------- forms ---------- */
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const fb=f.querySelector('.form-feedback');if(f.querySelector('.hp').value)return;fb.classList.add('on');
+ if(!f.checkValidity()){fb.textContent='Merci de remplir les champs obligatoires et de cocher la case de consentement.';return}
+ fb.textContent='Maquette : rien n\'a été envoyé. Sur le site livré, la demande arrivera par e-mail chez GOI.';f.reset()}));
+
+route();
 }
-
-/* Moteur de défilement */
-const chap=$('#chap'), figs=$$('.chap-media figure'), rail=$$('.chap-rail li'), bar=$('.chap-bar i');
-const hz=$('#hz'), track=$('#hzTrack'), band=$('[data-band]'), readbar=$('#readbar'), wfab=$('.wfab');
-function sizeHz(){ if(!hz.offsetParent) return; hz.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px'; }
-let lastY=0, bandX=0, ticking=false;
-function frame(){
-  ticking=false; const y=scrollY, vh=innerHeight;
-  const maxS=document.documentElement.scrollHeight-vh;
-  if(readbar) readbar.style.transform=`scaleX(${maxS>0?clamp(y/maxS):0})`;
-  if(wfab) wfab.classList.toggle('on',y>420);
-  if(!$('[data-view="accueil"]').classList.contains('on')||reduce){ lastY=y; return; }
-  // hero : zoom lent + glissement
-  const hi=$('[data-zoom]'); const hp=clamp(y/vh); hi.style.transform=`translateY(${hp*14}%) scale(${1+hp*.18})`;
-  // bande
-  bandX-= (y-lastY)*.35; const half=band.scrollWidth/3; if(bandX<-half)bandX+=half; if(bandX>0)bandX-=half; band.style.transform=`translateX(${bandX}px)`;
-  // manifeste
-  $$('[data-words]').forEach(p=>{const r=p.getBoundingClientRect(); const k=clamp((vh*.85-r.top)/(r.height+vh*.35)); const sp=p.children; const n=Math.floor(k*sp.length*1.15); for(let i=0;i<sp.length;i++) sp[i].classList.toggle('on',i<n);});
-  // chapitres
-  const cr=chap.getBoundingClientRect(); const cp=clamp(-cr.top/(cr.height-vh)); const pos=cp*(figs.length-1);
-  figs.forEach((f,i)=>{const r=i===0?1:clamp(pos-(i-1)); f.style.clipPath=`inset(${(1-r)*100}% 0 0 0)`; f.firstElementChild.style.transform=`scale(${1.18-.18*clamp(pos-(i-1)+.0,0,1)}) translateY(${(clamp(pos-i,-1,1))*-4}%)`;});
-  const act=Math.round(pos); rail.forEach((l,i)=>l.classList.toggle('on',i===act)); bar.style.transform=`scaleX(${cp})`;
-  // horizontal
-  const hr=hz.getBoundingClientRect(); const max=Math.max(0,track.scrollWidth-innerWidth); const hpz=clamp(-hr.top/(hr.height-vh||1)); track.style.transform=`translateX(${-hpz*max}px)`;
-  $$('.card .ph img',track).forEach(im=>{const r=im.parentElement.getBoundingClientRect(); const k=clamp((r.left+r.width/2)/innerWidth,-.5,1.5); im.style.transform=`translateX(${-(k)*16}%)`;});
-  // compteurs
-  const nr=$('#nums').getBoundingClientRect(); if(nr.top<vh*.8) count();
-  // parallaxe CTA
-  $$('[data-par]').forEach(im=>{const r=im.parentElement.getBoundingClientRect(); const k=clamp((vh-r.top)/(vh+r.height)); im.style.transform=`translateY(${(k-.5)*-16}%)`;});
-  lastY=y;
-}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
-addEventListener('resize',()=>{sizeHz();frame();});
-
-/* Routeur par ancre (transition instantanée sans latence) */
-const views=$$('.view'), names=views.map(v=>v.dataset.view);
-let cur='accueil';
-function apply(name){
-  views.forEach(v=>v.classList.toggle('on',v.dataset.view===name));
-  $$('.nav ul a').forEach(a=>{a.getAttribute('href')==='#'+name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
-  cur=name; scrollTo(0,0); sizeHz(); watch(); frame();
-  const T={accueil:'GOI Maquette Site Vitrine','savoir-faire':'Savoir-faire · GOI',realisations:'Réalisations · GOI',expertise:'Expertise · GOI',carrieres:'Carrières · GOI',contact:'Contact et devis · GOI'}; document.title=T[name];
-}
-function go(name,instant){
-  if(!names.includes(name)) name='accueil';
-  document.documentElement.classList.remove('open'); $('#burger').setAttribute('aria-expanded','false');
-  if(name===cur&&!instant){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
-  apply(name);
-}
-addEventListener('hashchange',()=>go(location.hash.slice(1)||'accueil'));
-$('#burger').onclick=()=>{const o=document.documentElement.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);};
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const n=a.getAttribute('href').slice(1); if(names.includes(n)){e.preventDefault(); if(location.hash.slice(1)!==n) location.hash=n; else go(n);}}));
-const start=location.hash.slice(1); apply(names.includes(start)?start:'accueil');
-addEventListener('load',()=>{sizeHz();frame();});
-})();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
