@@ -131,7 +131,7 @@ button{font:inherit}
 .poles-stage{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,4.5vw,64px);align-items:center;flex:1;min-height:0;padding:18px 0}
 .poles-list-wrap{position:relative;padding-left:22px}
 .poles-vrail{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line-dark)}
-.poles-vrail i{display:block;width:100%;height:100%;background:var(--copper-bright);transform-origin:50% 0;transform:scaleY(.25);transition:transform .4s var(--ease)}
+.poles-vrail i{display:block;width:100%;height:100%;background:var(--copper-bright);transform-origin:50% 0;transform:scaleY(.25);will-change:transform}
 .pole{border-bottom:1px solid var(--line-dark);padding:16px 0}
 .pole:first-child{border-top:1px solid var(--line-dark)}
 .pole-h{display:flex;align-items:baseline;gap:14px}
@@ -141,8 +141,9 @@ button{font:inherit}
 .pole.active h3{color:#fff}.pole.active small{opacity:1}
 .pole.active p{max-height:120px;opacity:1;margin-top:10px}
 .poles-visual{position:relative;width:100%;height:min(50vh,440px);background:var(--steel-2);border:1px solid var(--line-dark);overflow:hidden}
-.poles-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .65s var(--ease),transform .9s var(--ease);filter:contrast(1.04) saturate(.86)}
-.poles-visual img.active{opacity:1;transform:scale(1)}
+.poles-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.86);will-change:transform,clip-path;transform-origin:50% 100%}
+.poles-visual img:not(:first-child){clip-path:inset(100% 0 0 0)}
+@media(max-width:860px){.poles-visual img{opacity:0;transition:opacity .6s}.poles-visual img.active{opacity:1}.poles-visual img:not(:first-child){clip-path:none}}
 .poles-vwrap{display:flex;flex-direction:column;gap:12px}
 .poles-where{align-self:flex-end;height:1.2em;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);display:flex;align-items:center;gap:8px;transition:opacity .4s}
 .poles-where::before{content:"";width:6px;height:6px;background:var(--copper-bright);transform:rotate(45deg)}
@@ -183,6 +184,7 @@ button{font:inherit}
 .logo-item:hover{opacity:1;filter:none;transform:scale(1.06)}
 .logo-item img{height:72px;width:auto;max-width:240px;object-fit:contain}
 .logo-item img.wide{height:52px;max-width:260px}
+.logo-item img.emb{height:60px;width:auto}.logo-item .lt{display:flex;flex-direction:column;margin-left:12px;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.15;color:var(--steel);white-space:nowrap}.logo-item .lt small{font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.06em;color:var(--ink-3);margin-top:3px;text-transform:uppercase}
 .logo-badge{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;color:var(--steel);text-transform:uppercase;white-space:nowrap;text-align:center;border:1.5px solid var(--line-strong);padding:14px 22px}
 .logo-badge small{display:block;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;color:var(--ink-3);margin-top:4px}
 
@@ -646,7 +648,7 @@ const MET=[
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'}
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
-const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCO'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des TP',s:'Togo'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIM Bénin'},{n:'Sonibank'},{n:'Bénin-Équipement'}];
+const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank'},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
 const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Équipement'];
 
 /* ---------- render ---------- */
@@ -658,7 +660,7 @@ $('polesVisual').innerHTML=POLES.map((p,i)=>`<img src="img/${p.img}.jpg" alt="${
 const city=p=>p.lieu.split(/ · | – /)[0];
 const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img src="img/${p.img[0]}.jpg" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
 $('railTrack').innerHTML=P.map((p,i)=>slide(p,i)).join('');
-const logoHTML=l=>l.f?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
+const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="" class="emb"><span class="lt">${esc(l.t)}<small>${esc(l.ts)}</small></span></div>`:l.f?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
 $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;
@@ -704,11 +706,19 @@ const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHei
  if(!reduce)$('heroBg').style.transform=`translateY(${Math.min(st,innerHeight)*.18}px)`;
  const r=eng.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
  if(wide()){
-  const c=poles.getBoundingClientRect();const pr=Math.min(1,Math.max(0,-c.top/(poles.offsetHeight-innerHeight)));const idx=Math.min(POLES.length-1,Math.floor(pr*POLES.length));
-  $('polesFill').style.transform=`scaleY(${(idx+1)/POLES.length})`;
-  if(idx!==lastPole){lastPole=idx;[...$('polesList').children].forEach((el,i)=>el.classList.toggle('active',i===idx));[...$('polesVisual').querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('active',i===idx));$('polesWhere').textContent=POLES[idx].where;}
-  const h=rail.getBoundingClientRect();const ex=rail.offsetHeight-innerHeight;const hp=ex>0?Math.min(1,Math.max(0,-h.top/ex)):0;const dist=Math.max(0,track.scrollWidth-innerWidth);
-  track.style.transform=`translateX(${-hp*dist}px)`;$('railBar').style.transform=`scaleX(${hp})`;0}};
+  const c=poles.getBoundingClientRect();tgt.p=Math.min(1,Math.max(0,-c.top/(poles.offsetHeight-innerHeight)));
+  const h=rail.getBoundingClientRect();const ex=rail.offsetHeight-innerHeight;tgt.r=ex>0?Math.min(1,Math.max(0,-h.top/ex)):0;
+  if(!smoothOn){smoothOn=true;requestAnimationFrame(smooth)}}};
+const tgt={p:0,r:0},sv={p:0,r:0};let smoothOn=false;
+const smooth=()=>{const k=reduce?1:.1;sv.p+=(tgt.p-sv.p)*k;sv.r+=(tgt.r-sv.r)*k;
+ if(Math.abs(tgt.p-sv.p)<.0004)sv.p=tgt.p;if(Math.abs(tgt.r-sv.r)<.0004)sv.r=tgt.r;
+ const N=POLES.length,raw=Math.min(N-1,Math.max(0,sv.p*N-.5)),b=Math.floor(raw),fr=Math.min(1,Math.max(0,(raw-b-.3)/.4)),f=Math.min(N-1,b+fr),idx=Math.round(f);
+ $('polesFill').style.transform=`scaleY(${Math.max(.04,sv.p)})`;
+ [...$('polesVisual').querySelectorAll('img')].forEach((im,i)=>{const r=i?Math.min(1,Math.max(0,f-(i-1))):1,e=r*r*(3-2*r),nx=i<N-1?Math.min(1,Math.max(0,f-i)):0;
+  if(i)im.style.clipPath=`inset(${((1-e)*100).toFixed(2)}% 0 0 0)`;im.style.transform=`scale(${(1.14-.14*e+nx*.06).toFixed(4)}) translateY(${(nx*-4).toFixed(2)}%)`});
+ if(idx!==lastPole){lastPole=idx;[...$('polesList').children].forEach((el,i)=>el.classList.toggle('active',i===idx));const w=$('polesWhere');w.style.opacity=0;setTimeout(()=>{w.textContent=POLES[idx].where;w.style.opacity=1},200)}
+ const dist=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translate3d(${(-sv.r*dist).toFixed(1)}px,0,0)`;$('railBar').style.transform=`scaleX(${sv.r})`;
+ if(sv.p!==tgt.p||sv.r!==tgt.r)requestAnimationFrame(smooth);else smoothOn=false};
 function sub(){if(reduce)return;
  if(cur==='savoir-faire')document.querySelectorAll('#view-savoir-faire .sf-img img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-9}%)`});
  if(cur==='entreprise'){const t=document.querySelector('.timeline');const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
