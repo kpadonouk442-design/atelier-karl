@@ -416,7 +416,8 @@ textarea{min-height:120px;resize:vertical}
  .m-tabs a.active{color:#fff;border-bottom-color:var(--copper-bright)}
  /* contenu centré, textes alignés normalement */
  .section-wrap,.page-head,.engagement,.poles-sticky{padding-left:20px;padding-right:20px}
- .hero{gap:28px;padding:32px 20px 28px}
+ .hero{gap:28px;padding:32px 20px 28px;justify-content:center}
+ .hero-specs{display:none}
  .hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}
  .hero-actions{margin-top:24px}
  /* accueil plus court */
@@ -435,8 +436,10 @@ textarea{min-height:120px;resize:vertical}
  /* Ils nous font confiance : une seule ligne, petite, rapide */
  .logo-band{padding:40px 0}
  .logo-band-head{margin-bottom:20px}.logo-band-head p{display:none}
- .marquee{display:none}.marquee.m-only{display:flex}
- .marquee-track{gap:36px;padding-right:36px;animation-duration:22s}
+ .marquee.m-only{display:none!important}
+ .marquee+.marquee{margin-top:14px}
+ .marquee-track{gap:36px;padding-right:36px;animation-duration:8.5s}
+ .marquee.rev .marquee-track{animation-duration:9.5s}
  .logo-item{height:48px}.logo-item img,.logo-item img.wide,.logo-item img.emb{height:30px;max-width:110px}
  .logo-item .lt{font-size:.78rem;margin-left:8px}.logo-item .lt small{display:none}
  .logo-badge{font-size:.9rem;padding:8px 12px}
@@ -620,15 +623,6 @@ textarea{min-height:120px;resize:vertical}
     <div><b>24h/24</b><span>service après-vente</span></div>
   </div>
   <div class="section-wrap">
-    <p class="kicker">Notre parcours</p>
-    <div class="timeline">
-      <div class="rv" style="--i:0"><b>2002</b><p>Création des Ets Gros Œuvre Design à Cotonou.</p></div>
-      <div class="rv" style="--i:1"><b>2018</b><p>L'entreprise devient Gros Œuvre International.</p></div>
-      <div class="rv" style="--i:2"><b>2023</b><p>Routes nationales de la région de la Kara, au Togo.</p></div>
-      <div class="rv" style="--i:3"><b>2026</b><p>Réseaux HTA/BT, forages WAPCO, centre SBEE, étanchéité du Sofitel.</p></div>
-    </div>
-  </div>
-  <div class="section-wrap" style="padding-top:0">
     <div class="team">
       <div class="cols" aria-label="Nos équipes sur le terrain"><div class="mcol up" id="colA"></div><div class="mcol dn" id="colB"></div></div>
       <div><p class="kicker">Notre équipe</p><h2 class="sec-h2" style="margin-bottom:18px">Des experts de terrain</h2><p>Ingénieurs génie civil, génie électrique et électromécanique, architectes-urbanistes, géomètres et techniciens très expérimentés. Leur expertise et notre matériel nous ont permis très tôt de nous positionner sur le marché béninois et sous-régional.</p><p>Notre autonomie financière est attestée par nos partenaires publics, privés et bancaires. Notre service après-vente, disponible 24 h/24, assure l'entretien de vos ouvrages et équipements.</p></div>
@@ -846,7 +840,7 @@ const smooth=()=>{const k=reduce?1:.1;sv.p+=(tgt.p-sv.p)*k;sv.r+=(tgt.r-sv.r)*k;
  if(sv.p!==tgt.p||sv.r!==tgt.r)requestAnimationFrame(smooth);else smoothOn=false};
 function sub(){if(reduce)return;
  if(cur==='savoir-faire')document.querySelectorAll('#view-savoir-faire .sf-img img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-9}%)`});
- if(cur==='entreprise'){const t=document.querySelector('.timeline');const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
+ if(cur==='entreprise'){const t=document.querySelector('.timeline');if(!t)return;const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
 let stDone=false;
 const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
