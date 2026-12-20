@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gros Œuvre International</title>
+<title>Gros Œuvre International · Génie civil, énergie, équipement au Bénin</title>
 <meta name="description" content="Gros Œuvre International : génie civil, travaux publics, réseaux électriques et équipements au Bénin et dans la sous-région depuis 2002.">
-<link rel="icon" href="img/emblem.png">
+<link rel="icon" href="img/emblem-240.png">
+<link rel="apple-touch-icon" href="img/emblem-240.png">
+<link rel="canonical" href="https://grosoeuvreinter.com/">
+<meta name="theme-color" content="#0E1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Gros Œuvre International">
+<meta property="og:title" content="Gros Œuvre International · Génie civil, énergie, équipement au Bénin">
+<meta property="og:description" content="Bâtiments, routes, réseaux électriques HTA/BT et forages au Bénin, au Togo et en Côte d'Ivoire depuis 2002. Devis sur WhatsApp au +229 97 82 77 47.">
+<meta property="og:url" content="https://grosoeuvreinter.com/">
+<meta property="og:image" content="https://grosoeuvreinter.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Gros Œuvre International","alternateName":"GOI","url":"https://grosoeuvreinter.com/","logo":"https://grosoeuvreinter.com/img/emblem-240.png","image":"https://grosoeuvreinter.com/img/og.jpg","foundingDate":"2002","telephone":"+229 97 82 77 47","email":"grosoeuvre@yahoo.fr","address":{"@type":"PostalAddress","postOfficeBoxNumber":"02 BP 1475","addressLocality":"Cotonou","addressCountry":"BJ"},"areaServed":["Bénin","Togo","Côte d'Ivoire"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +68,12 @@ button{font:inherit}
 .mobile-menu.open{display:flex}
 .mobile-menu a{font-family:var(--display);font-size:2rem;font-weight:700;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line-dark)}
 .mobile-menu .btn{margin-top:20px;align-self:flex-start;font-size:.9rem}
+.mobile-menu a.btn{padding:14px 24px;border-bottom:0;font-family:var(--body);font-size:1rem}.mobile-menu .mm-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.mobile-menu .mm-btns .btn{margin-top:0}.btn-call{background:#1f9d55;color:#fff}
+.nav-call{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:var(--copper);color:#fff;margin-left:auto;margin-right:10px}.nav-call svg{width:20px;height:20px}
+@media(max-width:960px){.nav-call{display:inline-flex}}
+@media(max-width:600px){.nav-word{font-size:.8rem}.nav-word small{font-size:.5rem;letter-spacing:.04em;white-space:nowrap}.nav-brand img{height:34px}.nav-brand{gap:9px}}
+@media(max-width:400px){.nav-word small{display:none}}
+.req{color:var(--copper);font-weight:700}
 @media(max-width:960px){.nav-links{display:none}.burger{display:block}}
 
 /* buttons */
@@ -75,8 +95,8 @@ button{font:inherit}
 /* hero */
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));background:var(--steel);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(48px,7vw,88px) var(--gx) clamp(36px,4vw,52px)}
 .hero-bg{position:absolute;inset:-6% 0;z-index:0;will-change:transform}
-.hero-bg img{width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.82) brightness(.74)}
-.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(96deg,rgba(14,23,34,.94) 0%,rgba(14,23,34,.74) 52%,rgba(14,23,34,.3) 100%),linear-gradient(rgba(14,23,34,.45) 0%,transparent 35%,rgba(14,23,34,.92) 100%)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.9) brightness(.9)}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(96deg,rgba(14,23,34,.9) 0%,rgba(14,23,34,.55) 50%,rgba(14,23,34,.08) 100%),linear-gradient(rgba(14,23,34,.35) 0%,transparent 35%,rgba(14,23,34,.8) 100%)}
 .hero-grid-lines{position:absolute;inset:20px;z-index:2;pointer-events:none;border:1px solid rgba(244,245,246,.1)}
 .hero-grid-lines::before,.hero-grid-lines::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--copper-bright)}
 .hero-grid-lines::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
@@ -123,7 +143,7 @@ button{font:inherit}
 @media(max-width:760px){.eng-pillars{grid-template-columns:1fr}.eng-col,.eng-col:not(:first-child){padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}}
 
 /* domaines */
-.poles{position:relative;height:340vh;background:var(--steel);color:#fff}
+.poles{position:relative;height:250vh;background:var(--steel);color:#fff}
 .poles-sticky{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3.5vw,44px) var(--gx);overflow:hidden}
 .poles-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .poles-top h2,.rail-head h2,.sec-h2{font-family:var(--display);font-size:clamp(1.75rem,3.3vw,2.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.08}
@@ -202,14 +222,15 @@ button{font:inherit}
 .foot-cols a:hover{color:var(--copper-bright)}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .foot-brand img{height:40px}
-.foot-bottom{margin-top:44px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.68rem;color:var(--on-dark-2)}
+.foot-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}.foot-bottom a:hover{color:var(--copper-bright)}
+.foot-bottom{padding-bottom:64px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.68rem;color:var(--on-dark-2)}
 @media(max-width:760px){.foot-cols{grid-template-columns:1fr}}
 
 /* inner pages */
 .view{display:none}.view.active{display:block}
 .page-head{background:var(--steel);color:#fff;padding:clamp(52px,7vw,96px) var(--gx) clamp(40px,5vw,68px);border-bottom:1px solid var(--line-dark)}
 .page-head-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
-.page-head h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.04;letter-spacing:-.035em}
+.page-head .h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.04;letter-spacing:-.035em}
 .page-head p{color:var(--on-dark-2);font-size:1.02rem;max-width:54ch}
 .page-head .ph-img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-dark)}
 .page-head .ph-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.86)}
@@ -247,7 +268,7 @@ button{font:inherit}
 .chantiers-grid .cs-media{aspect-ratio:4/3.4}
 .chantiers-grid .cs-media img{left:0;width:100%}
 /* clip reveal */
-.shot{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.18,1)}
+.shot{clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.76,0,.18,1)}
 .shot img{transform:scale(1.18)!important;transition:transform 1.4s cubic-bezier(.16,1,.3,1)!important}
 .shot.in{clip-path:inset(0)}.shot.in img{transform:scale(1)!important}
 /* manège 3D */
@@ -279,10 +300,10 @@ button{font:inherit}
 .stats span{display:block;margin-top:10px;font-size:.9rem;color:var(--on-dark-2)}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line-dark)}}
 /* titre de page animé */
-.page-head h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.page-head h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.view.active .page-head h1 .ln>span{transform:none}
-.page-head h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.page-head .h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.page-head .h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.view.active .page-head .h1 .ln>span{transform:none}
+.page-head .h1 .ln:nth-child(2)>span{transition-delay:.12s}
 .page-head .ph-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.76,0,.18,1) .15s}
 .view.active .page-head .ph-img{clip-path:inset(0)}
 .page-head .ph-img img{animation:kb 18s ease-in-out infinite alternate}
@@ -337,7 +358,7 @@ textarea{min-height:120px;resize:vertical}
 .info-card dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2);margin-top:16px}
 .info-card dt:first-child{margin-top:0}
 .info-card dd{font-weight:600;margin-top:4px}
-@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}.contact-side{order:-1}}
 
 /* sheet */
 .sheet-modal{position:fixed;inset:0;z-index:600;background:rgba(14,23,34,.76);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
@@ -360,11 +381,12 @@ textarea{min-height:120px;resize:vertical}
 
 #wa{position:fixed;right:18px;bottom:18px;z-index:300;display:flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;padding:13px 18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 #wa svg{width:20px;height:20px}
+#wa{transition:opacity .3s,transform .3s var(--ease)}#wa.off{opacity:0;transform:translateY(16px);pointer-events:none}
 @media(max-width:600px){#wa span{display:none}}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.eng-statement .w{opacity:1}.shot,.page-head .ph-img{clip-path:none}.page-head h1 .ln>span,.sf-copy h2,.sf-lots li{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.eng-statement .w{opacity:1}.shot,.page-head .ph-img{clip-path:none}.page-head .h1 .ln>span,.sf-copy h2,.sf-lots li{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -372,7 +394,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="wipe" id="wipe"><span class="wipe-code" id="wipeCode">GOI</span><span class="wipe-label" id="wipeLabel"></span></div>
 
 <header class="nav on-dark" id="siteNav">
-  <a class="nav-brand" href="#accueil"><img src="img/emblem.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
+  <a class="nav-brand" href="#accueil"><img src="img/emblem-240.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
   <nav class="nav-links">
     <a href="#savoir-faire">Savoir-faire</a>
     <a href="#realisations">Réalisations</a>
@@ -381,18 +403,19 @@ textarea{min-height:120px;resize:vertical}
     <a href="#contact">Contact</a>
     <a class="btn btn-copper btn-sm" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </nav>
+  <a class="nav-call" href="tel:+22997827747" aria-label="Appeler GOI au +229 97 82 77 47"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#accueil">Accueil</a><a href="#savoir-faire">Savoir-faire</a><a href="#realisations">Réalisations</a><a href="#entreprise">L'entreprise</a><a href="#carrieres">Carrières</a><a href="#contact">Contact</a>
-  <a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a>
+  <div class="mm-btns"><a class="btn btn-call" href="tel:+22997827747"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Appeler</span></a><a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span></a></div>
 </div>
 
 <main>
 <!-- ================= ACCUEIL ================= -->
 <section class="view" id="view-accueil" data-label="Accueil">
   <div class="hero" id="heroSection">
-    <div class="hero-bg" id="heroBg"><img src="img/p49.jpg" alt="Compacteur sur une route nationale en réparation, Togo"></div>
+    <div class="hero-bg" id="heroBg"><img fetchpriority="high" src="img/p49.webp" alt="Compacteur sur une route nationale en réparation, Togo"></div>
     <div class="hero-veil"></div>
     <div class="hero-grid-lines"></div>
     <div class="hero-meta-top"><span>Cotonou · Bénin</span><span>Depuis 2002</span></div>
@@ -452,8 +475,8 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= SAVOIR-FAIRE ================= -->
 <section class="view" id="view-savoir-faire" data-label="Savoir-faire">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Savoir-faire</p><h1><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h1><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics et de réseaux électriques BT et MT, plus la fourniture d'équipements.</p></div>
-    <div class="ph-img"><img src="img/p33.jpg" alt="Levage de poteaux électriques par camion-grue GOI"></div>
+    <div><p class="kicker">Savoir-faire</p><h2 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h2><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics et de réseaux électriques BT et MT, plus la fourniture d'équipements.</p></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p33.webp" alt="Levage de poteaux électriques par camion-grue GOI"></div>
   </div></div>
   <div class="section-wrap">
     <div class="sf-blocks" id="sfBlocks"></div>
@@ -473,7 +496,7 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= REALISATIONS ================= -->
 <section class="view" id="view-realisations" data-label="Réalisations">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Réalisations</p><h1><span class="ln"><span>Quelques</span></span><span class="ln"><span>chantiers</span></span></h1></div>
+    <div><p class="kicker">Réalisations</p><h2 class="h1"><span class="ln"><span>Quelques</span></span><span class="ln"><span>chantiers</span></span></h2></div>
     <p>Faites tourner le manège, puis touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</p>
   </div></div>
   <div class="ring-sec">
@@ -490,14 +513,14 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= ENTREPRISE ================= -->
 <section class="view" id="view-entreprise" data-label="L'entreprise">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">L'entreprise</p><h1><span class="ln"><span>Depuis 2002</span></span><span class="ln"><span>sur le terrain</span></span></h1><p style="margin-top:18px">Créée en 2002 sous le nom Ets Gros Œuvre Design, devenue Gros Œuvre International, l'entreprise a pour promoteur un ingénieur en génie civil, Boniface KPADONOU, son Directeur général.</p></div>
-    <div class="ph-img"><img src="img/p1.jpg" alt="Équipe GOI sur le chantier du Sofitel de Cotonou"></div>
+    <div><p class="kicker">L'entreprise</p><h2 class="h1"><span class="ln"><span>Depuis 2002</span></span><span class="ln"><span>sur le terrain</span></span></h2><p style="margin-top:18px">Créée en 2002 sous le nom Ets Gros Œuvre Design, devenue Gros Œuvre International, l'entreprise a pour promoteur un ingénieur en génie civil, Boniface KPADONOU, son Directeur général.</p></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p1.webp" alt="Équipe GOI sur le chantier du Sofitel de Cotonou"></div>
   </div></div>
   <div class="stats" id="stats">
     <div><b data-n="24">0</b><span>ans d'expérience</span></div>
     <div><b data-n="3">0</b><span>pays d'intervention</span></div>
-    <div><b data-n="10" data-s="+">0</b><span>chantiers récents livrés ou en cours</span></div>
-    <div><b data-n="24" data-s="h/24">0</b><span>service après-vente</span></div>
+    <div><b data-n="4">0</b><span>métiers sous un même toit</span></div>
+    <div><b>24h/24</b><span>service après-vente</span></div>
   </div>
   <div class="section-wrap">
     <p class="kicker">Notre parcours</p>
@@ -524,8 +547,8 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= CARRIERES ================= -->
 <section class="view" id="view-carrieres" data-label="Carrières">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Carrières</p><h1>Construisez avec nous</h1><p style="margin-top:18px">Ingénieurs, techniciens réseaux, conducteurs de travaux, chefs d'équipe : envoyez-nous votre candidature, nous la gardons pour nos prochains chantiers.</p></div>
-    <div class="ph-img"><img src="img/p32.jpg" alt="Technicien GOI travaillant sur un poteau électrique"></div>
+    <div><p class="kicker">Carrières</p><h2 class="h1">Construisez avec nous</h2><p style="margin-top:18px">Ingénieurs, techniciens réseaux, conducteurs de travaux, chefs d'équipe : envoyez-nous votre candidature, nous la gardons pour nos prochains chantiers.</p></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p32.webp" alt="Technicien GOI travaillant sur un poteau électrique"></div>
   </div></div>
   <div class="section-wrap" style="max-width:1100px">
     <div class="form-panel">
@@ -538,7 +561,7 @@ textarea{min-height:120px;resize:vertical}
         <div class="full"><label for="cMsg">Votre parcours en quelques lignes</label><textarea id="cMsg" name="message"></textarea></div>
         <div class="full"><label for="cCv">CV (PDF)</label><input id="cCv" name="cv" type="file" accept=".pdf"></div>
         <input class="hp" id="cHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" name="consentement" value="oui" required> J'accepte que GOI conserve ces informations pour étudier ma candidature.</label>
+        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" name="consentement" value="oui" required> J'accepte que GOI conserve ces informations pour étudier ma candidature (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></label>
         <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma candidature</span></button></div>
         <p class="form-feedback" role="status"></p>
       </form>
@@ -549,7 +572,7 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= CONTACT ================= -->
 <section class="view" id="view-contact" data-label="Contact">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Contact</p><h1>Demandez votre devis</h1></div>
+    <div><p class="kicker">Contact</p><h2 class="h1">Demandez votre devis</h2></div>
     <p>Un projet, un appel d'offres, une demande de matériel : écrivez-nous. Pour aller plus vite, appelez-nous ou écrivez sur WhatsApp.</p>
   </div></div>
   <div class="section-wrap">
@@ -565,7 +588,7 @@ textarea{min-height:120px;resize:vertical}
           <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" name="lieu" placeholder="Ville, quartier, pays"></div>
           <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" name="message" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
           <input class="hp" id="qHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" name="consentement" value="oui" required> J'accepte que GOI utilise ces informations pour répondre à ma demande.</label>
+          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" name="consentement" value="oui" required> J'accepte que GOI utilise ces informations pour répondre à ma demande (<a href="confidentialite.html" target="_blank">politique de confidentialité</a>). <span class="req">*</span></label>
           <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
           <p class="form-feedback" role="status"></p>
         </form>
@@ -574,7 +597,7 @@ textarea{min-height:120px;resize:vertical}
         <a class="wa-card" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b>Écrire sur WhatsApp</b><small>+229 97 82 77 47</small></span></a>
         <dl class="info-card">
           <dt>Adresse postale</dt><dd>02 BP 1475 Cotonou, République du Bénin</dd>
-          <dt>Téléphone</dt><dd>+229 97 82 77 47<br>+229 94 00 80 70</dd>
+          <dt>Téléphone</dt><dd><a href="tel:+22997827747">+229 97 82 77 47</a><br><a href="tel:+22994008070">+229 94 00 80 70</a></dd>
           <dt>E-mail</dt><dd>grosoeuvre@yahoo.fr</dd>
           <dt>Zones d'intervention</dt><dd>Bénin · Togo · Côte d'Ivoire</dd>
         </dl>
@@ -590,11 +613,11 @@ textarea{min-height:120px;resize:vertical}
     <div class="foot-cta-btns"><a class="btn btn-copper" href="#contact"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
   <div class="foot-cols">
-    <div><div class="foot-brand"><img src="img/emblem.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
+    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/emblem-240.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
     <div><h4>Navigation</h4><div class="foot-nav-grid"><a href="#accueil">Accueil</a><a href="#entreprise">L'entreprise</a><a href="#savoir-faire">Savoir-faire</a><a href="#carrieres">Carrières</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></div></div>
     <div><h4>Contact</h4><a href="tel:+22997827747">+229 97 82 77 47</a><a href="tel:+22994008070">+229 94 00 80 70</a><a href="mailto:grosoeuvre@yahoo.fr">grosoeuvre@yahoo.fr</a></div>
   </div>
-  <div class="foot-bottom"><span>© Gros Œuvre International</span><span>Mentions légales · Politique de confidentialité</span></div>
+  <div class="foot-bottom"><span>© 2002–<span id="yr">2026</span> Gros Œuvre International</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></span></div>
 </footer>
 
 <a id="wa" href="https://wa.me/22997827747" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Devis sur WhatsApp</span></a>
@@ -629,14 +652,14 @@ const P=[
  {t:'Réseaux HTA/BT, projet PEDER lot 3',d:'elec',c:'AMINE',lieu:'Kandi · Djougou · Malanville',an:'2025',st:'Achevé',x:'Fourniture de matériel électrique et construction de réseaux de distribution HTA et BT en zone nord : génie civil, tirage de câbles, lampadaires, postes maçonnés.',img:['p33','p34','p31','p30']},
  {t:'Étanchéité du SPA',d:'etan',c:'Sofitel Hotel',lieu:'Cotonou',an:'2026',st:'Achevé',x:'Installation du chantier, dépose des membranes, primaire d\'accrochage sur la chape, pose des couches de membranes, nettoyage et repli.',img:['p3','p2','p5','p1']},
  {t:'Immeuble commercial R+3',d:'bat',c:'Promoteur privé',lieu:'Cotonou',an:'2024',st:'Achevé',x:'Conception et construction d\'un immeuble commercial de type R+3.',img:['p38','p37','p36','p35']},
- {t:'Construction de réseaux électriques MT/BT',d:'elec',c:'VINCI Energies',lieu:'Ouémé · Plateau · Zou · Collines · Atlantique',an:'2024',st:'Achevé',x:'Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.',img:['p42','p41','p43','p44','p45','p40']},
+ {t:'Construction de réseaux électriques HTA/BT',d:'elec',c:'VINCI Energies',lieu:'Ouémé · Plateau · Zou · Collines · Atlantique',an:'2024',st:'Achevé',x:'Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.',img:['p42','p41','p43','p44','p45','p40']},
  {t:'Ouvrages d\'assainissement',d:'route',c:'FADIL',lieu:'Aplahoué · Azovè · Glo',an:'2026',st:'Achevé',x:'Construction de caniveaux de 150×150, 120×150 et 150×100.',img:['p16','p17','p13','p14','p18']},
  {t:'Entretien des routes nationales transversales',d:'route',c:'Ministère des Travaux publics du Togo',lieu:'Kabou – Diwandé – Kara – Natchamba',an:'2023',st:'Achevé',x:'Grosses réparations, resurfaçage et point-à-temps bitume dans la région de la Kara.',img:['p50','p51','p52']}
 ];
 const POLES=[
  {h:'Génie civil',p:'Bâtiments administratifs, agences et sièges de banques, logements et immeubles, de la conception à la livraison.',img:'p36',cap:'Immeuble R+3',where:'Cotonou'},
  {h:'Travaux publics',p:'Construction et entretien de routes revêtues, pistes rurales, pavage, caniveaux et ouvrages d\'assainissement.',img:'p49',cap:'Routes nationales',where:'Togo'},
- {h:'Énergie',p:'Réseaux aériens et souterrains HTA et BT, postes maçonnés, éclairage public et branchements.',img:'p43',cap:'Réseau MT/BT · VINCI Energies',where:'Bénin'},
+ {h:'Énergie',p:'Réseaux aériens et souterrains HTA/BT, postes maçonnés, éclairage public et branchements.',img:'p43',cap:'Réseau HTA/BT · VINCI Energies',where:'Bénin'},
  {h:'Forages',p:'Forages de puits à pompe solaire, réparation de puits et équipement des points d\'eau.',img:'p21',cap:'Forages solaires · WAPCO',where:'Bénin'}
 ];
 const MET=[
@@ -656,20 +679,20 @@ const band=BAND.map(b=>`<span>${esc(b)}</span><i></i>`).join('');
 $('tband').innerHTML=band+band;
 const pad=n=>String(n).padStart(2,'0');
 $('polesList').innerHTML=POLES.map((p,i)=>`<div class="pole${i?'':' active'}"><div class="pole-h"><h3>${esc(p.h)}</h3></div><p>${esc(p.p)}</p></div>`).join('');
-$('polesVisual').innerHTML=POLES.map((p,i)=>`<img src="img/${p.img}.jpg" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
+$('polesVisual').innerHTML=POLES.map((p,i)=>`<img loading="lazy" decoding="async" src="img/${p.img}.webp" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
 const city=p=>p.lieu.split(/ · | – /)[0];
-const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img src="img/${p.img[0]}.jpg" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
+const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img loading="lazy" decoding="async" src="img/${p.img[0]}.webp" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
 $('railTrack').innerHTML=P.map((p,i)=>slide(p,i)).join('');
-const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="" class="emb"><span class="lt">${esc(l.t)}<small>${esc(l.ts)}</small></span></div>`:l.f?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
+const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="" class="emb"><span class="lt">${esc(l.t)}<small>${esc(l.ts)}</small></span></div>`:l.f?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
 $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;
 const EQ=['Groupes électrogènes','Climatisation','Véhicules et engins','Pneus et batteries','Mobilier de bureau','Matériel informatique'];
 const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerHTML=eqb+eqb;
 const TEAM=['p39','p1','p33','p44','p46','p20','p9','p31','p48','p16'];
-const colImg=a=>a.map(s=>`<img src="img/${s}.jpg" alt="Équipe GOI sur chantier">`).join('');
+const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
-$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv"><div class="sf-img shot"><img src="img/${m.img}.jpg" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2>${esc(m.h)}</h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv"><div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2>${esc(m.h)}</h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
 
 let flt='all';
 const drawGrid=()=>{$('chips').innerHTML=[['all','Tous'],...Object.entries(DOM),['tg','Au Togo']].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===flt}">${esc(v)}</button>`).join('');
@@ -680,7 +703,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 /* ---------- sheet ---------- */
 const sm=$('sheetModal');
 const openSheet=i=>{const p=P[i];$('sType').textContent=DOM[p.d];$('sTitle').textContent=p.t;$('sDesc').textContent=p.x;$('sClient').textContent=p.c;
- $('sGal').innerHTML=p.img.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}">`).join('');$('sGal').scrollLeft=0;$('sHint').textContent=p.img.length+' photos · faites défiler';
+ $('sGal').innerHTML=p.img.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="${esc(p.t)}">`).join('');$('sGal').scrollLeft=0;$('sHint').textContent=p.img.length+' photos · faites défiler';
  $('sSpecs').innerHTML=[['Maître d\'ouvrage',p.c],['Localisation',p.lieu],['Année',p.an]].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
  sm.classList.add('open');sm.setAttribute('aria-hidden','false');$('sClose').focus()};
 const closeSheet=()=>{sm.classList.remove('open');sm.setAttribute('aria-hidden','true')};
@@ -701,8 +724,8 @@ const wide=()=>innerWidth>860;
 let lastPole=-1;
 const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${dh>0?st/dh:0})`;
  const onHome=$('view-accueil').classList.contains('active');
- if(!onHome){nav.classList.remove('on-dark');sub();return}
- nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);
+ if(!onHome){nav.classList.remove('on-dark');$('wa').classList.remove('off');sub();return}
+ nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);$('wa').classList.toggle('off',hero.getBoundingClientRect().bottom>innerHeight*.85);
  if(!reduce)$('heroBg').style.transform=`translateY(${Math.min(st,innerHeight)*.18}px)`;
  const r=eng.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
  if(wide()){
@@ -723,31 +746,34 @@ function sub(){if(reduce)return;
  if(cur==='savoir-faire')document.querySelectorAll('#view-savoir-faire .sf-img img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-9}%)`});
  if(cur==='entreprise'){const t=document.querySelector('.timeline');const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
 let stDone=false;
-const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
+const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
 /* ---------- manège ---------- */
-{const ring=$('ring'),view=$('ringView'),N=P.length;ring.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy" draggable="false"></button>`).join('');
- const bs=[...ring.children];let R=0,ang=0,vel=0,drag=false,x0=0,moved=0,front=-1;
+{const ring=$('ring'),view=$('ringView'),N=P.length;ring.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="img/${p.img[0]}.webp" alt="" loading="lazy" draggable="false"></button>`).join('');
+ const bs=[...ring.children];let R=0,ang=0,vel=0,drag=false,x0=0,moved=0,front=-1,hov=false,downEl=null;
  const size=()=>{const cw=Math.max(150,Math.min(250,innerWidth*.19));R=cw*1.62;ring.style.setProperty('--cw',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
  const cap=i=>{const p=P[i];$('ringCap').innerHTML=`<small>${esc(DOM[p.d])} · ${esc(city(p))}</small><b>${esc(p.t)}</b>`};
  size();addEventListener('resize',size);
- (function loop(){requestAnimationFrame(loop);if(cur!=='realisations')return;if(!drag){ang+=vel;vel+=((reduce?0:-.16)-vel)*.04}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
+ (function loop(){requestAnimationFrame(loop);if(cur!=='realisations')return;if(!drag){ang+=vel;vel+=((reduce||hov?0:-.16)-vel)*.08}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
   const f=((Math.round(-ang/(360/N))%N)+N)%N;if(f!==front){front=f;bs.forEach((b,i)=>b.classList.toggle('front',i===f));cap(f)}})();
- view.addEventListener('pointerdown',e=>{drag=true;moved=0;x0=e.clientX;view.classList.add('drag');view.setPointerCapture(e.pointerId)});
+ view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});view.addEventListener('pointerleave',()=>hov=false);
+ view.addEventListener('pointerdown',e=>{downEl=e.target.closest('#ring button');drag=true;moved=0;x0=e.clientX;view.classList.add('drag');view.setPointerCapture(e.pointerId)});
  view.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-x0;x0=e.clientX;moved+=Math.abs(dx);ang+=dx*.25;vel=dx*.25});
- const up=e=>{if(!drag)return;drag=false;view.classList.remove('drag');if(moved<6){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#ring button');if(el)openSheet(+el.dataset.i)}};
+ const up=e=>{if(!drag)return;drag=false;view.classList.remove('drag');if(moved<6&&downEl)openSheet(+downEl.dataset.i);downEl=null};
  view.addEventListener('pointerup',up);view.addEventListener('pointercancel',()=>{drag=false;view.classList.remove('drag')});
  view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#ring button'))openSheet(+e.target.dataset.i)})}
+$('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('form [required]:not([type=checkbox])').forEach(el=>{const l=document.querySelector(`label[for="${el.id}"]`);if(l&&!l.querySelector('.req'))l.insertAdjacentHTML('beforeend',' <span class="req" aria-hidden="true">*</span>')});
 addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);
 
 /* ---------- reveal ---------- */
-watch=()=>{io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.shot').forEach(x=>x.classList.add('in'));io.unobserve(e.target)}}),{threshold:.12});const set=new Set(document.querySelectorAll('.view.active .rv:not(.in)'));document.querySelectorAll('.view.active .shot:not(.in)').forEach(el=>set.add(el.parentElement));set.forEach(el=>io.observe(el))};
+watch=()=>{io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.shot').forEach(x=>x.classList.add('in'));io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 8% 0px'});const set=new Set(document.querySelectorAll('.view.active .rv:not(.in)'));document.querySelectorAll('.view.active .shot:not(.in)').forEach(el=>set.add(el.parentElement));set.forEach(el=>io.observe(el))};
 
 /* ---------- router + wipe ---------- */
 const V=['accueil','savoir-faire','realisations','entreprise','carrieres','contact'];
 
 const show=v=>{V.forEach(x=>$('view-'+x).classList.toggle('active',x===v));document.querySelectorAll('.nav-links a:not(.btn)').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+v));
- $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;lastPole=-1;fx();watch()};
+ $('mobileMenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false');closeSheet();scrollTo(0,0);cur=v;lastPole=-1;document.title=v==='accueil'?'Gros Œuvre International · Génie civil, énergie, équipement au Bénin':$('view-'+v).dataset.label+' · Gros Œuvre International';fx();watch()};
 const route=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'accueil';if(v===cur)return;
  if(cur===null||reduce){show(v);return}
  const w=$('wipe');$('wipeLabel').textContent=$('view-'+v).dataset.label;w.className='wipe run-in';

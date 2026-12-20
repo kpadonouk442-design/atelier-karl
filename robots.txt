@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /envoi.php
+
+Sitemap: https://grosoeuvreinter.com/sitemap.xml
