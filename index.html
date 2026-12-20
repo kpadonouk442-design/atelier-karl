@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gros Œuvre International</title>
-<meta name="claude:search" content="Maquette de site vitrine d'une entreprise de génie civil, travaux publics, réseaux électriques et équipement. Accueil sombre avec grand titre, bande défilante des métiers, engagement, domaines en défilement collant, chantiers récents en rail horizontal, logos clients qui défilent, puis pages savoir-faire, réalisations avec fiches, entreprise, carrières et contact. Acier sombre, béton clair et cuivre, photos réelles de chantiers.">
 <meta name="description" content="Gros Œuvre International : génie civil, travaux publics, réseaux électriques et équipements au Bénin et dans la sous-région depuis 2002.">
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,11 +140,11 @@ button{font:inherit}
 .pole p{font-size:.92rem;color:var(--on-dark-2);max-width:44ch;margin-left:30px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
 .pole.active h3{color:#fff}.pole.active small{opacity:1}
 .pole.active p{max-height:120px;opacity:1;margin-top:10px}
-.poles-visual{position:relative;width:100%;height:min(54vh,460px);background:var(--steel-2);border:1px solid var(--line-dark);overflow:hidden}
+.poles-visual{position:relative;width:100%;height:min(50vh,440px);background:var(--steel-2);border:1px solid var(--line-dark);overflow:hidden}
 .poles-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .65s var(--ease),transform .9s var(--ease);filter:contrast(1.04) saturate(.86)}
 .poles-visual img.active{opacity:1;transform:scale(1)}
 .poles-vwrap{display:flex;flex-direction:column;gap:12px}
-.poles-where{align-self:flex-end;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);display:flex;align-items:center;gap:8px;transition:opacity .4s}
+.poles-where{align-self:flex-end;height:1.2em;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);display:flex;align-items:center;gap:8px;transition:opacity .4s}
 .poles-where::before{content:"";width:6px;height:6px;background:var(--copper-bright);transform:rotate(45deg)}
 @media(max-width:860px){.poles{height:auto}.poles-sticky{position:static;height:auto;gap:28px}.poles-stage{grid-template-columns:1fr}.poles-visual{height:280px}.pole p{max-height:none;opacity:1;margin-top:8px}.pole h3{color:#fff}}
 
@@ -158,11 +157,11 @@ button{font:inherit}
 .cs-media{aspect-ratio:4/4.6;width:100%;flex:none;position:relative;overflow:hidden;background:var(--steel)}
 .rail-track{align-items:flex-start;flex:none}
 .rail-track .cs-media{aspect-ratio:auto;height:min(52vh,470px)}
-.cs-media img{position:absolute;left:-6%;top:0;width:112%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.9);transition:transform 1s var(--ease),filter .5s;will-change:transform}
+.cs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.9);transition:transform 1s var(--ease),filter .5s}
 .chantier-slide:hover .cs-media img{transform:scale(1.07);filter:contrast(1.06) saturate(1)}
 .cs-media::after{content:"Voir le chantier";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);background:var(--copper);color:#fff;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .3s,transform .4s var(--ease)}
 .chantier-slide:hover .cs-media::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.cs-cap{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.cs-cap{display:flex;justify-content:space-between;gap:14px;align-items:baseline;min-height:2.7em}
 .cs-cap h3{font-family:var(--display);font-size:1.02rem;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 .cs-cap span{font-size:.8rem;color:var(--ink-3);white-space:nowrap}
 .rail-foot{padding:0 var(--gx);display:flex;align-items:center;gap:20px}
@@ -529,15 +528,15 @@ textarea{min-height:120px;resize:vertical}
   <div class="section-wrap" style="max-width:1100px">
     <div class="form-panel">
       <h2>Candidature spontanée</h2>
-      <form id="careerForm" novalidate>
-        <div><label for="cName">Nom et prénom</label><input id="cName" required autocomplete="name"></div>
-        <div><label for="cPhone">Téléphone</label><input id="cPhone" type="tel" required autocomplete="tel"></div>
-        <div><label for="cEmail">E-mail</label><input id="cEmail" type="email" autocomplete="email"></div>
-        <div><label for="cRole">Poste visé</label><input id="cRole" placeholder="Ex. technicien réseaux HTA/BT"></div>
-        <div class="full"><label for="cMsg">Votre parcours en quelques lignes</label><textarea id="cMsg"></textarea></div>
-        <div class="full"><label for="cCv">CV (PDF)</label><input id="cCv" type="file" accept=".pdf"></div>
-        <input class="hp" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" required> J'accepte que GOI conserve ces informations pour étudier ma candidature.</label>
+      <form id="careerForm" action="envoi.php" method="post" enctype="multipart/form-data" novalidate><input type="hidden" name="type" value="candidature">
+        <div><label for="cName">Nom et prénom</label><input id="cName" name="nom" required autocomplete="name"></div>
+        <div><label for="cPhone">Téléphone</label><input id="cPhone" name="telephone" type="tel" required autocomplete="tel"></div>
+        <div><label for="cEmail">E-mail</label><input id="cEmail" name="email" type="email" autocomplete="email"></div>
+        <div><label for="cRole">Poste visé</label><input id="cRole" name="poste" placeholder="Ex. technicien réseaux HTA/BT"></div>
+        <div class="full"><label for="cMsg">Votre parcours en quelques lignes</label><textarea id="cMsg" name="message"></textarea></div>
+        <div class="full"><label for="cCv">CV (PDF)</label><input id="cCv" name="cv" type="file" accept=".pdf"></div>
+        <input class="hp" id="cHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk full" for="cOk"><input type="checkbox" id="cOk" name="consentement" value="oui" required> J'accepte que GOI conserve ces informations pour étudier ma candidature.</label>
         <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma candidature</span></button></div>
         <p class="form-feedback" role="status"></p>
       </form>
@@ -555,16 +554,16 @@ textarea{min-height:120px;resize:vertical}
     <div class="contact-grid">
       <div class="form-panel">
         <h2>Votre projet</h2>
-        <form id="contactForm" novalidate>
-          <div><label for="qName">Nom</label><input id="qName" required autocomplete="name"></div>
-          <div><label for="qOrg">Organisme / entreprise</label><input id="qOrg" autocomplete="organization"></div>
-          <div><label for="qPhone">Téléphone</label><input id="qPhone" type="tel" required autocomplete="tel"></div>
-          <div><label for="qEmail">E-mail</label><input id="qEmail" type="email" autocomplete="email"></div>
-          <div><label for="qType">Type de projet</label><select id="qType"><option value="">Choisir</option><option>Bâtiment et génie civil</option><option>Routes et assainissement</option><option>Réseaux électriques HTA/BT</option><option>Forages et hydraulique</option><option>Étanchéité</option><option>Équipement</option><option>Autre</option></select></div>
-          <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" placeholder="Ville, quartier, pays"></div>
-          <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
-          <input class="hp" id="qHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" required> J'accepte que GOI utilise ces informations pour répondre à ma demande.</label>
+        <form id="contactForm" action="envoi.php" method="post" novalidate><input type="hidden" name="type" value="devis">
+          <div><label for="qName">Nom</label><input id="qName" name="nom" required autocomplete="name"></div>
+          <div><label for="qOrg">Organisme / entreprise</label><input id="qOrg" name="organisme" autocomplete="organization"></div>
+          <div><label for="qPhone">Téléphone</label><input id="qPhone" name="telephone" type="tel" required autocomplete="tel"></div>
+          <div><label for="qEmail">E-mail</label><input id="qEmail" name="email" type="email" autocomplete="email"></div>
+          <div><label for="qType">Type de projet</label><select id="qType" name="projet"><option value="">Choisir</option><option>Bâtiment et génie civil</option><option>Routes et assainissement</option><option>Réseaux électriques HTA/BT</option><option>Forages et hydraulique</option><option>Étanchéité</option><option>Équipement</option><option>Autre</option></select></div>
+          <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" name="lieu" placeholder="Ville, quartier, pays"></div>
+          <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" name="message" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
+          <input class="hp" id="qHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="chk full" for="qOk"><input type="checkbox" id="qOk" name="consentement" value="oui" required> J'accepte que GOI utilise ces informations pour répondre à ma demande.</label>
           <div class="full"><button class="btn btn-copper" type="submit"><span>Envoyer ma demande</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
           <p class="form-feedback" role="status"></p>
         </form>
@@ -647,7 +646,7 @@ const MET=[
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'}
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
-const LOGOS=[{n:'SBEE',s:'Énergie électrique du Bénin'},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCO'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des TP',s:'Togo'},{n:'Ecobank'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank'},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors'},{n:'CIM Bénin'},{n:'Sonibank'},{n:'Bénin-Équipement'}];
+const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCO'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des TP',s:'Togo'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIM Bénin'},{n:'Sonibank'},{n:'Bénin-Équipement'}];
 const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Équipement'];
 
 /* ---------- render ---------- */
@@ -658,7 +657,7 @@ $('polesList').innerHTML=POLES.map((p,i)=>`<div class="pole${i?'':' active'}"><d
 $('polesVisual').innerHTML=POLES.map((p,i)=>`<img src="img/${p.img}.jpg" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
 const city=p=>p.lieu.split(/ · | – /)[0];
 const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img src="img/${p.img[0]}.jpg" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
-$('railTrack').innerHTML=P.map(slide).join('');
+$('railTrack').innerHTML=P.map((p,i)=>slide(p,i)).join('');
 const logoHTML=l=>l.f?`<div class="logo-item" title="${esc(l.n)}"><img src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
@@ -709,7 +708,7 @@ const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHei
   $('polesFill').style.transform=`scaleY(${(idx+1)/POLES.length})`;
   if(idx!==lastPole){lastPole=idx;[...$('polesList').children].forEach((el,i)=>el.classList.toggle('active',i===idx));[...$('polesVisual').querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('active',i===idx));$('polesWhere').textContent=POLES[idx].where;}
   const h=rail.getBoundingClientRect();const ex=rail.offsetHeight-innerHeight;const hp=ex>0?Math.min(1,Math.max(0,-h.top/ex)):0;const dist=Math.max(0,track.scrollWidth-innerWidth);
-  track.style.transform=`translateX(${-hp*dist}px)`;if(!reduce)track.querySelectorAll('.cs-media img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const c=(b.left+b.width/2-innerWidth/2)/innerWidth;im.style.transform=`translateX(${-c*6}%)`});$('railBar').style.transform=`scaleX(${hp})`;0}};
+  track.style.transform=`translateX(${-hp*dist}px)`;$('railBar').style.transform=`scaleX(${hp})`;0}};
 function sub(){if(reduce)return;
  if(cur==='savoir-faire')document.querySelectorAll('#view-savoir-faire .sf-img img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const k=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*-9}%)`});
  if(cur==='entreprise'){const t=document.querySelector('.timeline');const b=t.getBoundingClientRect();t.style.setProperty('--tl',Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.6))))}}
@@ -747,13 +746,16 @@ addEventListener('hashchange',route);
 $('burger').addEventListener('click',()=>{const o=$('mobileMenu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
 
 /* ---------- forms ---------- */
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const fb=f.querySelector('.form-feedback');if(f.querySelector('.hp').value)return;fb.classList.add('on');
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const fb=f.querySelector('.form-feedback'),btn=f.querySelector('button[type=submit]');fb.classList.add('on');
  if(!f.checkValidity()){fb.textContent='Merci de remplir les champs obligatoires et de cocher la case de consentement.';return}
- fb.textContent='Maquette : rien n\'a été envoyé. Sur le site livré, la demande arrivera par e-mail chez GOI.';f.reset()}));
+ const cv=f.querySelector('input[type=file]');if(cv&&cv.files[0]&&cv.files[0].size>5*1024*1024){fb.textContent='Le CV doit faire 5 Mo maximum.';return}
+ btn.disabled=true;fb.textContent='Envoi en cours…';
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});const j=await r.json();fb.textContent=j.message;if(j.ok)f.reset()}
+ catch(err){fb.textContent='L\'envoi a échoué. Appelez-nous au +229 97 82 77 47 ou écrivez sur WhatsApp.'}
+ finally{btn.disabled=false}}));
 
 route();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
