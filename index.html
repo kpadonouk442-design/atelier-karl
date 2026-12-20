@@ -398,6 +398,70 @@ textarea{min-height:120px;resize:vertical}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.eng-statement .w{opacity:1}.shot,.page-head .ph-img{clip-path:none}.page-head .h1 .ln>span,.sf-copy h2,.sf-lots li{transform:none;opacity:1}}
+
+/* ===== VERSION MOBILE (≤860px) : rien ici ne touche la version ordinateur ===== */
+.m-only{display:none}
+@media(max-width:860px){
+ .m-only{display:revert}.d-only{display:none!important}
+ /* centrage général */
+ .hero-body,.hero-meta-top,.engagement,.poles-top,.logo-band-head,.page-head,.stats,.timeline,.team,.foot-cta,.foot-cols,.foot-bottom,.sf-copy,.eng-col,.cs-cap,.ring-cap{text-align:center}
+ .kicker{justify-content:center}.kicker::after{content:"";width:22px;height:1px;background:currentColor}
+ .hero-body,.eng-statement,.page-head p,.logo-band-head p,.sf-copy p,.team p,.foot-cta p,.eng-col p{margin-left:auto;margin-right:auto}
+ .hero-actions,.foot-cta-btns,.poles-top .row{justify-content:center}
+ .hero-meta-top,.poles-top,.logo-band-head,.foot-cta,.foot-bottom{justify-content:center;align-items:center;flex-direction:column}
+ .hero-specs{text-align:center}
+ .hero{gap:28px;padding-top:36px}
+ .hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}
+ .hero-actions{margin-top:26px}
+ /* accueil plus court */
+ .engagement{padding:56px var(--gx)}.eng-statement{text-align:center}
+ .eng-statement{font-size:clamp(1.45rem,6.4vw,1.9rem)}
+ .eng-pillars{margin-top:32px}.eng-col,.eng-col:not(:first-child){padding:18px 0}
+ /* Nos domaines : liste simple, sans image */
+ .poles-sticky{padding:56px var(--gx);gap:24px}
+ .poles-vwrap,.poles-vrail{display:none}
+ .poles-list-wrap{padding-left:0}
+ .poles-stage{padding:0}
+ .pole{padding:18px 0}.pole-h{justify-content:center}
+ .pole p{margin:8px auto 0;opacity:1;max-height:none}
+ /* Chantiers récents retiré sur mobile */
+ .rail-wrap{display:none}
+ /* Ils nous font confiance : défilement plus rapide */
+ .logo-band{padding:48px 0}
+ .marquee-track{gap:44px;padding-right:44px;animation-duration:14s}
+ .marquee.rev .marquee-track{animation-duration:16s}
+ .marquee+.marquee{margin-top:16px}
+ #view-entreprise .logo-band{display:none}
+ /* en-têtes de pages plus courts */
+ .page-head{padding:40px var(--gx) 36px}
+ .page-head .ph-img{display:none}
+ .page-head p{margin-top:14px!important}
+ .page-head .h1 .ln>span{display:inline-block}
+ .section-wrap{padding:44px var(--gx)}
+ /* Savoir-faire : plus de menu en haut, plus de bloc « Nous fournissons aussi » */
+ .sf-toc,.eq-box,.eq-band{display:none!important}
+ .sf-tog{justify-content:center;gap:12px}
+ .sf-lots li{justify-content:center}
+ .sf-copy h2{transform:none;opacity:1}
+ /* Réalisations : pas de manège, grille centrée sur 2 colonnes */
+ .ring-sec{display:none}
+ .chips{justify-content:flex-start}
+ .chantiers-grid{grid-template-columns:1fr 1fr;gap:14px}
+ .chantiers-grid .cs-media{aspect-ratio:1/1}
+ .chantiers-grid .cs-cap{display:block;min-height:0}
+ .chantiers-grid .cs-cap h3{font-size:.86rem;line-height:1.3}
+ .chantiers-grid .cs-cap span{display:none}
+ .chantier-slide{gap:8px}
+ .cs-media::after{display:none}
+ /* L'entreprise */
+ .stats div{padding:24px 12px;text-align:center}
+ .timeline div,.timeline div:not(:first-child){padding:18px 8px 6px}
+ .cols{height:340px}
+ /* pied de page : la navigation est déjà dans le menu */
+ .foot-cols>div:nth-child(2){display:none}
+ .foot-brand{justify-content:center}
+}
+@media(max-width:380px){.chantiers-grid{grid-template-columns:1fr}.chantiers-grid .cs-media{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -507,7 +571,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="view-realisations" data-label="Réalisations">
   <div class="page-head"><div class="page-head-grid">
     <div><p class="kicker">Réalisations</p><h2 class="h1"><span class="ln"><span>Quelques</span></span><span class="ln"><span>chantiers</span></span></h2></div>
-    <p>Faites tourner le manège, puis touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</p>
+    <p><span class="d-only">Faites tourner le manège, puis touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</span><span class="m-only">Touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</span></p>
   </div></div>
   <div class="ring-sec">
     <div class="ring-view" id="ringView"><div class="ring" id="ring"></div></div>
@@ -678,7 +742,8 @@ const MET=[
  {h:'Assainissement',p:'Ouvrages de drainage des eaux pluviales en zone urbaine et rurale.',li:['Caniveaux en béton armé de toutes sections','Dalots et ouvrages de franchissement','Assainissement routier'],img:'p16'},
  {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p34',d:'elec'},
  {h:'Forages et hydraulique',p:'Réalisation de forages équipés de pompes solaires et réparation de puits.',li:['Forages à pompe solaire','Réparation de puits','Châteaux d\'eau et aménagement des sites'],img:'p20',d:'eau'},
- {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'}
+ {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'},
+ {h:'Fourniture d\'équipements',p:'En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.',li:['Groupes électrogènes industriels et domestiques','Véhicules, engins, pneus et batteries','Climatisation, mobilier et matériel informatique'],mob:true}
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
 const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank'},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
@@ -702,8 +767,8 @@ const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerH
 const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
 const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
-$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}" id="metier-${i}"><div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div><div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
-$('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>`<a href="#savoir-faire" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>m.mob?'':`<a href="#savoir-faire" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
 document.querySelector('.sf-toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$('metier-'+a.dataset.m);r.classList.add('open');r.querySelector('.sf-tog').setAttribute('aria-expanded','true');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>860)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
@@ -768,7 +833,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{th
  const size=()=>{const mob=innerWidth<=700;const cw=mob?Math.min(190,innerWidth*.46):Math.max(150,Math.min(250,innerWidth*.19));R=cw*(mob?1.5:1.62);ring.style.setProperty('--cw',cw+'px');view.style.setProperty('--cwv',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
  const cap=i=>{const p=P[i];$('ringCap').innerHTML=`<small>${esc(DOM[p.d])} · ${esc(city(p))}</small><b>${esc(p.t)}</b>`};
  size();addEventListener('resize',size);
- (function loop(){requestAnimationFrame(loop);if(cur!=='realisations')return;if(!drag){ang+=vel;vel+=((reduce||hov?0:-.16)-vel)*.08}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
+ (function loop(){requestAnimationFrame(loop);if(cur!=='realisations'||innerWidth<=860)return;if(!drag){ang+=vel;vel+=((reduce||hov?0:-.16)-vel)*.08}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
   const f=((Math.round(-ang/(360/N))%N)+N)%N;if(f!==front){front=f;bs.forEach((b,i)=>b.classList.toggle('front',i===f));cap(f)}})();
  view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});view.addEventListener('pointerleave',()=>hov=false);
  view.addEventListener('pointerdown',e=>{downEl=e.target.closest('#ring button');drag=true;moved=0;x0=e.clientX;view.classList.add('drag');view.setPointerCapture(e.pointerId)});
