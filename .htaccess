@@ -19,7 +19,7 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-<FilesMatch "\.(html|php)$">
+<FilesMatch "(\.(html|php)|contenu\.js)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>

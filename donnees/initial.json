@@ -1,0 +1,194 @@
+{
+ "chantiers": [
+  {
+   "ty": "infra",
+   "d": "elec",
+   "t": "Alimentation électrique, route des Pêches phase II",
+   "c": "SOBELEC SAS (Bouygues E&S)",
+   "lieu": "Cotonou",
+   "an": "2026",
+   "st": "Achevé",
+   "x": "Alimentation en énergie électrique et acquisition de kits de branchement : réseau aérien et souterrain HTA et BT, génie civil, tirage de câbles, pose de lampadaires et accessoires.",
+   "img": [
+    "p12",
+    "p9",
+    "p6",
+    "p7"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "route",
+   "t": "Entretien pluriannuel des routes nationales revêtues",
+   "c": "Ministère des Travaux publics du Togo",
+   "lieu": "Dapaong – Borgou · Dapaong – Ponio",
+   "an": "2024–2026",
+   "st": "En cours",
+   "x": "Gabionnage, grosses réparations, point-à-temps, bitume et assainissement.",
+   "img": [
+    "p47",
+    "p49",
+    "p46",
+    "p48"
+   ]
+  },
+  {
+   "ty": "public",
+   "d": "bat",
+   "t": "Centre clientèle SBEE de Tokpota Zèbè",
+   "c": "SBEE",
+   "lieu": "Porto-Novo",
+   "an": "2025",
+   "st": "Achevé",
+   "x": "Lot 3 du programme de deux centres techniques et trois centres clientèle : bâtiment administratif de plain-pied pour la DROP.",
+   "img": [
+    "p24",
+    "p23",
+    "p25",
+    "p26"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "eau",
+   "t": "Forages à pompe solaire et réparation de puits",
+   "c": "WAPCO Bénin",
+   "lieu": "Adja-Ouèrè · Ifangni · Savè · Tchaourou",
+   "an": "2024–2026",
+   "st": "Achevé",
+   "x": "Construction et fourniture d'un service de forage de puits à pompe solaire, réparation de puits à Adja-Ouèrè, Ifangni, Savè, N'Dali, Tchaourou et Ouèssè.",
+   "img": [
+    "p21",
+    "p20",
+    "p19"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "elec",
+   "t": "Réseaux HTA/BT, projet PEDER lot 3",
+   "c": "AMINE",
+   "lieu": "Kandi · Djougou · Malanville",
+   "an": "2025",
+   "st": "Achevé",
+   "x": "Fourniture de matériel électrique et construction de réseaux de distribution HTA et BT en zone nord : génie civil, tirage de câbles, lampadaires, postes maçonnés.",
+   "img": [
+    "p33",
+    "p34",
+    "p31",
+    "p30"
+   ]
+  },
+  {
+   "ty": "com",
+   "d": "etan",
+   "t": "Étanchéité du SPA",
+   "c": "Sofitel Hotel",
+   "lieu": "Cotonou",
+   "an": "2026",
+   "st": "Achevé",
+   "x": "Installation du chantier, dépose des membranes, primaire d'accrochage sur la chape, pose des couches de membranes, nettoyage et repli.",
+   "img": [
+    "p3",
+    "p2",
+    "p5",
+    "p1"
+   ]
+  },
+  {
+   "ty": "com",
+   "d": "bat",
+   "t": "Immeuble commercial R+3",
+   "c": "Promoteur privé",
+   "lieu": "Cotonou",
+   "an": "2024",
+   "st": "Achevé",
+   "x": "Conception et construction d'un immeuble commercial de type R+3.",
+   "img": [
+    "p38",
+    "p37",
+    "p36",
+    "p35"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "elec",
+   "t": "Construction de réseaux électriques HTA/BT",
+   "c": "VINCI Energies",
+   "lieu": "Ouémé · Plateau · Zou · Collines · Atlantique",
+   "an": "2024",
+   "st": "Achevé",
+   "x": "Génie civil, tirage de câbles HTA/BT, pose de lampadaires et accessoires.",
+   "img": [
+    "p43",
+    "p41",
+    "p45",
+    "p40",
+    "p42",
+    "p44"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "route",
+   "t": "Ouvrages d'assainissement",
+   "c": "FADIL",
+   "lieu": "Aplahoué · Azovè · Glo",
+   "an": "2026",
+   "st": "Achevé",
+   "x": "Construction de caniveaux de 150×150, 120×150 et 150×100.",
+   "img": [
+    "p16",
+    "p17",
+    "p13",
+    "p14",
+    "p18"
+   ]
+  },
+  {
+   "ty": "infra",
+   "d": "route",
+   "t": "Entretien des routes nationales transversales",
+   "c": "Ministère des Travaux publics du Togo",
+   "lieu": "Kabou – Diwandé – Kara – Natchamba",
+   "an": "2023",
+   "st": "Achevé",
+   "x": "Grosses réparations, resurfaçage et point-à-temps bitume dans la région de la Kara.",
+   "img": [
+    "p51",
+    "p52",
+    "p50"
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "tag": "Béton armé",
+   "t": "Les contrôles à faire avant chaque coulage de béton",
+   "intro": "Un ouvrage en béton armé se joue avant le coulage. Voici les points à vérifier pour éviter fissures et reprises coûteuses.",
+   "corps": "## Coffrages\n\nIls doivent être propres, étanches, bien calés et huilés. Un coffrage qui bouge au coulage donne un élément hors d'aplomb, impossible à rattraper.\n\n## Ferraillage\n\n- Diamètres, nombre et espacement des barres conformes au plan d'exécution\n- Enrobage respecté grâce à des cales, pour protéger les aciers de la corrosion\n- Ligatures serrées et attentes en place pour les éléments suivants\n\n## Béton\n\nOn contrôle la consistance du béton à la livraison avec l'essai d'affaissement au cône d'Abrams, et on prélève des éprouvettes pour vérifier la résistance à 7 et 28 jours.\n\n## Cure\n\nSous notre climat chaud, le béton sèche trop vite. Il faut l'arroser ou le couvrir pendant plusieurs jours après le coulage pour qu'il atteigne sa résistance."
+  },
+  {
+   "tag": "Réseaux électriques",
+   "t": "Réseau HTA/BT : les grandes étapes d'un chantier",
+   "intro": "Construire un réseau de distribution électrique demande une organisation précise, du piquetage à la mise sous tension.",
+   "corps": "## Études et piquetage\n\nLe tracé est relevé sur le terrain, l'emplacement de chaque poteau et de chaque poste est matérialisé et validé avec le gestionnaire du réseau.\n\n## Génie civil\n\nFouilles, massifs en béton pour les supports, tranchées pour les câbles souterrains et construction des postes maçonnés.\n\n## Levage et tirage\n\n- Levage des poteaux au camion-grue\n- Déroulage et tirage des câbles HTA et BT\n- Pose des accessoires, de l'éclairage public et des branchements\n\n## Essais et mise en service\n\nAprès les contrôles et les essais, le réseau est réceptionné puis mis sous tension par le gestionnaire du réseau."
+  },
+  {
+   "tag": "Hydraulique",
+   "t": "Forage à pompe solaire : ce qu'il faut savoir avant de se lancer",
+   "intro": "Le forage solaire donne un accès durable à l'eau sans carburant. Sa réussite dépend des études et du bon dimensionnement.",
+   "corps": "## Étudier avant de forer\n\nUne étude hydrogéologique, souvent complétée par une prospection géophysique, permet de choisir l'emplacement qui a le plus de chances de donner un bon débit.\n\n## Foration et équipement\n\n- Foration jusqu'à la nappe\n- Pose du tubage, des crépines et du massif filtrant\n- Développement du forage puis essai de pompage pour mesurer le débit réel\n\n## Dimensionner le solaire\n\nLa pompe et le nombre de panneaux se calculent à partir du débit du forage, de la hauteur à laquelle l'eau doit monter et des besoins journaliers.\n\n## Protéger et entretenir\n\nClôture, dalle anti-bourbier et nettoyage régulier des panneaux prolongent la durée de vie de l'installation."
+  }
+ ],
+ "postes": [],
+ "reglages": {
+  "ga": "",
+  "carte": "Cotonou, Bénin",
+  "linkedin": "",
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
+ }
+}
