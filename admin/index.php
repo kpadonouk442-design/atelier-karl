@@ -13,6 +13,9 @@ const GARDE = "<?php http_response_code(404); exit; ?>\n";
 const ESSAIS_MAX = 5;
 const BLOCAGE_MIN = 15;
 const INACTIVITE_MAX = 7200;
+/* Accès libre au back-office (sans mot de passe) tant que ceci vaut false.
+   Passer à true pour activer la connexion avec mot de passe et double authentification. */
+const AUTH_ACTIVE = false;
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_name('goi_admin');
@@ -163,7 +166,7 @@ $cpts = comptes();
 if ($a !== '') verifier_csrf();
 
 /* installation : premier compte */
-if (!$cpts) {
+if (AUTH_ACTIVE && !$cpts) {
     $erreur = '';
     if ($a === 'installer') {
         $inst = lire('installation', []);
@@ -220,7 +223,7 @@ if ($a === 'code-config' && ($_SESSION['etape'] ?? '') === '2fa-config' && !empt
 }
 if ($a === 'deconnexion') { session_unset(); session_destroy(); header('Location: ./'); exit; }
 
-$moi = moi();
+$moi = AUTH_ACTIVE ? moi() : ['id' => 'libre', 'nom' => 'Accès libre', 'hash' => '', 'totp' => ''];
 if (!$moi) {
     $etape = $_SESSION['etape'] ?? '';
     if ($etape === '2fa-config' && isset($cpts[$_SESSION['u'] ?? ''])) {
@@ -308,6 +311,7 @@ if ($a === 'reglages') {
     }
     $c['reglages'] = $r; publier($c); aller('reglages', 'Réglages enregistrés. Le site est à jour.');
 }
+if (!AUTH_ACTIVE && in_array($a, ['compte-ajout', 'compte-suppr', 'mdp'], true)) aller('realisations');
 if ($a === 'compte-ajout') {
     $id = strtolower(txt('id', 40)); $mdp = (string)($_POST['mdp'] ?? '');
     if (!preg_match('/^[a-z0-9._-]{3,40}$/', $id)) aller('comptes', 'Identifiant : 3 à 40 caractères (lettres, chiffres, point, tiret).');
@@ -337,9 +341,9 @@ function debut(string $titre, ?array $moi = null, string $p = ''): void {
     echo '<header class="top"><a class="brand" href="./"><img src="../img/logo-goi.png" alt=""><span>Back-office</span></a>';
     if ($moi) {
         echo '<nav>';
-        foreach (['realisations' => 'Réalisations', 'articles' => 'Articles', 'postes' => "Offres d'emploi", 'reglages' => 'Réglages', 'comptes' => 'Comptes'] as $k => $v)
+        foreach (['realisations' => 'Réalisations', 'articles' => 'Articles', 'postes' => "Offres d'emploi", 'reglages' => 'Réglages'] + (AUTH_ACTIVE ? ['comptes' => 'Comptes'] : []) as $k => $v)
             echo '<a href="?p=' . $k . '"' . ($p === $k ? ' class="on"' : '') . '>' . h($v) . '</a>';
-        echo '</nav><div class="me"><a href="../" target="_blank" rel="noopener">Voir le site ↗</a><form method="post">' . champ_csrf() . '<input type="hidden" name="a" value="deconnexion"><button class="lnk">Se déconnecter</button></form></div>';
+        echo '</nav><div class="me"><a href="../" target="_blank" rel="noopener">Voir le site ↗</a>' . (AUTH_ACTIVE ? '<form method="post">' . champ_csrf() . '<input type="hidden" name="a" value="deconnexion"><button class="lnk">Se déconnecter</button></form>' : '') . '</div>';
     }
     echo '</header><main>';
     if ($flash !== '') echo '<p class="flash" role="status">' . h($flash) . '</p>';
@@ -497,7 +501,7 @@ if ($p === 'reglages') {
     fin(); exit;
 }
 
-if ($p === 'comptes') {
+if ($p === 'comptes' && AUTH_ACTIVE) {
     debut('Comptes', $moi, $p);
     echo '<section class="card"><h1>Comptes</h1><ul class="rows">';
     foreach ($cpts as $u) {
