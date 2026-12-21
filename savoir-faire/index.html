@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Génie civil, routes, réseaux HTA/BT et forages au Bénin · Nos métiers · GOI</title>
-<meta name="description" content="Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité et fourniture d&#x27;équipements : les métiers de Gros Œuvre International au Bénin.">
+<meta name="description" content="Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables, panneaux décoratifs et fourniture d&#x27;équipements : les métiers de Gros Œuvre International au Bénin.">
 <link rel="icon" href="img/emblem-240.png">
 <link rel="apple-touch-icon" href="img/emblem-240.png">
 <link rel="canonical" href="https://grosoeuvreinter.com/savoir-faire/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Gros Œuvre International">
 <meta property="og:title" content="Génie civil, routes, réseaux HTA/BT et forages au Bénin · Nos métiers · GOI">
-<meta property="og:description" content="Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité et fourniture d&#x27;équipements : les métiers de Gros Œuvre International au Bénin.">
+<meta property="og:description" content="Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables, panneaux décoratifs et fourniture d&#x27;équipements : les métiers de Gros Œuvre International au Bénin.">
 <meta property="og:url" content="https://grosoeuvreinter.com/savoir-faire/">
 <meta property="og:image" content="https://grosoeuvreinter.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -436,6 +436,15 @@ textarea{min-height:120px;resize:vertical}
 .socials a{padding:10px 14px;border:1px solid var(--line-strong);background:var(--surface);font-weight:600;font-size:.86rem;text-decoration:none}
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:620;max-width:560px;background:var(--surface);border:1px solid var(--steel);box-shadow:0 16px 40px rgba(0,0,0,.25);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:.9rem}
 .consent[hidden]{display:none}.consent div{display:flex;gap:10px;justify-content:flex-end}
+/* conteneurs et panneaux */
+.mod-box{background:var(--steel);color:#fff;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:clamp(40px,5vw,72px)}
+.mod-box h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.mod-intro>p:not(.kicker){color:var(--on-dark-2);margin-top:14px}
+.mod-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mod-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);align-self:start}
+.mod-list div{background:var(--steel-2);padding:18px}.mod-list .wide{grid-column:1/-1}
+.mod-list b{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}.mod-list span{font-size:.88rem;color:var(--on-dark-2)}
+@media(max-width:860px){.mod-box{grid-template-columns:1fr;gap:24px;padding:28px 20px;margin-left:-20px;margin-right:-20px}.mod-list{grid-template-columns:1fr}}
 /* ===== VERSION MOBILE (≤860px) : rien ici ne touche la version ordinateur ===== */
 .m-only{display:none}
 @media(max-width:860px){
@@ -618,6 +627,16 @@ textarea{min-height:120px;resize:vertical}
   </div></div>
   <div class="section-wrap">
     <div class="sf-blocks" id="sfBlocks"></div>
+    <section class="mod-box" id="modules" aria-labelledby="modT">
+      <div class="mod-intro"><p class="kicker">Modules et aménagement</p><h2 id="modT">Conteneurs pliables et panneaux décoratifs</h2><p>Pour vos chantiers comme pour vos locaux, GOI fournit des modules livrés pliés et montés en quelques heures, ainsi que des panneaux muraux décoratifs pour habiller vos espaces.</p><div class="mod-btns"><a class="btn btn-copper btn-sm" href="contact/"><span>Demander un devis</span></a><a class="btn btn-ghost-light btn-sm" href="https://wa.me/22997827747?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20conteneur%20pliable" target="_blank" rel="noopener"><span>Commander sur WhatsApp</span></a></div></div>
+      <div class="mod-list">
+        <div><b>Bureau de chantier</b><span>Module prêt à l'emploi pour la direction de travaux, installé en quelques heures.</span></div>
+        <div><b>Cabine sanitaire</b><span>Sanitaires autonomes pour les équipes sur le site.</span></div>
+        <div><b>Conteneur pliable 10 pieds</b><span>Stockage ou petit bureau, facile à transporter et à déplacer.</span></div>
+        <div><b>Conteneur pliable 20 pieds</b><span>Grand volume pour magasin de chantier, bureau ou logement temporaire.</span></div>
+        <div class="wide"><b>Panneaux décoratifs</b><span>Finitions effet bois et travertin pour habiller murs, halls de réception, bureaux et chambres. Pose rapide.</span></div>
+      </div>
+    </section>
     <section class="hse" aria-labelledby="hseT">
       <p class="kicker">Qualité · Sécurité · Environnement</p>
       <h2 class="sec-h2" id="hseT">Nos pratiques sur chaque chantier</h2>
@@ -735,7 +754,7 @@ textarea{min-height:120px;resize:vertical}
           <div><label for="qOrg">Organisme / entreprise</label><input id="qOrg" name="organisme" autocomplete="organization"></div>
           <div><label for="qPhone">Téléphone</label><input id="qPhone" name="telephone" type="tel" required autocomplete="tel"></div>
           <div><label for="qEmail">E-mail</label><input id="qEmail" name="email" type="email" autocomplete="email"></div>
-          <div><label for="qType">Type de projet</label><select id="qType" name="projet"><option value="">Choisir</option><option>Bâtiment et génie civil</option><option>Routes et assainissement</option><option>Réseaux électriques HTA/BT</option><option>Forages et hydraulique</option><option>Étanchéité</option><option>Équipement</option><option>Autre</option></select></div>
+          <div><label for="qType">Type de projet</label><select id="qType" name="projet"><option value="">Choisir</option><option>Bâtiment et génie civil</option><option>Routes et assainissement</option><option>Réseaux électriques HTA/BT</option><option>Forages et hydraulique</option><option>Étanchéité</option><option>Équipement</option><option>Conteneurs pliables / panneaux décoratifs</option><option>Autre</option></select></div>
           <div><label for="qLoc">Localisation du chantier</label><input id="qLoc" name="lieu" placeholder="Ville, quartier, pays"></div>
           <div class="full"><label for="qMsg">Message</label><textarea id="qMsg" name="message" required placeholder="Nature des travaux, quantités, délais souhaités"></textarea></div>
           <input class="hp" id="qHp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -822,7 +841,7 @@ const MET=[
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
 const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank'},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
-const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Équipement'];
+const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Conteneurs pliables','Équipement'];
 
 const GA_ID=/^G-[A-Z0-9]+$/.test(RG.ga||'')?RG.ga:'';
 const MAP_Q=RG.carte||'Cotonou, Bénin';

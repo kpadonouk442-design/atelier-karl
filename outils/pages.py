@@ -13,7 +13,7 @@ PAGES = {
  'accueil': ('Entreprise de gros œuvre et BTP à Cotonou, Bénin · Gros Œuvre International',
    "Gros Œuvre International, entreprise de BTP à Cotonou depuis 2002 : génie civil, travaux publics, réseaux électriques HTA/BT et forages au Bénin, au Togo et en Côte d'Ivoire. Demandez votre devis."),
  'savoir-faire': ('Génie civil, routes, réseaux HTA/BT et forages au Bénin · Nos métiers · GOI',
-   "Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité et fourniture d'équipements : les métiers de Gros Œuvre International au Bénin."),
+   "Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables, panneaux décoratifs et fourniture d'équipements : les métiers de Gros Œuvre International au Bénin."),
  'realisations': ('Réalisations BTP au Bénin et au Togo · Gros Œuvre International',
    "Chantiers réalisés par Gros Œuvre International : centre SBEE à Porto-Novo, réseaux HTA/BT pour VINCI Energies, routes nationales au Togo, forages WAPCO, étanchéité du Sofitel de Cotonou."),
  'entreprise': ("Entreprise BTP à Cotonou depuis 2002 · Gros Œuvre International",
