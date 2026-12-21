@@ -10,19 +10,19 @@ import re, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://grosoeuvreinter.com/'
 PAGES = {
- 'accueil': ('Entreprise de gros œuvre et BTP à Cotonou, Bénin · Gros Œuvre International',
+ 'accueil': ("Gros Œuvre International · BTP au Bénin",
    "Gros Œuvre International, entreprise de BTP à Cotonou depuis 2002 : génie civil, travaux publics, réseaux électriques HTA/BT et forages au Bénin, au Togo et en Côte d'Ivoire. Demandez votre devis."),
- 'savoir-faire': ('Génie civil, routes, réseaux HTA/BT et forages au Bénin · Nos métiers · GOI',
-   "Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables, panneaux décoratifs et fourniture d'équipements : les métiers de Gros Œuvre International au Bénin."),
- 'realisations': ('Réalisations BTP au Bénin et au Togo · Gros Œuvre International',
+ 'savoir-faire': ("Nos métiers · Gros Œuvre International",
+   "Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables et panneaux décoratifs : les métiers de Gros Œuvre International au Bénin."),
+ 'realisations': ("Réalisations · Gros Œuvre International",
    "Chantiers réalisés par Gros Œuvre International : centre SBEE à Porto-Novo, réseaux HTA/BT pour VINCI Energies, routes nationales au Togo, forages WAPCO, étanchéité du Sofitel de Cotonou."),
- 'entreprise': ("Entreprise BTP à Cotonou depuis 2002 · Gros Œuvre International",
+ 'entreprise': ("L'entreprise · Gros Œuvre International",
    "Créée en 2002 à Cotonou, Gros Œuvre International réunit ingénieurs génie civil, génie électrique et techniciens pour vos travaux au Bénin et dans la sous-région."),
- 'expertise': ('Conseils de chantier : béton, réseaux électriques, forages · GOI Bénin',
+ 'expertise': ("Expertise · Gros Œuvre International",
    "Articles techniques de Gros Œuvre International : contrôles avant coulage du béton, étapes d'un chantier HTA/BT, forage à pompe solaire."),
- 'carrieres': ('Emplois BTP au Bénin : ingénieurs et techniciens · Gros Œuvre International',
+ 'carrieres': ("Carrières · Gros Œuvre International",
    "Ingénieurs, techniciens réseaux, conducteurs de travaux : postulez chez Gros Œuvre International, entreprise de travaux publics à Cotonou."),
- 'contact': ('Devis travaux de gros œuvre à Cotonou · Contact Gros Œuvre International',
+ 'contact': ("Devis et contact · Gros Œuvre International",
    "Demandez votre devis de travaux de génie civil, routes, réseaux électriques ou forages au Bénin : formulaire, WhatsApp +229 97 82 77 47."),
 }
 

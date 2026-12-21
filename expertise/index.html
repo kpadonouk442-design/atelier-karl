@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conseils de chantier : béton, réseaux électriques, forages · GOI Bénin</title>
+<title>Expertise · Gros Œuvre International</title>
 <meta name="description" content="Articles techniques de Gros Œuvre International : contrôles avant coulage du béton, étapes d&#x27;un chantier HTA/BT, forage à pompe solaire.">
 <link rel="icon" href="img/emblem-240.png">
 <link rel="apple-touch-icon" href="img/emblem-240.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Gros Œuvre International">
-<meta property="og:title" content="Conseils de chantier : béton, réseaux électriques, forages · GOI Bénin">
+<meta property="og:title" content="Expertise · Gros Œuvre International">
 <meta property="og:description" content="Articles techniques de Gros Œuvre International : contrôles avant coulage du béton, étapes d&#x27;un chantier HTA/BT, forage à pompe solaire.">
 <meta property="og:url" content="https://grosoeuvreinter.com/expertise/">
 <meta property="og:image" content="https://grosoeuvreinter.com/img/og.jpg">
@@ -118,6 +118,13 @@ button{font:inherit}
 .hero-specs dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2)}
 .hero-specs dd{font-family:var(--display);font-size:clamp(1.08rem,1.55vw,1.38rem);font-weight:700;margin-top:4px}
 @media(max-width:700px){.hero-specs{grid-template-columns:1fr 1fr}}
+/* hero : photo nette et imposante, texte sur fond plein */
+.hero-bg{inset:0 0 0 50%;will-change:auto}
+.hero-bg img{filter:none}
+.hero-veil,.hero-grid-lines{display:none}
+.hero-meta-top,.hero-body,.hero-specs{width:calc(50% - var(--gx) - 24px)}
+.hero h1{font-size:clamp(2.3rem,4.1vw,4.2rem)}
+.hero-specs{grid-template-columns:1fr 1fr!important}
 @media(max-width:600px){.hero-grid-lines{display:none}:root{--on-dark-2:#C3CDD8;--ink-3:#4F5C6B}.kicker,.hero-specs dt,.foot-cols h4,.ring-hint,.poles-where,.foot-bottom,.hero-meta-top,.ring-cap small,.nav-word small{font-size:.74rem!important;letter-spacing:.06em}.site-foot{padding:48px var(--gx) 24px}.foot-cta{padding-bottom:32px;gap:18px}.foot-cols{padding-top:28px;gap:24px}.foot-bottom{margin-top:24px;flex-direction:column;gap:2px;padding-bottom:80px}.foot-cols a,.foot-cols p{margin-bottom:0;padding:9px 0}.foot-nav-grid a{padding:10px 0}}
 
 /* text marquee */
@@ -261,14 +268,6 @@ body[data-view=contact] .foot-cta,body[data-view=carrieres] .foot-cta{display:no
 .sf-lots li::before{content:"";width:6px;height:6px;background:var(--copper);flex-shrink:0}
 .sf-refs{font-size:.84rem;color:var(--ink-3);margin-top:16px}
 @media(max-width:860px){.sf-row{grid-template-columns:1fr}.sf-row:nth-child(even) .sf-img{order:0}}
-.eq-box{background:var(--steel);color:#fff;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:clamp(40px,5vw,72px)}
-.eq-box h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.03em}
-.eq-box>div>p{color:var(--on-dark-2);margin-top:14px}
-.eq-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
-.eq-list div{background:var(--steel-2);padding:18px}
-.eq-list b{display:block;font-family:var(--display);font-size:1.05rem}
-.eq-list span{font-size:.86rem;color:var(--on-dark-2)}
-@media(max-width:860px){.eq-box{grid-template-columns:1fr}.eq-list{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .chips button{min-height:42px;padding:8px 16px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:600;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:#fff}
@@ -280,21 +279,6 @@ body[data-view=contact] .foot-cta,body[data-view=carrieres] .foot-cta{display:no
 .shot{clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.76,0,.18,1)}
 .shot img{transform:scale(1.18)!important;transition:transform 1.4s cubic-bezier(.16,1,.3,1)!important}
 .shot.in{clip-path:inset(0)}.shot.in img{transform:scale(1)!important}
-/* manège 3D */
-.ring-sec{background:var(--steel);color:#fff;padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px);overflow:hidden;position:relative}
-.ring-sec::before{content:"";position:absolute;left:50%;top:58%;width:70vw;height:40vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(234,123,48,.22),transparent);pointer-events:none}
-.ring-view{width:100%;height:clamp(380px,46vw,560px);perspective:1300px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;position:relative}
-.ring-view.drag{cursor:grabbing}
-.ring{position:relative;width:var(--cw,220px);height:calc(var(--cw,220px)*1.32);transform-style:preserve-3d}
-.ring button{position:absolute;inset:0;border:0;padding:0;background:var(--steel-2);cursor:pointer;overflow:hidden;backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transition:outline-color .3s;outline:2px solid transparent;outline-offset:4px}
-.ring button img{width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(.95)}
-.ring button.front{outline-color:var(--copper-bright)}
-.ring-cap{text-align:center;padding:0 var(--gx);min-height:4.4em}
-.ring-cap small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-bright);margin-bottom:8px}
-.ring-cap b{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.02em;font-weight:700}
-.ring-hint i{display:inline-block;font-style:normal;color:var(--copper-bright);animation:nudge 1.6s ease-in-out infinite}.ring-hint i:last-child{animation-direction:reverse}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
-@media(max-width:700px){.ring-view{height:calc(var(--cwv,170px)*1.32 + 70px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.ring-sec{padding-top:20px}.ring-hint{font-size:.76rem;margin-top:6px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gx)*-1) 24px;padding:0 var(--gx)}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;white-space:nowrap}.logo-item{height:72px}.logo-item img,.logo-item img.wide{height:40px;max-width:150px}.logo-item img.emb{height:40px}.logo-item .lt{font-size:.9rem}}
-.ring-hint{display:block;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);margin-top:14px}
 /* colonnes défilantes */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(620px,78vh);overflow:hidden;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
 .mcol{display:flex;flex-direction:column;gap:14px}
@@ -320,11 +304,6 @@ body[data-view=contact] .foot-cta,body[data-view=carrieres] .foot-cta{display:no
 .page-head .ph-img img{animation:kb 18s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
 /* équipements */
-.eq-band{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:18px 0;margin:0 calc(var(--gx)*-1);background:var(--steel-2)}
-.eq-band{margin-top:clamp(40px,5vw,64px)}.eq-band span{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;padding:0 26px;color:#fff}.eq-band i{width:10px;height:10px;background:var(--copper-bright);display:inline-block;transform:rotate(45deg)}
-.eq-list div{transition:background .3s,transform .4s var(--ease)}
-.eq-list div:hover{background:var(--copper);transform:translateY(-3px)}
-.eq-list div:hover span{color:#fff}
 @media(max-width:960px){.chantiers-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.chantiers-grid{grid-template-columns:1fr}}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);position:relative}
 .timeline::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--copper);transform-origin:0 50%;transform:scaleX(var(--tl,0));transition:transform .2s linear}
@@ -452,7 +431,9 @@ textarea{min-height:120px;resize:vertical}
  .m-tabs a.active{color:#fff;border-bottom-color:var(--copper-bright)}
  /* contenu centré, textes alignés normalement */
  .section-wrap,.page-head,.engagement,.poles-sticky{padding-left:20px;padding-right:20px}
- .hero{gap:28px;padding:32px 20px 28px;justify-content:center}
+ .hero{gap:28px;padding:0 20px 32px;justify-content:flex-start;min-height:0}
+ .hero-bg{position:relative;inset:auto;order:-1;margin:0 -20px;height:68vw;max-height:440px}
+ .hero-meta-top,.hero-body{width:auto}
  .hero-specs{display:none}
  .hero h1{font-size:clamp(2.2rem,10vw,2.9rem)}
  .hero-actions{margin-top:24px}
@@ -486,7 +467,7 @@ textarea{min-height:120px;resize:vertical}
  .page-head p{margin-top:12px!important}
  .section-wrap{padding-top:40px;padding-bottom:40px}
  /* Nos métiers : tout est déplié, toujours image puis texte */
- .sf-toc,.eq-box,.eq-band{display:none!important}
+ .sf-toc{display:none!important}
  .sf-blocks .sf-row,.sf-blocks .sf-row.open{display:flex;flex-direction:column;gap:14px;padding:24px 0}
  .sf-blocks .sf-row .sf-img,.sf-blocks .sf-row:nth-child(even) .sf-img{order:0;margin:0;display:block;aspect-ratio:16/9}
  .sf-row:not(.open) .sf-copy>:not(h2){display:block}
@@ -499,7 +480,6 @@ textarea{min-height:120px;resize:vertical}
  .hse{margin-top:36px}.hse-grid{grid-template-columns:1fr}.hse-grid>div,.hse-grid>div:not(:first-child){padding:16px 0 4px;border-bottom:1px solid var(--line)}
  .art summary{padding:18px}.art .body{padding:0 18px 18px}
  /* Réalisations : pas de manège, grille de 2 */
- .ring-sec{display:none}
  .chantiers-grid{grid-template-columns:1fr 1fr;gap:14px}
  .chantiers-grid .cs-media{aspect-ratio:1/1}
  .chantiers-grid .cs-cap{display:block;min-height:0}
@@ -531,7 +511,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="wipe" id="wipe"><span class="wipe-code" id="wipeCode">GOI</span><span class="wipe-label" id="wipeLabel"></span></div>
 
 <header class="nav on-dark" id="siteNav">
-  <a class="nav-brand" href="./"><img src="img/logo-goi.png" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
+  <a class="nav-brand" href="./"><img src="img/logo-goi.svg" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
   <nav class="nav-links">
     <a href="savoir-faire/">Savoir-faire</a>
     <a href="realisations/">Réalisations</a>
@@ -629,16 +609,6 @@ textarea{min-height:120px;resize:vertical}
         <div class="rv"><h3>Riverains et communautés</h3><p>Circulation et accès maintenus autant que possible, riverains informés des travaux, équipes recrutées sur place quand le chantier le permet.</p></div>
       </div>
     </section>
-    <div class="eq-box">
-      <div><p class="kicker">Nous fournissons aussi</p><h2>Du matériel, livré et installé</h2><p>En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.</p></div>
-      <div class="eq-list">
-        <div><b>Groupes électrogènes</b><span>Industriels et domestiques, fourniture et installation</span></div>
-        <div><b>Matériel roulant et lourd</b><span>Véhicules, engins, pneus et batteries</span></div>
-        <div><b>Climatisation</b><span>Fourniture de climatiseurs</span></div>
-        <div><b>Bureau et informatique</b><span>Mobilier, fournitures, consommables, matériel informatique</span></div>
-      </div>
-    </div>
-    <div class="eq-band"><div class="tband-track" id="eqBand"></div></div>
   </div>
 </section>
 
@@ -646,13 +616,8 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="view-realisations" data-label="Réalisations">
   <div class="page-head"><div class="page-head-grid">
     <div><p class="kicker">Réalisations</p><h1 class="h1"><span class="ln"><span>Quelques</span></span><span class="ln"><span>chantiers</span></span></h1></div>
-    <p><span class="d-only">Faites tourner le manège, puis touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</span><span class="m-only">Touchez une photo pour ouvrir le chantier : maître d'ouvrage, lieu, prestations et toutes les photos.</span></p>
+    <p>Ouvrez un chantier pour voir maître d'ouvrage, lieu, prestations et toutes les photos.</p>
   </div></div>
-  <div class="ring-sec">
-    <div class="ring-view" id="ringView"><div class="ring" id="ring"></div></div>
-    <div class="ring-cap" id="ringCap"></div>
-    <span class="ring-hint"><i aria-hidden="true">←</i> Glissez pour faire tourner <i aria-hidden="true">→</i></span>
-  </div>
   <div class="section-wrap">
     <div class="chips" id="chips" role="group" aria-label="Filtrer les chantiers"></div>
     <div class="chantiers-grid" id="chantiersGrid"></div>
@@ -751,7 +716,6 @@ textarea{min-height:120px;resize:vertical}
           <dt>Adresse postale</dt><dd>02 BP 1475 Cotonou, République du Bénin</dd>
           <dt>Téléphone</dt><dd><a href="tel:+22997827747">+229 97 82 77 47</a><br><a href="tel:+22994008070">+229 94 00 80 70</a></dd>
           <dt>E-mail</dt><dd>grosoeuvre@yahoo.fr</dd>
-          <dt>Zones d'intervention</dt><dd>Bénin · Togo · Côte d'Ivoire</dd>
         </dl>
         <div class="map-card" id="mapCard"><button type="button" class="btn btn-ghost-dark" id="mapBtn"><span>Afficher la carte</span></button><small>La carte est fournie par Google Maps, qui peut déposer des cookies.</small></div>
         <div class="socials" id="socials"></div>
@@ -767,7 +731,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="foot-cta-btns"><a class="btn btn-copper" href="contact/"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
   <div class="foot-cols">
-    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/logo-goi.png" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
+    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/logo-goi.svg" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
     <div><h4>Navigation</h4><div class="foot-nav-grid"><a href="./">Accueil</a><a href="entreprise/">L'entreprise</a><a href="savoir-faire/">Savoir-faire</a><a href="carrieres/">Carrières</a><a href="realisations/">Réalisations</a><a href="contact/">Contact</a><a href="expertise/">Expertise</a></div></div>
     <div><h4>Contact</h4><a href="tel:+22997827747">+229 97 82 77 47</a><a href="tel:+22994008070">+229 94 00 80 70</a><a href="mailto:grosoeuvre@yahoo.fr">grosoeuvre@yahoo.fr</a></div>
   </div>
@@ -821,10 +785,9 @@ const MET=[
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'},
  {h:'Conteneurs pliables',p:'Modules livrés pliés, dépliés et installés en quelques heures, partout au Bénin.',li:['Bureaux de chantier prêts à l\'emploi','Cabines sanitaires autonomes','Conteneurs 10 et 20 pieds pour stockage, bureau ou logement temporaire'],img:'p53'},
  {h:'Panneaux décoratifs',p:'Habillage mural pour halls de réception, bureaux, commerces et chambres.',li:['Finitions effet bois et effet travertin','Pose rapide, sans gros travaux','Large choix de teintes'],img:'p54'},
- {h:'Fourniture d\'équipements',p:'En plus des chantiers, GOI fournit et installe du matériel pour les entreprises, les administrations et les particuliers.',li:['Groupes électrogènes industriels et domestiques','Véhicules, engins, pneus et batteries','Climatisation, mobilier et matériel informatique'],img:'p31',mob:true}
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
-const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank'},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
+const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank',f:'sonibank.png',w:true},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
 const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Conteneurs pliables','Équipement'];
 
 const GA_ID=/^G-[A-Z0-9]+$/.test(RG.ga||'')?RG.ga:'';
@@ -847,8 +810,6 @@ const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img loading="
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
 $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;$('logoTrackAll').innerHTML=row1+row2+row1+row2;
-const EQ=['Groupes électrogènes','Climatisation','Véhicules et engins','Pneus et batteries','Mobilier de bureau','Matériel informatique'];
-const eqb=EQ.map(b=>`<span>${esc(b)}</span><i></i>`).join('');$('eqBand').innerHTML=eqb+eqb;
 const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
 const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
@@ -897,7 +858,6 @@ const fx=()=>{const st=scrollY,dh=document.documentElement.scrollHeight-innerHei
  const ft=document.querySelector('.site-foot').getBoundingClientRect().top<innerHeight-40;
  if(!onHome){nav.classList.remove('on-dark');$('wa').classList.toggle('off',cur==='contact'||ft);sub();return}
  nav.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>80);$('wa').classList.toggle('off',ft||hero.getBoundingClientRect().bottom>innerHeight*.85);
- if(!reduce)$('heroBg').style.transform=`translateY(${Math.min(st,innerHeight)*.18}px)`;
  const r=eng.getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n));
  if(wide()){
   const c=poles.getBoundingClientRect();tgt.p=Math.min(1,Math.max(0,-c.top/(poles.offsetHeight-innerHeight)));
@@ -919,20 +879,6 @@ function sub(){if(reduce)return;
 let stDone=false;
 const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
-/* ---------- manège ---------- */
-{const ring=$('ring'),view=$('ringView'),N=P.length;ring.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="img/${p.img[0]}.webp" alt="" loading="lazy" draggable="false"></button>`).join('');
- const bs=[...ring.children];let R=0,ang=0,vel=0,drag=false,x0=0,moved=0,front=-1,hov=false,downEl=null;
- const size=()=>{const mob=innerWidth<=700;const cw=mob?Math.min(190,innerWidth*.46):Math.max(150,Math.min(250,innerWidth*.19));R=cw*(mob?1.5:1.62);ring.style.setProperty('--cw',cw+'px');view.style.setProperty('--cwv',cw+'px');bs.forEach((b,i)=>b.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)};
- const cap=i=>{const p=P[i];$('ringCap').innerHTML=`<small>${esc(DOM[p.d])} · ${esc(city(p))}</small><b>${esc(p.t)}</b>`};
- size();addEventListener('resize',size);
- (function loop(){requestAnimationFrame(loop);if(cur!=='realisations'||innerWidth<=860)return;if(!drag){ang+=vel;vel+=((reduce||hov?0:-.16)-vel)*.08}ring.style.transform=`translateZ(${-R}px) rotateX(-4deg) rotateY(${ang}deg)`;
-  const f=((Math.round(-ang/(360/N))%N)+N)%N;if(f!==front){front=f;bs.forEach((b,i)=>b.classList.toggle('front',i===f));cap(f)}})();
- view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});view.addEventListener('pointerleave',()=>hov=false);
- view.addEventListener('pointerdown',e=>{downEl=e.target.closest('#ring button');drag=true;moved=0;x0=e.clientX;view.classList.add('drag');view.setPointerCapture(e.pointerId)});
- view.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-x0;x0=e.clientX;moved+=Math.abs(dx);ang+=dx*.25;vel=dx*.25});
- const up=e=>{if(!drag)return;drag=false;view.classList.remove('drag');if(moved<6&&downEl)openSheet(+downEl.dataset.i);downEl=null};
- view.addEventListener('pointerup',up);view.addEventListener('pointercancel',()=>{drag=false;view.classList.remove('drag')});
- view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#ring button'))openSheet(+e.target.dataset.i)})}
 $('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('form [required]:not([type=checkbox])').forEach(el=>{const l=document.querySelector(`label[for="${el.id}"]`);if(l&&!l.querySelector('.req'))l.insertAdjacentHTML('beforeend',' <span class="req" aria-hidden="true">*</span>')});
 addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);

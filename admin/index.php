@@ -338,7 +338,7 @@ if ($a !== '') aller($p);
 function debut(string $titre, ?array $moi = null, string $p = ''): void {
     $flash = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . h($titre) . ' · Back-office GOI</title><link rel="icon" href="../img/emblem-240.png"><style>' . css() . '</style></head><body>';
-    echo '<header class="top"><a class="brand" href="./"><img src="../img/logo-goi.png" alt=""><span>Back-office</span></a>';
+    echo '<header class="top"><a class="brand" href="./"><img src="../img/logo-goi.svg" alt=""><span>Back-office</span></a>';
     if ($moi) {
         echo '<nav>';
         foreach (['realisations' => 'Réalisations', 'articles' => 'Articles', 'postes' => "Offres d'emploi", 'reglages' => 'Réglages'] + (AUTH_ACTIVE ? ['comptes' => 'Comptes'] : []) as $k => $v)
