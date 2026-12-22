@@ -419,7 +419,7 @@ if ($p === 'realisations') {
         <label class="full">Description des travaux<textarea name="x" rows="4" maxlength="2000">' . h($ch['x']) . '</textarea></label>
         <div class="full"><b class="lab">Photos</b><p class="muted small">La première photo sert de couverture. Les photos sont redimensionnées automatiquement.</p>
           <div class="photos" id="photos">';
-        foreach ($ch['img'] as $im) echo '<figure><img src="../img/' . h($im) . '.webp" alt=""><input type="hidden" name="img[]" value="' . h($im) . '"><div><button type="button" class="mini" data-m="-1">←</button><button type="button" class="mini" data-m="1">→</button><button type="button" class="mini" data-x>✕</button></div></figure>';
+        foreach ($ch['img'] as $im) echo '<figure><img src="../img/' . h($im) . '.webp?v=2" alt=""><input type="hidden" name="img[]" value="' . h($im) . '"><div><button type="button" class="mini" data-m="-1">←</button><button type="button" class="mini" data-m="1">→</button><button type="button" class="mini" data-x>✕</button></div></figure>';
         echo '</div><label class="up"><input type="file" id="fichiers" accept="image/jpeg,image/png,image/webp" multiple> + Ajouter des photos</label><p class="muted small" id="etat"></p></div>
         <div class="full"><button class="btn">Enregistrer et mettre en ligne</button></div></form></section>';
         $csrf = json_encode(csrf());
@@ -440,7 +440,7 @@ JS);
     }
     echo '<div class="head"><h1>Réalisations</h1><a class="btn" href="?p=realisations&i=nouveau">+ Ajouter une réalisation</a></div><p class="muted">L\'ordre ci-dessous est celui du site. Chaque enregistrement met le site à jour immédiatement.</p><ul class="rows">';
     $n = count($c['chantiers']);
-    foreach ($c['chantiers'] as $k => $ch) echo '<li><img src="../img/' . h($ch['img'][0] ?? '') . '.webp" alt=""><div><b>' . h($ch['t']) . '</b><span>' . h(($TY[$ch['ty'] ?? ''] ?? '') . ' · ' . ($ch['lieu'] ?? '') . ' · ' . ($ch['an'] ?? '')) . '</span></div>' . boutons_ordre('realisations', $k, $n, $ch['t']) . '</li>';
+    foreach ($c['chantiers'] as $k => $ch) echo '<li><img src="../img/' . h($ch['img'][0] ?? '') . '.webp?v=2" alt=""><div><b>' . h($ch['t']) . '</b><span>' . h(($TY[$ch['ty'] ?? ''] ?? '') . ' · ' . ($ch['lieu'] ?? '') . ' · ' . ($ch['an'] ?? '')) . '</span></div>' . boutons_ordre('realisations', $k, $n, $ch['t']) . '</li>';
     echo '</ul>'; fin($JS_CONFIRM); exit;
 }
 

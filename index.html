@@ -533,7 +533,7 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= ACCUEIL ================= -->
 <section class="view" id="view-accueil" data-label="Accueil">
   <div class="hero" id="heroSection">
-    <div class="hero-bg" id="heroBg"><img fetchpriority="high" src="img/p49.webp" alt="Compacteur sur une route nationale en réparation, Togo"></div>
+    <div class="hero-bg" id="heroBg"><img fetchpriority="high" src="img/p49.webp?v=2" alt="Compacteur sur une route nationale en réparation, Togo"></div>
     <div class="hero-veil"></div>
     <div class="hero-grid-lines"></div>
     <div class="hero-meta-top"><span>Cotonou · Bénin</span><span>Depuis 2002</span></div>
@@ -595,7 +595,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="view-savoir-faire" data-label="Savoir-faire">
   <div class="page-head"><div class="page-head-grid">
     <div><p class="kicker">Savoir-faire</p><h1 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h1><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics, de réseaux électriques HTA/BT, de conteneurs pliables et de panneaux décoratifs.</p></div>
-    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p33.webp" alt="Levage de poteaux électriques par camion-grue GOI"></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p33.webp?v=2" alt="Levage de poteaux électriques par camion-grue GOI"></div>
   </div></div>
   <div class="section-wrap">
     <div class="sf-blocks" id="sfBlocks"></div>
@@ -628,7 +628,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="view-entreprise" data-label="L'entreprise">
   <div class="page-head"><div class="page-head-grid">
     <div><p class="kicker">L'entreprise</p><h1 class="h1"><span class="ln"><span>Depuis 2002</span></span><span class="ln"><span>sur le terrain</span></span></h1><p style="margin-top:18px">Créée en 2002 sous le nom Ets Gros Œuvre Design, devenue Gros Œuvre International, l'entreprise a pour promoteur un ingénieur en génie civil, Boniface KPADONOU, son Directeur général.</p></div>
-    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p1.webp" alt="Équipe GOI sur le chantier du Sofitel de Cotonou"></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p1.webp?v=2" alt="Équipe GOI sur le chantier du Sofitel de Cotonou"></div>
   </div></div>
   <div class="stats" id="stats">
     <div><b data-n="24">0</b><span>ans d'expérience</span></div>
@@ -664,7 +664,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="view-carrieres" data-label="Carrières">
   <div class="page-head"><div class="page-head-grid">
     <div><p class="kicker">Carrières</p><h1 class="h1">Construisez avec nous</h1><p style="margin-top:18px">Ingénieurs, techniciens réseaux, conducteurs de travaux, chefs d'équipe : envoyez-nous votre candidature, nous la gardons pour nos prochains chantiers.</p></div>
-    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p32.webp" alt="Technicien GOI travaillant sur un poteau électrique"></div>
+    <div class="ph-img"><img loading="lazy" decoding="async" src="img/p32.webp?v=2" alt="Technicien GOI travaillant sur un poteau électrique"></div>
   </div></div>
   <div class="section-wrap" style="max-width:1100px">
     <div class="jobs" id="jobs"></div>
@@ -802,18 +802,18 @@ const band=BAND.map(b=>`<span>${esc(b)}</span><i></i>`).join('');
 $('tband').innerHTML=band+band;
 const pad=n=>String(n).padStart(2,'0');
 $('polesList').innerHTML=POLES.map((p,i)=>`<div class="pole${i?'':' active'}"><div class="pole-h"><h3>${esc(p.h)}</h3></div><p>${esc(p.p)}</p></div>`).join('');
-$('polesVisual').innerHTML=POLES.map((p,i)=>`<img loading="lazy" decoding="async" src="img/${p.img}.webp" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
+$('polesVisual').innerHTML=POLES.map((p,i)=>`<img loading="lazy" decoding="async" src="img/${p.img}.webp?v=2" alt="${esc(p.cap)}"${i?'':' class="active"'}>`).join('');$('polesWhere').textContent=POLES[0].where;
 const city=p=>p.lieu.split(/ · | – /)[0];
-const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img loading="lazy" decoding="async" src="img/${p.img[0]}.webp" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
+const slide=(p,i,cls='')=>`<button class="chantier-slide" type="button" data-i="${i}"><div class="cs-media${cls}"><img loading="lazy" decoding="async" src="img/${p.img[0]}.webp?v=2" alt="${esc(p.t)}"></div><div class="cs-cap"><h3>${esc(p.t)}</h3><span>${esc(city(p))}</span></div></button>`;
 $('railTrack').innerHTML=P.map((p,i)=>slide(p,i)).join('');
 const logoHTML=l=>l.t?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="" class="emb"><span class="lt">${esc(l.t)}<small>${esc(l.ts)}</small></span></div>`:l.f?`<div class="logo-item" title="${esc(l.n)}"><img loading="lazy" decoding="async" src="logos/${l.f}" alt="${esc(l.n)}"${l.w?' class="wide"':''}></div>`:`<div class="logo-item"><span class="logo-badge">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:''}</span></div>`;
 const half=Math.ceil(LOGOS.length/2);
 const row1=LOGOS.slice(0,half).map(logoHTML).join(''),row2=LOGOS.slice(half).map(logoHTML).join('');
 $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoTrack3').innerHTML=row1+row1;$('logoTrack4').innerHTML=row2+row2;$('logoTrackAll').innerHTML=row1+row2+row1+row2;
 const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
-const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="Équipe GOI sur chantier">`).join('');
+const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp?v=2" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
-$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp?v=2" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
 $('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>m.mob?'':`<a href="#metiers" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
 document.querySelector('.sf-toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$('metier-'+a.dataset.m);r.classList.add('open');r.querySelector('.sf-tog').setAttribute('aria-expanded','true');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>0)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
@@ -834,7 +834,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 /* ---------- sheet ---------- */
 const sm=$('sheetModal');
 const openSheet=i=>{const p=P[i];$('sType').textContent=DOM[p.d];$('sTitle').textContent=p.t;$('sDesc').textContent=p.x;$('sClient').textContent=p.c;
- $('sGal').innerHTML=p.img.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp" alt="${esc(p.t)}">`).join('');$('sGal').scrollLeft=0;$('sHint').textContent=p.img.length+' photos · faites défiler';
+ $('sGal').innerHTML=p.img.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp?v=2" alt="${esc(p.t)}">`).join('');$('sGal').scrollLeft=0;$('sHint').textContent=p.img.length+' photos · faites défiler';
  $('sSpecs').innerHTML=[['Maître d\'ouvrage',p.c],['Localisation',p.lieu],['Année',p.an],['Type',TY[p.ty]],['Statut',p.st]].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
  sm.classList.add('open');sm.setAttribute('aria-hidden','false');$('sClose').focus()};
 const closeSheet=()=>{sm.classList.remove('open');sm.setAttribute('aria-hidden','true')};
