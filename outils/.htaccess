@@ -1,0 +1,8 @@
+# Outils de génération et page source : jamais accessibles depuis le web (sinon doublon pour Google)
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
