@@ -256,6 +256,10 @@ body[data-view=contact] .foot-cta,body[data-view=carrieres] .foot-cta{display:no
 @media(max-width:860px){.sf-blocks .sf-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}.sf-blocks .sf-row .sf-img{order:2;margin-top:6px}.sf-tog{cursor:pointer;padding:20px 0;min-height:44px}.sf-tog i{display:block;flex:none;width:12px;height:12px;border-right:2px solid var(--copper);border-bottom:2px solid var(--copper);transform:rotate(45deg) translateY(-4px);transition:transform .3s}.sf-row.open .sf-tog i{transform:rotate(225deg)}.sf-row:not(.open) .sf-img,.sf-row:not(.open) .sf-copy>:not(h2){display:none}.sf-blocks .sf-row.open{padding-bottom:28px}.sf-copy h2{margin-bottom:0!important}}
 .sf-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,64px);padding:clamp(38px,5vw,64px) 0;border-bottom:1px solid var(--line);align-items:center}
 .sf-row:nth-child(even) .sf-img{order:2}
+.sf-vid{aspect-ratio:auto!important;background:var(--steel);display:flex;justify-content:center;align-items:center;padding:20px 0}
+.sf-blocks .sf-row .sf-img.sf-vid{display:flex!important;aspect-ratio:auto!important}
+@media(max-width:860px){.sf-vid video{height:min(480px,62vh)!important}}
+.sf-vid video{display:block;height:min(560px,72vh);width:auto;max-width:100%;aspect-ratio:360/642;object-fit:cover}
 .sf-img{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-strong);background:var(--steel)}
 .sf-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.86);transition:transform .7s var(--ease)}
 
@@ -784,7 +788,7 @@ const MET=[
  {h:'Réseaux électriques HTA/BT',p:'Construction de réseaux électriques aériens et souterrains moyenne et basse tension.',li:['Génie civil, levage de poteaux, tirage de câbles','Postes maçonnés','Éclairage public et kits de branchement'],img:'p34',d:'elec'},
  {h:'Forages et hydraulique',p:'Réalisation de forages équipés de pompes solaires et réparation de puits.',li:['Forages à pompe solaire','Réparation de puits','Châteaux d\'eau et aménagement des sites'],img:'p20',d:'eau'},
  {h:'Étanchéité',p:'Étanchéité de toitures-terrasses et d\'ouvrages techniques.',li:['Dépose des anciennes membranes','Primaire d\'accrochage sur chape','Pose de membranes multicouches'],img:'p3',d:'etan'},
- {h:'Conteneurs pliables',p:'Modules livrés pliés, dépliés et installés en quelques heures, partout au Bénin.',li:['Bureaux de chantier prêts à l\'emploi','Cabines sanitaires autonomes','Conteneurs 10 et 20 pieds pour stockage, bureau ou logement temporaire'],img:'p53'},
+ {h:'Conteneurs pliables',p:'Modules livrés pliés, dépliés et installés en quelques heures, partout au Bénin.',li:['Bureaux de chantier prêts à l\'emploi','Cabines sanitaires autonomes','Conteneurs 10 et 20 pieds pour stockage, bureau ou logement temporaire','Modèles extensibles, qui s\'agrandissent une fois les côtés dépliés'],img:'p53',vid:'conteneur-pliable'},
  {h:'Panneaux décoratifs',p:'Habillage mural pour halls de réception, bureaux, commerces et chambres.',li:['Finitions effet bois et effet travertin','Pose rapide, sans gros travaux','Large choix de teintes'],img:'p54'},
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
@@ -814,7 +818,7 @@ $('logoTrack1').innerHTML=row1+row1;$('logoTrack2').innerHTML=row2+row2;$('logoT
 const TEAM=['p39','p1','p33','p5','p46','p20','p9','p31','p30','p16'];
 const colImg=a=>a.map(s=>`<img loading="lazy" decoding="async" src="img/${s}.webp?v=2" alt="Équipe GOI sur chantier">`).join('');
 {const a=TEAM.filter((_,i)=>i%2===0),b=TEAM.filter((_,i)=>i%2);$('colA').innerHTML=colImg(a)+colImg(a);$('colB').innerHTML=colImg(b)+colImg(b)}
-$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp?v=2" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
+$('sfBlocks').innerHTML=MET.map((m,i)=>{const r=[...new Set(P.filter(p=>p.d===m.d).map(p=>p.c))];return `<article class="sf-row rv${i?'':' open'}${m.mob?' m-only':''}" id="metier-${i}">${m.vid?`<div class="sf-img sf-vid"><video src="video/${m.vid}.mp4" poster="img/${m.vid}.webp" muted loop playsinline preload="none" aria-label="Dépliage d'un conteneur pliable et extensible GOI"></video></div>`:m.img?`<div class="sf-img shot"><img src="img/${m.img}.webp?v=2" alt="${esc(m.h)}" loading="lazy"></div>`:''}<div class="sf-copy"><h2><button type="button" class="sf-tog" aria-expanded="${i?'false':'true'}">${esc(m.h)}<i aria-hidden="true"></i></button></h2><p>${esc(m.p)}</p><ul class="sf-lots">${m.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.length?`<p class="sf-refs">Références : ${esc(r.join(' · '))}</p>`:''}</div></article>`}).join('');
 $('sfBlocks').insertAdjacentHTML('beforebegin',`<nav class="sf-toc" aria-label="Sommaire des métiers">${MET.map((m,i)=>m.mob?'':`<a href="#metiers" data-m="${i}">${esc(m.h)}</a>`).join('')}</nav>`);
 document.querySelector('.sf-toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$('metier-'+a.dataset.m);r.classList.add('open');r.querySelector('.sf-tog').setAttribute('aria-expanded','true');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('sfBlocks').addEventListener('click',e=>{const b=e.target.closest('.sf-tog');if(!b||innerWidth>0)return;const r=b.closest('.sf-row');const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)});
@@ -880,6 +884,7 @@ function sub(){if(reduce)return;
 let stDone=false;
 const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
+document.querySelectorAll('.sf-vid video').forEach(v=>{if(reduce){v.controls=true;return}new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.35}).observe(v)});
 $('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('form [required]:not([type=checkbox])').forEach(el=>{const l=document.querySelector(`label[for="${el.id}"]`);if(l&&!l.querySelector('.req'))l.insertAdjacentHTML('beforeend',' <span class="req" aria-hidden="true">*</span>')});
 addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);
