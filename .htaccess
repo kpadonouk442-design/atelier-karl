@@ -5,13 +5,16 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# www vers l'adresse principale, en une seule redirection (même depuis http)
+RewriteCond %{HTTP_HOST} ^www\.grosoeuvreinter\.com$ [NC]
+RewriteRule ^ https://grosoeuvreinter.com%{REQUEST_URI} [L,R=301]
 # Forcer HTTPS
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# www vers l'adresse principale
-RewriteCond %{HTTP_HOST} ^www\.grosoeuvreinter\.com$ [NC]
-RewriteRule ^ https://grosoeuvreinter.com%{REQUEST_URI} [L,R=301]
+# Une seule adresse par page : /index.html et /contact/index.html vers / et /contact/
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/([^?\s]*/)?index\.html[?\s] [NC]
+RewriteRule ^(.*/)?index\.html$ https://%{HTTP_HOST}/$1 [NC,L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

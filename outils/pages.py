@@ -56,7 +56,7 @@ urls = [SITE] + [f'{SITE}{k}/' for k in PAGES if k != 'accueil']
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f'  <url><loc>{u}</loc><changefreq>monthly</changefreq><priority>{"1.0" if u == SITE else "0.8"}</priority></url>')
-sm += [f'  <url><loc>{SITE}mentions-legales.html</loc><priority>0.2</priority></url>',
-       f'  <url><loc>{SITE}confidentialite.html</loc><priority>0.2</priority></url>', '</urlset>', '']
+# Mentions légales et confidentialité sont en noindex : elles ne vont pas dans le sitemap.
+sm += ['</urlset>', '']
 (ROOT / 'sitemap.xml').write_text('\n'.join(sm), encoding='utf-8')
 print('Pages générées :', ', '.join(PAGES))
