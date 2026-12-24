@@ -289,6 +289,8 @@ if ($a === 'chantier') {
 }
 if ($a === 'article') {
     $ar = ['tag' => txt('tag', 40), 't' => txt('t', 160), 'intro' => txt('intro', 400), 'corps' => txt('corps', 20000)];
+    $vid = txt('vid', 60);
+    if ($vid !== '' && preg_match('/^[a-z0-9-]{1,60}$/', $vid) && is_file(RACINE . '/video/' . $vid . '.mp4')) $ar['vid'] = $vid;
     if ($ar['t'] === '' || $ar['corps'] === '') { $_SESSION['flash'] = 'Il faut un titre et un texte.'; $_SESSION['brouillon'] = $ar; aller('articles&i=' . ($_POST['i'] ?? 'nouveau')); }
     $i = $_POST['i'] ?? '';
     if ($i === 'nouveau') array_unshift($c['articles'], $ar); elseif (isset($c['articles'][(int)$i])) $c['articles'][(int)$i] = $ar;
@@ -454,6 +456,7 @@ if ($p === 'articles') {
         <label>Rubrique (ex. Béton armé)<input name="tag" maxlength="40" value="' . h($ar['tag']) . '"></label>
         <label>Titre<input name="t" required maxlength="160" value="' . h($ar['t']) . '"></label>
         <label>Résumé (affiché sur la carte de l\'article)<textarea name="intro" rows="3" maxlength="400">' . h($ar['intro']) . '</textarea></label>
+        <label>Vidéo (facultatif)<select name="vid"><option value="">Aucune</option>' . implode('', array_map(fn($f) => '<option value="' . h($f) . '"' . (($ar['vid'] ?? '') === $f ? ' selected' : '') . '>' . h($f) . '</option>', array_map(fn($p) => basename($p, '.mp4'), glob(RACINE . '/video/*.mp4') ?: []))) . '</select><small>Les vidéos se trouvent dans le dossier « video » du site.</small></label>
         <label>Texte de l\'article<textarea name="corps" rows="18" required>' . h($ar['corps']) . '</textarea></label>
         <div class="aide"><b>Mise en forme</b> : laissez une ligne vide entre deux paragraphes. Commencez une ligne par <code>## </code> pour un intertitre, et par <code>- </code> pour une liste à puces.</div>
         <button class="btn">Enregistrer et mettre en ligne</button></form></section>';
