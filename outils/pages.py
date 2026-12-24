@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://grosoeuvreinter.com/'
 PAGES = {
  'accueil': ("Gros Œuvre International · BTP au Bénin",
-   "Gros Œuvre International, entreprise de BTP à Cotonou depuis 2002 : génie civil, travaux publics, réseaux électriques HTA/BT et forages au Bénin, au Togo et en Côte d'Ivoire. Demandez votre devis."),
+   "Gros Œuvre International, entreprise de BTP à Cotonou depuis 2002 : génie civil, travaux publics, réseaux électriques HTA/BT et forages au Bénin et au Togo. Demandez votre devis."),
  'savoir-faire': ("Nos métiers · Gros Œuvre International",
    "Bâtiment et génie civil, routes et voirie, assainissement, réseaux électriques HTA/BT, forages solaires, étanchéité, conteneurs pliables et panneaux décoratifs : les métiers de Gros Œuvre International au Bénin."),
  'realisations': ("Réalisations · Gros Œuvre International",
