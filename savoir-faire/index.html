@@ -521,7 +521,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="wipe" id="wipe"><span class="wipe-code" id="wipeCode">GOI</span><span class="wipe-label" id="wipeLabel"></span></div>
 
 <header class="nav on-dark" id="siteNav">
-  <a class="nav-brand" href="./"><img src="img/logo-goi.svg" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Énergie · Équipement</small></span></a>
+  <a class="nav-brand" href="./"><img src="img/logo-goi.svg" alt="Logo Gros Œuvre International"><span class="nav-word">Gros Œuvre International<small>Génie civil · Travaux publics · Énergie</small></span></a>
   <nav class="nav-links">
     <a href="savoir-faire/">Savoir-faire</a>
     <a href="realisations/">Réalisations</a>
@@ -545,7 +545,7 @@ textarea{min-height:120px;resize:vertical}
 <!-- ================= SAVOIR-FAIRE ================= -->
 <section class="view" id="view-savoir-faire" data-label="Savoir-faire">
   <div class="page-head"><div class="page-head-grid">
-    <div><p class="kicker">Savoir-faire</p><h1 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h1><p style="margin-top:18px">Études et réalisation de travaux de génie civil, de travaux publics, de réseaux électriques HTA/BT, de conteneurs pliables et de panneaux décoratifs.</p></div>
+    <div><p class="kicker">Savoir-faire</p><h1 class="h1"><span class="ln"><span>Nos</span></span><span class="ln"><span>métiers</span></span></h1><p style="margin-top:18px">De l'étude à la livraison : bâtiments, routes, réseaux électriques, forages, conteneurs pliables et panneaux décoratifs.</p></div>
     <div class="ph-img"><img loading="lazy" decoding="async" src="img/p33.webp?v=2" alt="Levage de poteaux électriques par camion-grue GOI"></div>
   </div></div>
   <div class="section-wrap">
@@ -580,7 +580,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="foot-cta-btns"><a class="btn btn-copper" href="contact/"><span>Demandez votre devis</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
   <div class="foot-cols">
-    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/logo-goi.svg" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Énergie · Équipement</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
+    <div><div class="foot-brand"><img loading="lazy" decoding="async" src="img/logo-goi.svg" alt=""><h4 style="margin:0">Gros Œuvre International</h4></div><p>Génie civil · Travaux publics · Énergie</p><p>02 BP 1475 Cotonou, Bénin</p><p>Bénin · Togo · Côte d'Ivoire</p></div>
     <div><h4>Navigation</h4><div class="foot-nav-grid"><a href="./">Accueil</a><a href="entreprise/">L'entreprise</a><a href="savoir-faire/">Savoir-faire</a><a href="carrieres/">Carrières</a><a href="realisations/">Réalisations</a><a href="contact/">Contact</a><a href="expertise/">Expertise</a></div></div>
     <div><h4>Contact</h4><a href="tel:+22997827747">+229 97 82 77 47</a><a href="tel:+22994008070">+229 94 00 80 70</a><a href="mailto:grosoeuvre@yahoo.fr">grosoeuvre@yahoo.fr</a></div>
   </div>
@@ -640,7 +640,7 @@ const MET=[
 ];
 /* logos: f = fichier dans logos/, sinon badge texte */
 const LOGOS=[{n:'SBEE',f:'sbee.svg',w:true},{n:'VINCI Energies',f:'vinci-energies.svg',w:true},{n:'SOBELEC',s:'Bouygues E&S',f:'bouygues.svg'},{n:'Sofitel',f:'sofitel.svg',w:true},{n:'WAPCo',f:'wapco.png',t:'WAPCo',ts:'West African Gas Pipeline'},{n:'AGETUR',f:'agetur.jpg',w:true},{n:'Ministère des Travaux publics du Togo',f:'togo.svg',t:'Ministère des Travaux publics',ts:'République togolaise'},{n:'Ecobank',f:'ecobank.svg'},{n:'Bank of Africa',f:'boa.png',w:true},{n:'Orabank',f:'orabank.png',w:true},{n:'Coris Bank',f:'coris.svg'},{n:'CFAO Motors',f:'cfao.svg',w:true},{n:'CIMBENIN, Heidelberg Materials',f:'heidelberg.png',w:true},{n:'Sonibank',f:'sonibank.png',w:true},{n:'Bénin Équipements, Neemba',f:'neemba.png',w:true}];
-const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Conteneurs pliables','Équipement'];
+const BAND=['Génie civil','Travaux publics','Réseaux HTA/BT','Assainissement','Forages','Étanchéité','Conteneurs pliables','Panneaux décoratifs'];
 
 const GA_ID=/^G-[A-Z0-9]+$/.test(RG.ga||'')?RG.ga:'';
 const MAP_Q=RG.carte||'Cotonou, Bénin';
@@ -732,7 +732,7 @@ let stDone=false;
 const runStats=()=>{if(stDone)return;stDone=true;document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';if(reduce){b.textContent=n+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})};
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runStats()}),{threshold:.4}).observe($('stats'));
 document.querySelectorAll('#artList details').forEach(d=>d.addEventListener('toggle',()=>{const v=d.querySelector('video');if(!v)return;if(d.open&&!reduce)v.play().catch(()=>{});else if(!d.open)v.pause()}));
-$('yr').textContent=new Date().getFullYear();
+$('yr').textContent=new Date().getFullYear();$('nbAns').dataset.n=new Date().getFullYear()-2002;
 document.querySelectorAll('form [required]:not([type=checkbox])').forEach(el=>{const l=document.querySelector(`label[for="${el.id}"]`);if(l&&!l.querySelector('.req'))l.insertAdjacentHTML('beforeend',' <span class="req" aria-hidden="true">*</span>')});
 addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);
 
