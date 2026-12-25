@@ -7,6 +7,7 @@
 const DESTINATAIRE = 'grosoeuvre@yahoo.fr';
 const EXPEDITEUR   = 'noreply@grosoeuvreinter.com';
 const TAILLE_CV_MAX = 5 * 1024 * 1024; // 5 Mo
+const ENVOIS_MAX_HEURE = 10; // par adresse IP
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -31,6 +32,30 @@ session_start();
 $maintenant = time();
 if (isset($_SESSION['dernier_envoi']) && $maintenant - $_SESSION['dernier_envoi'] < 30) {
     repondre(false, 'Merci de patienter quelques secondes avant un nouvel envoi.', 429);
+}
+
+/* Limite par adresse IP : la session seule se contourne en effaçant les cookies.
+   L'adresse est stockée hachée, et oubliée au bout d'une heure. */
+function envoi_autorise(): bool {
+    $f = @fopen(__DIR__ . '/donnees/envois.php', 'c+');
+    if (!$f) return true; // ne jamais perdre une vraie demande à cause du compteur
+    flock($f, LOCK_EX);
+    $garde = "<?php http_response_code(404); exit; ?>\n";
+    $t = (string)stream_get_contents($f);
+    $tous = json_decode(substr($t, strlen($garde)), true) ?: [];
+    $limite = time() - 3600;
+    foreach ($tous as $k => $dates) {
+        $tous[$k] = array_values(array_filter($dates, fn($d) => $d > $limite));
+        if (!$tous[$k]) unset($tous[$k]);
+    }
+    $cle = hash('sha256', $_SERVER['REMOTE_ADDR'] ?? '?');
+    $ok = count($tous[$cle] ?? []) < ENVOIS_MAX_HEURE;
+    if ($ok) $tous[$cle][] = time();
+    ftruncate($f, 0);
+    rewind($f);
+    fwrite($f, $garde . json_encode($tous));
+    fclose($f);
+    return $ok;
 }
 
 function champ(string $nom, int $max = 200): string {
@@ -124,6 +149,9 @@ if ($pj) {
     $contenu = $corps;
 }
 
+if (!envoi_autorise()) {
+    repondre(false, 'Trop de demandes envoyées depuis cette connexion. Appelez-nous au +229 97 82 77 47 ou écrivez sur WhatsApp.', 429);
+}
 $sujetEncode = '=?UTF-8?B?' . base64_encode($sujet) . '?=';
 $ok = mail(DESTINATAIRE, $sujetEncode, $contenu, implode("\r\n", $entetes), '-f' . EXPEDITEUR);
 

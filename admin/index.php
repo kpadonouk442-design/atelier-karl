@@ -15,7 +15,7 @@ const BLOCAGE_MIN = 15;
 const INACTIVITE_MAX = 7200;
 /* Accès libre au back-office (sans mot de passe) tant que ceci vaut false.
    Passer à true pour activer la connexion avec mot de passe et double authentification. */
-const AUTH_ACTIVE = false;
+const AUTH_ACTIVE = true;
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_name('goi_admin');
